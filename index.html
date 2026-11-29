@@ -1,1 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お引っ越しのお知らせ | CHEDDAR RUSH 3D</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;
+    background:linear-gradient(135deg,#0f172a,#1e293b);color:#f8fafc;
+    font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;text-align:center;
+  }
+  .card{
+    width:100%;max-width:420px;background:rgba(15,23,42,.92);border:1px solid rgba(255,255,255,.16);
+    border-radius:20px;padding:24px 20px;box-shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+  h1{margin:0 0 10px;font-size:21px;color:#fbbf24}
+  p{margin:0 0 14px;font-size:13.5px;line-height:1.6;color:#cbd5e1}
+  .btn{
+    display:inline-block;width:100%;padding:13px 16px;border-radius:12px;
+    background:#fbbf24;color:#1e293b;font-size:15px;font-weight:900;text-decoration:none;
+  }
+  .count{margin-top:12px;font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>🧀 ゲームがお引っ越ししました！</h1>
+    <p>完全新作＆大型アップデート版<br><strong>『CHEDDAR RUSH 3D』</strong>として新しく公開しました。<br>ブックマークの変更をお願いします。</p>
+    <a id="goLink" class="btn" href="https://feribaraizu.github.io/cheddar-rush-3d/">新しいページへ移動する</a>
+    <p id="countText" class="count">3秒後に自動で移動します…</p>
+  </div>
 
+<script>
+(() => {
+  // ★手順1で作った新しいURLに書き換えてください
+  const NEW_URL = 'https://feribaraizu.github.io/cheddar-rush-3d/';
+
+  // 古い招待URL(?room=1234など)で来た場合もそのまま引き継ぐ
+  const target = NEW_URL + location.search;
+  document.getElementById('goLink').href = target;
+
+  let sec = 3;
+  const el = document.getElementById('countText');
+  const timer = setInterval(() => {
+    sec--;
+    if (sec <= 0) {
+      clearInterval(timer);
+      location.replace(target);
+    } else {
+      el.textContent = `${sec}秒後に自動で移動します…`;
+    }
+  }, 1000);
+})();
+</script>
+</body>
+</html>
