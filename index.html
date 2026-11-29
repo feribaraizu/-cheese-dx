@@ -100,12 +100,19 @@
   .rank-item{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.08);font-size:12.5px;font-weight:700}
   .rank-item.me{background:rgba(255,210,63,.22);border:1px solid var(--accent);color:var(--accent)}
   .rank-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+  .gacha-panel{background:rgba(0,0,0,.3);border:1.5px solid rgba(255,210,63,.45);border-radius:12px;padding:10px;margin-bottom:10px;text-align:center}
+  .gacha-stage{min-height:66px;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+  .gacha-stage.rolling{animation:gshake .12s infinite alternate}
+  @keyframes gshake{from{transform:scale(.99)}to{transform:scale(1.02)}}
+  .gacha-rates{font-size:10px;line-height:1.45;color:rgba(255,255,255,.82);margin-top:6px}
+  .rar-badge{display:inline-block;font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:999px;margin-right:4px;vertical-align:middle}
   .skin-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
   .skin-item{border:1.5px solid rgba(255,255,255,.2);border-radius:10px;padding:8px;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px}
   .skin-item.equipped{border-color:var(--accent);background:rgba(255,210,63,.22)}
+  .skin-item.locked-skin{opacity:.58;cursor:default}
   .skin-swatch{width:28px;height:28px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.6)}
-  .skin-meta strong{display:block;font-size:11.5px} .skin-meta span{display:block;font-size:10px;color:var(--accent);font-weight:700}
-  .skin-meta small{display:block;font-size:9.5px;opacity:.72}
+  .skin-meta strong{display:block;font-size:11px} .skin-meta span{display:block;font-size:10px;color:var(--accent);font-weight:700}
+  .skin-meta small{display:block;font-size:9.5px;opacity:.75}
 </style>
 </head>
 <body>
@@ -134,7 +141,7 @@
     <div class="card">
       <h1>転がりチーズ DX</h1>
       <div class="top-bar">
-        <button id="openShopBtn" type="button" class="top-pill gold">🧀 <span id="ptsDisp">0</span> pt / スキン</button>
+        <button id="openShopBtn" type="button" class="top-pill gold">🎰 <span id="ptsDisp">0</span> pt / ガチャ</button>
         <button id="openLbBtn" type="button" class="top-pill">🏆 500mランキング</button>
         <button id="muteMenuBtn" type="button" class="top-pill sm">🔊</button>
       </div>
@@ -257,13 +264,22 @@
     </div>
   </div>
 
-  <!-- スキンショップ -->
+  <!-- スキンガチャ＆装備 -->
   <div id="shopOverlay" class="overlay hidden">
     <div class="card">
-      <h1>チーズスキンショップ</h1>
-      <div class="best-box"><span>所持ポイント（専用エフェクト＆音つき）</span><span class="val" id="shopPtsVal">0 pt</span></div>
+      <h1>🎰 チーズスキンガチャ</h1>
+      <div class="best-box"><span>所持ポイント（被りはpt還元つき）</span><span class="val" id="shopPtsVal">0 pt</span></div>
+      <div class="gacha-panel">
+        <div id="gachaStage" class="gacha-stage">
+          <span style="font-size:12px;opacity:.88">1回 5 pt でスキンをゲット！激レアURレインボーを狙おう</span>
+        </div>
+        <div class="btn-row">
+          <button id="gachaRollBtn" type="button" class="btn btn-primary">🎲 ガチャを回す (5 pt)</button>
+        </div>
+        <div class="gacha-rates">排出確率：<b>N</b> 50% / <b>R</b> 30% / <b>SR</b> 11% / <b>SSR</b> 6% / <b>UR</b> 3%</div>
+      </div>
       <div class="skin-grid" id="skinGrid"></div>
-      <div class="btn-row"><button id="closeShopBtn" type="button" class="btn btn-primary">閉じる</button></div>
+      <div class="btn-row"><button id="closeShopBtn" type="button" class="btn btn-sub">閉じる</button></div>
     </div>
   </div>
 
@@ -334,16 +350,24 @@
 
   const calcRewardPts = dist => Math.max(2, Math.round(clamp(dist, 300, MAX_GOAL) / 200));
 
-  // ---------- チーズスキン定義 ----------
+  // ---------- チーズスキン＆ガチャ確率定義 ----------
+  const GACHA_COST = 5;
+  const RARITY_META = {
+    N:   { label:'N',   color:'#e2e8f0', bg:'rgba(148,163,184,.32)' },
+    R:   { label:'R',   color:'#93c5fd', bg:'rgba(59,130,246,.32)'  },
+    SR:  { label:'SR',  color:'#1f3524', bg:'#ffd23f'               },
+    SSR: { label:'SSR', color:'#072b28', bg:'#00f5d4'               },
+    UR:  { label:'UR',  color:'#1f3524', bg:'linear-gradient(90deg,#ff595e,#ffd23f,#4ade80,#38bdf8,#c084fc)' },
+  };
   const SKINS = [
-    { id:'classic',    name:'チェダー（標準）', cost:0,  rind:'#e3a03a', face:'#f3cf72', swatch:'linear-gradient(135deg,#f3cf72,#e3a03a)', style:'solid',   fx:'チーズ粉',     pCol:['#fff4c2','#f3cf72'], trail:'#fff4d6', tone:1.0 },
-    { id:'white',      name:'モッツァレラ',     cost:5,  rind:'#e8e4d8', face:'#ffffff', swatch:'linear-gradient(135deg,#fff,#dcd6c8)',    style:'solid',   fx:'ふわ雪',       pCol:['#ffffff','#dbeafe'], trail:'#ffffff', tone:1.15 },
-    { id:'blue',       name:'ブルーチーズ',     cost:5,  rind:'#c7cfcc', face:'#eef2ec', swatch:'radial-gradient(circle,#3b6b7a 25%,#eef2ec 65%)', style:'blue', fx:'青ミスト', pCol:['#38bdf8','#7dd3fc'], trail:'#bae6fd', tone:0.9 },
-    { id:'strawberry', name:'いちごチーズ',     cost:10, rind:'#e65c8a', face:'#ffb3c9', swatch:'linear-gradient(135deg,#ffb3c9,#e65c8a)', style:'solid',   fx:'ピンク粒',     pCol:['#ff75a0','#ffc2d4'], trail:'#ffb3c9', tone:1.25 },
-    { id:'matcha',     name:'抹茶チーズ',       cost:10, rind:'#3d6e2e', face:'#84b861', swatch:'linear-gradient(135deg,#84b861,#3d6e2e)', style:'solid',   fx:'舞う茶葉',     pCol:['#84cc16','#bef264'], trail:'#bbf7d0', tone:0.85 },
-    { id:'gold',       name:'ゴールドチーズ',   cost:15, rind:'#d49b00', face:'#fff07a', swatch:'linear-gradient(135deg,#fff49c,#d49b00)', style:'gold',    fx:'黄金キラキラ', pCol:['#ffe066','#ffffff'], trail:'#ffe066', tone:1.35 },
-    { id:'cyber',      name:'サイバーネオン',   cost:20, rind:'#00f5d4', face:'#141b2d', swatch:'linear-gradient(135deg,#00f5d4,#141b2d)', style:'cyber',   fx:'電子スパーク', pCol:['#00f5d4','#38bdf8'], trail:'#00f5d4', tone:1.5 },
-    { id:'rainbow',    name:'レインボー',       cost:25, rind:'#ff595e', face:'#ffd23f', swatch:'linear-gradient(135deg,#ff595e,#ffd23f,#4ade80,#38bdf8,#c084fc)', style:'rainbow', fx:'虹オーラ', pCol:['#ff595e','#ffd23f','#4ade80','#38bdf8','#c084fc'], trail:'#ffd23f', tone:1.4 },
+    { id:'classic',    name:'チェダー（標準）', rarity:'N',   weight:0,  refund:0,  rind:'#e3a03a', face:'#f3cf72', swatch:'linear-gradient(135deg,#f3cf72,#e3a03a)', style:'solid',   fx:'チーズ粉',     pCol:['#fff4c2','#f3cf72'], trail:'#fff4d6', tone:1.0 },
+    { id:'white',      name:'モッツァレラ',     rarity:'N',   weight:26, refund:2,  rind:'#e8e4d8', face:'#ffffff', swatch:'linear-gradient(135deg,#fff,#dcd6c8)',    style:'solid',   fx:'ふわ雪',       pCol:['#ffffff','#dbeafe'], trail:'#ffffff', tone:1.15 },
+    { id:'blue',       name:'ブルーチーズ',     rarity:'N',   weight:24, refund:2,  rind:'#c7cfcc', face:'#eef2ec', swatch:'radial-gradient(circle,#3b6b7a 25%,#eef2ec 65%)', style:'blue', fx:'青ミスト', pCol:['#38bdf8','#7dd3fc'], trail:'#bae6fd', tone:0.9 },
+    { id:'strawberry', name:'いちごチーズ',     rarity:'R',   weight:16, refund:3,  rind:'#e65c8a', face:'#ffb3c9', swatch:'linear-gradient(135deg,#ffb3c9,#e65c8a)', style:'solid',   fx:'ピンク粒',     pCol:['#ff75a0','#ffc2d4'], trail:'#ffb3c9', tone:1.25 },
+    { id:'matcha',     name:'抹茶チーズ',       rarity:'R',   weight:14, refund:3,  rind:'#3d6e2e', face:'#84b861', swatch:'linear-gradient(135deg,#84b861,#3d6e2e)', style:'solid',   fx:'舞う茶葉',     pCol:['#84cc16','#bef264'], trail:'#bbf7d0', tone:0.85 },
+    { id:'gold',       name:'ゴールドチーズ',   rarity:'SR',  weight:11, refund:4,  rind:'#d49b00', face:'#fff07a', swatch:'linear-gradient(135deg,#fff49c,#d49b00)', style:'gold',    fx:'黄金キラキラ', pCol:['#ffe066','#ffffff'], trail:'#ffe066', tone:1.35 },
+    { id:'cyber',      name:'サイバーネオン',   rarity:'SSR', weight:6,  refund:5,  rind:'#00f5d4', face:'#141b2d', swatch:'linear-gradient(135deg,#00f5d4,#141b2d)', style:'cyber',   fx:'電子スパーク', pCol:['#00f5d4','#38bdf8'], trail:'#00f5d4', tone:1.5 },
+    { id:'rainbow',    name:'レインボー',       rarity:'UR',  weight:3,  refund:10, rind:'#ff595e', face:'#ffd23f', swatch:'linear-gradient(135deg,#ff595e,#ffd23f,#4ade80,#38bdf8,#c084fc)', style:'rainbow', fx:'虹オーラ', pCol:['#ff595e','#ffd23f','#4ade80','#38bdf8','#c084fc'], trail:'#ffd23f', tone:1.4 },
   ];
   const getSkinObj = id => SKINS.find(s => s.id === id) || SKINS[0];
 
@@ -383,6 +407,7 @@
       caught(){ tone(220, 0.18, 'sawtooth', 0.15, 130, 0); tone(165, 0.28, 'sawtooth', 0.15, 95, 0.14); },
       win(){ [523,659,784,1047].forEach((f,i)=>tone(f, i===3?0.36:0.13, 'triangle', 0.16, f, i*0.09)); },
       buy(){ [587,880,1175].forEach((f,i)=>tone(f, 0.14, 'sine', 0.14, f, i*0.07)); },
+      rare(){ [523,659,784,1047,1319].forEach((f,i)=>tone(f, i===4?0.35:0.12, 'triangle', 0.15, f*1.04, i*0.07)); },
     };
   })();
 
@@ -462,7 +487,7 @@
     normal: { label:'通常モード', hint:'AI追っ手から逃げ切ってゴールしよう！距離とカメラ高さのみ変更でき、距離が長いほど獲得ポイントが増えます。', goalDist:3000, speed:14, vxMax:6, chasers:6, chSpeed:1.0, boardGap:25, camUp:6 },
     board:  { label:'板よけモード', hint:'左右の板を高速で避けてゴールを目指せ！人間側は板をすり抜けます。', goalDist:3000, speed:75, vxMax:32, chasers:60, chSpeed:1.0, boardGap:25, camUp:48 },
     human:  { label:'人間モード（追っ手）', hint:'障害物をすり抜けられます！矢印/WASDで走り、Spaceか右下ボタンで飛びついて捕まえよう。', goalDist:3000, speed:12, vxMax:7, chasers:6, chSpeed:1.05, boardGap:25, camUp:6 },
-    race:   { label:'チーズレース', hint:'ミニマップ＆順位バー搭載！ノーマルは距離とカメラ高さのみ変更可能で、距離に応じたポイントがもらえます。', goalDist:3000, speed:22, vxMax:11, chasers:6, chSpeed:1.0, boardGap:28, camUp:11 },
+    race:   { label:'チーズレース', hint:'跳ねない高速レース！スペシャルは超ロングくねくね橋＆即落下穴つき。ノーマル1位でポイント獲得！', goalDist:3000, speed:22, vxMax:11, chasers:6, chSpeed:1.0, boardGap:28, camUp:11 },
     ta500:  { label:'500mタイムアタック', hint:'人なし・ノーマル500m固定の公式タイム計測！好タイムを出して全国ランキング上位を目指そう。', goalDist:500, speed:14, vxMax:6.5, chasers:0, chSpeed:1.0, boardGap:25, camUp:6 },
     online: { label:'オンライン対戦', hint:'最大6人の鬼ごっこ＆レース！待機場所でトークでき、連戦時は役割交代＆全員「残る」で自動スタート！', goalDist:3000, speed:16, vxMax:8, chasers:0, chSpeed:1.05, boardGap:28, camUp:8 },
   };
@@ -489,7 +514,7 @@
     lastSend:0, snap:null, chatLog:[], stayReady:new Set(), stayLaunchTimer:null
   };
 
-  const SLOPE = 0.9, SLOPE_ANG = Math.atan(SLOPE), CH_ALLOC = 300, SP_LEN = 50;
+  const SLOPE = 0.9, SLOPE_ANG = Math.atan(SLOPE), CH_ALLOC = 300, SP_LEN = 75;
   const TILT_KICK = 0.35, TILT_SPRING = 30, TILT_DAMP = 4, TILT_DRIFT = 3, JOY_R = 50, JOY_DEAD = 0.12, PUSH_ACC = 0.8, BRAKE_ACC = 6;
   const CATCHUP_DIST = 10, CATCHUP = 3.5, SPEED_VAR = 0.3, DIVE_RANGE = 3.0, DIVE_BACK = 0.5, DIVE_DX = 2.2, WINDUP = 0.2;
   const DIVE_T = 0.42, DIVE_REACH = 0.9, DIVE_SPIN = 2.2, AIM = 0.7, CATCH_WINDOW = DIVE_T + 0.35, CATCH_HEIGHT = 0.95;
@@ -519,7 +544,7 @@
   }
   const formatBest = (m, v) => v === null ? '---' : (m === 'race' || m === 'ta500' ? `最速 ${v.toFixed(2)} 秒` : m === 'human' ? `最短 ${Math.round(v)} m` : `${Math.round(v)} m`);
 
-  // ---------- 地形＆スペシャルコース ----------
+  // ---------- 地形＆スペシャルコース（長くてつながったくねくね橋） ----------
   function bump(x, s){
     return 0.5 * Math.sin(0.31 * s + 1.4 * Math.sin(0.043 * s)) * (0.75 + 0.25 * Math.sin(0.37 * x + 0.11 * s))
          + 0.14 * Math.sin(0.83 * s + 0.6 * x + 2.0) + 0.08 * Math.sin(1.37 * s - 0.9 * x + 0.5)
@@ -535,29 +560,38 @@
     if (cfg.course !== 'special' || idx < 1) return null;
     if (spCache.has(idx)) return spCache.get(idx);
     const s0 = idx * SP_LEN;
-    if (s0 > cfg.goalDist - 35){ spCache.set(idx, null); return null; }
-    const rnd = rand(obSeed * 9187 + idx * 3571), pattern = idx % 3;
+    if (s0 > cfg.goalDist - 40){ spCache.set(idx, null); return null; }
+    const rnd = rand(obSeed * 9187 + idx * 3571);
     const sec = { idx, s0, type:'holes', valley:null, bridges:[], holes:[], boosts:[] };
-    if (pattern === 2){
+    if (idx % 2 === 1){
       sec.type = 'bridge';
-      const vs = s0 + 12, ve = s0 + 38, bx = (rnd() * 2 - 1) * (cfg.halfW - 3.6);
+      const vs = s0 + 9, ve = s0 + 67;
       sec.valley = { s0:vs, s1:ve };
-      if (rnd() < 0.5){
-        const mid = (vs + ve) * 0.5, bx2 = clamp(bx + (bx > 0 ? -4.5 : 4.5), -cfg.halfW + 3.0, cfg.halfW - 3.0);
-        sec.bridges.push({ x:bx, s0:vs - 1.2, s1:mid + 1.8, w:2.3 }, { x:bx2, s0:mid - 1.8, s1:ve + 1.2, w:2.3 });
-      } else sec.bridges.push({ x:bx, s0:vs - 1.2, s1:ve + 1.2, w:2.3 });
-      sec.boosts.push({ x:bx, s:s0 + 5.5, w:2.6, len:4.2 });
-    } else {
-      const nH = pattern === 0 ? 2 : 3;
-      for (let i = 0; i < nH; i++){
-        const hw = 4.6 + rnd() * 2.2, hl = 5.5 + rnd() * 2.5;
-        sec.holes.push({ x:(rnd() * 2 - 1) * (cfg.halfW - hw * 0.5 - 1.5), s:s0 + 10 + i * 13, w:hw, len:hl });
+      const bs0 = vs - 1.8, be = ve + 1.8, segs = 28, bw = 1.85;
+      const amp = Math.max(3.5, cfg.halfW - 2.2), dir = rnd() < 0.5 ? 1 : -1;
+      const f1 = 1.5 + rnd() * 0.9, f2 = 3.1 + rnd() * 1.4, ph1 = rnd() * TAU, ph2 = rnd() * TAU;
+      const startX = (rnd() * 2 - 1) * (cfg.halfW - 3.6);
+      const bxAt = t => {
+        const env = Math.sin(Math.PI * t);
+        const wv = dir * Math.sin(t * TAU * f1 + ph1) * 0.72 + Math.sin(t * TAU * f2 + ph2) * 0.28;
+        return clamp(startX * (1 - env * 0.75) + wv * amp * Math.min(1, env * 1.85 + 0.2), -cfg.halfW + 1.9, cfg.halfW - 1.9);
+      };
+      for (let k = 0; k < segs; k++){
+        const t0 = k / segs, t1 = (k + 1) / segs;
+        sec.bridges.push({ s0:lerp(bs0, be, t0), s1:lerp(bs0, be, t1), x0:bxAt(t0), x1:bxAt(t1), w:bw });
       }
-      const nP = 1 + (rnd() < 0.65 ? 1 : 0);
+      sec.boosts.push({ x:bxAt(0), s:s0 + 4.2, w:2.6, len:4.2 });
+    } else {
+      const nH = 3 + (rnd() < 0.5 ? 1 : 0);
+      for (let i = 0; i < nH; i++){
+        const hw = 4.8 + rnd() * 2.4, hl = 6.0 + rnd() * 2.8;
+        sec.holes.push({ x:(rnd() * 2 - 1) * (cfg.halfW - hw * 0.5 - 1.5), s:s0 + 11 + i * 15, w:hw, len:hl });
+      }
+      const nP = 2;
       for (let i = 0; i < nP; i++){
-        const ps = s0 + 6 + i * 21; let px = (rnd() * 2 - 1) * (cfg.halfW - 2.4);
+        const ps = s0 + 5 + i * 31; let px = (rnd() * 2 - 1) * (cfg.halfW - 2.4);
         for (const h of sec.holes) if (Math.abs(ps - h.s) < h.len * 0.8 + 3 && Math.abs(px - h.x) < h.w * 0.7 + 1.8) px = h.x > 0 ? -cfg.halfW + 3.2 : cfg.halfW - 3.2;
-        sec.boosts.push({ x:px, s:ps, w:2.5, len:4.4 });
+        sec.boosts.push({ x:px, s:ps, w:2.6, len:4.4 });
       }
     }
     spCache.set(idx, sec); return sec;
@@ -574,9 +608,12 @@
       const sec = getSpSection(Math.floor(s / SP_LEN));
       if (sec){
         for (const b of sec.bridges){
-          if (s >= b.s0 && s <= b.s1 && Math.abs(x - b.x) <= b.w * 0.5){
-            const t = clamp((s - b.s0) / Math.max(0.1, b.s1 - b.s0), 0, 1);
-            return { solid:true, y:lerp(ground(b.x, b.s0), ground(b.x, b.s1), t) + 0.12, onBridge:true };
+          if (s >= b.s0 - 0.2 && s <= b.s1 + 0.2){
+            const t = clamp((s - b.s0) / Math.max(0.01, b.s1 - b.s0), 0, 1);
+            const cx = lerp(b.x0, b.x1, t);
+            if (Math.abs(x - cx) <= b.w * 0.5 + 0.12){
+              return { solid:true, y:lerp(ground(b.x0, b.s0), ground(b.x1, b.s1), t) + 0.16, onBridge:true };
+            }
           }
         }
         if (isTerrainVoid(x, s)) return { solid:false, y:-1e9, onBridge:false };
@@ -586,8 +623,8 @@
   }
   function findSafeRespawn(s){
     const sec = getSpSection(Math.floor(s / SP_LEN));
-    if (sec && sec.valley && s >= sec.valley.s0 - 2) return { s:Math.max(2, sec.valley.s0 - 5), x:sec.bridges[0] ? sec.bridges[0].x : 0 };
-    for (let back = 7; back <= 24; back += 3){
+    if (sec && sec.valley && s >= sec.valley.s0 - 2) return { s:Math.max(2, sec.valley.s0 - 5), x:sec.bridges[0] ? sec.bridges[0].x0 : 0 };
+    for (let back = 7; back <= 26; back += 3){
       const ts = Math.max(2, s - back);
       for (const tx of [0, -3.5, 3.5, -6.5, 6.5]) if (Math.abs(tx) <= cfg.xlim && !isTerrainVoid(tx, ts) && !isTerrainVoid(tx, ts + 2)) return { s:ts, x:tx };
     }
@@ -758,33 +795,56 @@
     posts.instanceMatrix.needsUpdate = rails.instanceMatrix.needsUpdate = true;
   }
 
-  const bridgeMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1,0.35,1), new THREE.MeshStandardMaterial({ map:boardTex(), roughness:0.8 }), 24);
-  const boostMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1,0.14,1), new THREE.MeshStandardMaterial({ map:boostTex(), emissive:lin('#007788'), emissiveIntensity:0.55, roughness:0.4 }), 40);
-  const rimMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1,0.16,1), new THREE.MeshStandardMaterial({ color:lin('#f59e0b'), roughness:0.7 }), 140);
+  const MAX_BRIDGES = 120;
+  const bridgeMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1,0.36,1), new THREE.MeshStandardMaterial({ map:boardTex(), roughness:0.8 }), MAX_BRIDGES);
+  const boostMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1,0.55,1), new THREE.MeshStandardMaterial({ map:boostTex(), emissive:lin('#007788'), emissiveIntensity:0.6, roughness:0.35 }), 40);
+  const rimMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1,0.22,1), new THREE.MeshStandardMaterial({ color:lin('#f59e0b'), roughness:0.7 }), 140);
   for (const m of [bridgeMesh, boostMesh, rimMesh]){ m.frustumCulled = false; m.receiveShadow = true; scene.add(m); } bridgeMesh.castShadow = true;
+  const spDummy = new THREE.Object3D(), spTarget = new THREE.Vector3();
   function drawSpecialProps(){
     if (cfg.course !== 'special'){ bridgeMesh.count = boostMesh.count = rimMesh.count = 0; return; }
     let bi = 0, pi = 0, ri = 0;
-    const i0 = Math.max(1, Math.floor((S0 - 30) / SP_LEN)), i1 = Math.floor((S0 + 170) / SP_LEN);
+    const i0 = Math.max(1, Math.floor((S0 - 30) / SP_LEN)), i1 = Math.floor((S0 + 185) / SP_LEN);
     for (let idx = i0; idx <= i1; idx++){
       const sec = getSpSection(idx); if (!sec) continue;
       for (const b of sec.bridges){
-        if (bi >= 24) break;
-        const y1 = ground(b.x, b.s0)+0.12, y2 = ground(b.x, b.s1)+0.12, len = b.s1 - b.s0;
-        rel(dummy.position, (b.s0+b.s1)*0.5, b.x, (y1+y2)*0.5-0.17); dummy.rotation.set(Math.atan2(y2-y1, len),0,0); dummy.scale.set(b.w,1,Math.hypot(len,y2-y1)); dummy.updateMatrix();
-        bridgeMesh.setMatrixAt(bi++, dummy.matrix);
+        if (bi >= MAX_BRIDGES) break;
+        const y0 = ground(b.x0, b.s0) + 0.16, y1 = ground(b.x1, b.s1) + 0.16;
+        const xm = (b.x0 + b.x1) * 0.5, sm = (b.s0 + b.s1) * 0.5, ym = (y0 + y1) * 0.5 - 0.18;
+        const segLen = Math.hypot(b.x1 - b.x0, y1 - y0, b.s1 - b.s0) + 0.56;
+        rel(spDummy.position, sm, xm, ym);
+        rel(spTarget, b.s1, b.x1, y1 - 0.18);
+        spDummy.scale.set(b.w, 1, segLen);
+        spDummy.lookAt(spTarget);
+        spDummy.updateMatrix();
+        bridgeMesh.setMatrixAt(bi++, spDummy.matrix);
       }
       for (const p of sec.boosts){
         if (pi >= 40) break;
-        const y1 = ground(p.x, p.s-p.len/2), y2 = ground(p.x, p.s+p.len/2);
-        rel(dummy.position, p.s, p.x, (y1+y2)/2+0.14); dummy.rotation.set(Math.atan2(y2-y1, p.len),0,0); dummy.scale.set(p.w,1,Math.hypot(p.len,y2-y1)); dummy.updateMatrix();
-        boostMesh.setMatrixAt(pi++, dummy.matrix);
+        const hw = p.w * 0.5, hl = p.len * 0.5;
+        const y1 = ground(p.x, p.s - hl), y2 = ground(p.x, p.s + hl), yc = (y1 + y2) * 0.5;
+        const slS = (y2 - y1) / p.len, rx = Math.atan2(y2 - y1, p.len);
+        let lift = 0;
+        for (const dx of [-hw, 0, hw]) for (const ds of [-hl, 0, hl]){
+          const g = ground(p.x + dx, p.s + ds);
+          const diff = g - (yc + slS * ds);
+          if (diff > lift) lift = diff;
+        }
+        const topY = yc + lift + 0.15;
+        rel(spDummy.position, p.s, p.x, topY - 0.275 / Math.max(0.5, Math.cos(rx)));
+        spDummy.rotation.set(rx, 0, 0);
+        spDummy.scale.set(p.w, 1, Math.hypot(p.len, y2 - y1));
+        spDummy.updateMatrix();
+        boostMesh.setMatrixAt(pi++, spDummy.matrix);
       }
       for (const h of sec.holes){
         if (ri + 4 > 140) break;
         for (const [ex,es,ew,el] of [[h.x,h.s-h.len/2,h.w+0.5,0.35],[h.x,h.s+h.len/2,h.w+0.5,0.35],[h.x-h.w/2,h.s,0.35,h.len],[h.x+h.w/2,h.s,0.35,h.len]]){
-          rel(dummy.position, es, ex, ground(ex, es)+0.08); dummy.rotation.set(-SLOPE_ANG,0,0); dummy.scale.set(ew,1,el/Math.cos(SLOPE_ANG)); dummy.updateMatrix();
-          rimMesh.setMatrixAt(ri++, dummy.matrix);
+          rel(spDummy.position, es, ex, ground(ex, es) + 0.11);
+          spDummy.rotation.set(-SLOPE_ANG, 0, 0);
+          spDummy.scale.set(ew, 1, el / Math.cos(SLOPE_ANG));
+          spDummy.updateMatrix();
+          rimMesh.setMatrixAt(ri++, spDummy.matrix);
         }
       }
     }
@@ -971,7 +1031,10 @@
       if (kind==='bush'){ o.r=0.7+rnd()*0.5; o.h=0.9+rnd()*0.5; o.shape=Math.floor(rnd()*BUSH_VARIANTS); }
       if (kind==='log'){ o.r=0.2+rnd()*0.1; o.len=2+rnd()*2.5; o.yaw=0; } if (kind==='bale'){ o.r=0.65; o.h=1.2; }
       const half = (kind === 'log' ? o.len/2 : o.r) + 0.3; o.x = -cfg.halfW + half + rnd() * 2 * (cfg.halfW - half);
-      if (cfg.course === 'special'){ const sec = getSpSection(Math.floor(os / SP_LEN)); if (sec && (sec.type === 'bridge' || isTerrainVoid(o.x, os) || isTerrainVoid(o.x-half, os) || isTerrainVoid(o.x+half, os))) continue; }
+      if (cfg.course === 'special'){
+        const sec = getSpSection(Math.floor(os / SP_LEN));
+        if (sec && (sec.type === 'bridge' || isTerrainVoid(o.x, os) || isTerrainVoid(o.x-half, os) || isTerrainVoid(o.x+half, os) || sec.boosts.some(p => Math.abs(os - p.s) < p.len * 0.6 + 2.4 && Math.abs(o.x - p.x) < p.w * 0.5 + half + 0.9))) continue;
+      }
       o.mesh = takeMesh(o); obstacles.push(o);
     }
   }
@@ -1019,7 +1082,7 @@
       c.x+=_n[0]*d; c.y+=_n[1]*d; c.s+=_n[2]*d; const vn = c.vx*_n[0] + c.vy*_n[1] + c.v*_n[2];
       if (vn < 0){
         if (o.kind==='board' && _n[2] < -0.5){ c.v=-2.5; c.vx*=.2; c.vy=Math.max(0,c.vy); }
-        else { c.vx-=(1+OB_BOUNCE)*vn*_n[0]; c.vy-=(1+OB_BOUNCE)*vn*_n[1]; c.v-=(1+OB_BOUNCE)*vn*_n[2]; c.vx*=OB_LOSS; c.v*=OB_LOSS; c.grounded=false; }
+        else { c.vx-=(1+OB_BOUNCE)*vn*_n[0]; c.vy-=(1+OB_BOUNCE)*vn*_n[1]; c.v-=(1+OB_BOUNCE)*vn*_n[2]; c.vx*=OB_LOSS; c.v*=OB_LOSS; if (cfg.isRace) c.vy = Math.min(0, c.vy); else c.grounded=false; }
         c.tiltV += (Math.random()-.5)*Math.min(20,Math.abs(vn))*TILT_KICK*3;
         if (Math.abs(vn) > 2.5){ burstSkinFx(c, 8); if (isMyCheese(c)) SFX.hit(); }
       }
@@ -1109,12 +1172,21 @@
   function cheeseAIInput(ch){
     let steer=0, pushY=cfg.isRace?(.62+.38*ch.aiSpeedK):.35;
     if (cfg.course==='special'){
-      const lookS=ch.s+11, sNow=getSpSection(Math.floor(ch.s/SP_LEN)), sAh=getSpSection(Math.floor(lookS/SP_LEN));
+      const sNow=getSpSection(Math.floor(ch.s/SP_LEN)), sAh=getSpSection(Math.floor((ch.s+9)/SP_LEN));
       const sec=(sNow&&sNow.valley&&ch.s<=sNow.valley.s1+2)?sNow:sAh;
-      if (sec&&sec.valley&&lookS>=sec.valley.s0-4&&ch.s<=sec.valley.s1+1){
+      if (sec&&sec.valley&&ch.s+10>=sec.valley.s0-3&&ch.s<=sec.valley.s1+1.5){
+        const targetS=clamp(ch.s+3.2, sec.valley.s0-1.5, sec.valley.s1+1.5);
         let tb=sec.bridges[0], bd=999;
-        for(const b of sec.bridges){ const d=Math.abs(ch.s+4-clamp(ch.s+4,b.s0,b.s1))+Math.abs(ch.x-b.x)*.25; if(d<bd){bd=d;tb=b;} }
-        if(tb) steer+=clamp((tb.x-ch.x)*.75,-1,1)*1.9;
+        for(const b of sec.bridges){
+          const mid=(b.s0+b.s1)*0.5, d=Math.abs(targetS-mid);
+          if(d<bd){ bd=d; tb=b; }
+        }
+        if(tb){
+          const t=clamp((targetS-tb.s0)/Math.max(0.01,tb.s1-tb.s0),0,1);
+          const bx=lerp(tb.x0,tb.x1,t);
+          steer+=clamp((bx-ch.x)*0.95,-1,1)*2.4;
+          if(Math.abs(bx-ch.x)>1.2) pushY=0.1;
+        }
       } else if(sec){
         for(const h of sec.holes){ const ah=h.s-ch.s; if(ah>-h.len*.4&&ah<15&&Math.abs(ch.x-h.x)<h.w/2+1.3) steer+=((h.x>0&&h.x-h.w/2>-cfg.halfW+2.2)?-1:(h.x<0&&h.x+h.w/2<cfg.halfW-2.2)?1:(ch.x<h.x?-1:1))*2.2; }
         for(const p of sec.boosts){ const ah=p.s-ch.s; if(ah>.5&&ah<14&&Math.abs(ch.x-p.x)<4.5) steer+=clamp((p.x-ch.x)*.4,-.8,.8); }
@@ -1163,6 +1235,7 @@
   function updateCheeseOne(c, dt){
     if(c.held){ const p=c.held.p, k=c.hand*3; c.x=p[k]; c.y=p[k+1]; c.s=p[k+2]; return; }
     if(c.boostT>0) c.boostT=Math.max(0,c.boostT-dt); if(c.boostCool>0) c.boostCool=Math.max(0,c.boostCool-dt);
+    const wasGrounded = c.grounded;
     if(game==='playing'){
       const k=c.grounded?1:cfg.airControl, ctrl=c.finished?{x:0,y:-.6}:(c.ctrlId==='ai'?cheeseAIInput(c):(getCtrlForId(c.ctrlId,false)||cheeseAIInput(c)));
       const vm=cfg.mode==='human'?4.2:cfg.vxMax, la=cfg.mode==='human'?18:cfg.latAcc, ps=Math.max(1,cfg.targetSpeed/9.5);
@@ -1176,23 +1249,45 @@
     c.s+=c.v*dt; c.x+=c.vx*dt;
     if(game==='playing'&&!c.finished) cheeseObstacles(c);
     if(c.x<-cfg.xlim){c.x=-cfg.xlim;c.vx=Math.max(0,c.vx);} if(c.x>cfg.xlim){c.x=cfg.xlim;c.vx=Math.min(0,c.vx);}
-    c.vy-=cfg.gFall*dt; c.y+=c.vy*dt;
+
     const sf=surfaceAt(c.x,c.s), gy=sf.y+cfg.cheeseR;
-    if(sf.solid&&c.y<=gy){
-      const gvy=slopeS(c.x,c.s)*c.v+(sf.onBridge?0:slopeX(c.x,c.s)*c.vx), hit=gvy-c.vy;
-      if(hit>cfg.bounceMin){
-        c.vy=gvy+hit*cfg.bounce; c.tiltV+=(Math.random()-.5)*hit*TILT_KICK*4;
-        if(game==='playing'&&!sf.onBridge)c.vx+=(Math.random()-.5)*hit*.3;
-        if(game==='playing'&&hit>2.6){ burstSkinFx(c, 5); if(isMyCheese(c)) SFX.bounce(hit); }
-      } else c.vy=gvy;
-      c.y=gy; c.grounded=true;
-    } else if(!sf.solid||c.y-gy>.03) c.grounded=false;
+    if(!sf.solid){
+      c.grounded=false;
+      const dropVy=slopeS(c.x,c.s)*Math.max(0,c.v)-(cfg.isRace?24:14);
+      if(c.vy>dropVy) c.vy=dropVy;
+      c.vy-=(cfg.isRace?75:24)*dt;
+      c.y+=c.vy*dt;
+    } else if(cfg.isRace){
+      c.vy-=cfg.gFall*dt; c.y+=c.vy*dt;
+      const gvy=slopeS(c.x,c.s)*c.v+(sf.onBridge?0:slopeX(c.x,c.s)*c.vx);
+      const fellBelowRim = cfg.course==='special' && !wasGrounded && c.y < gy - 0.7;
+      if(fellBelowRim){
+        c.grounded=false;
+        c.vy=Math.min(c.vy, slopeS(c.x,c.s)*Math.max(0,c.v)-24);
+      } else if(wasGrounded || c.y<=gy){
+        c.y=gy; c.vy=gvy; c.grounded=true;
+      } else {
+        c.grounded=false;
+      }
+    } else {
+      c.vy-=cfg.gFall*dt; c.y+=c.vy*dt;
+      const fellBelowRim = cfg.course==='special' && !wasGrounded && c.y < gy - 0.9;
+      if(!fellBelowRim && c.y<=gy){
+        const gvy=slopeS(c.x,c.s)*c.v+(sf.onBridge?0:slopeX(c.x,c.s)*c.vx), hit=gvy-c.vy;
+        if(hit>cfg.bounceMin){
+          c.vy=gvy+hit*cfg.bounce; c.tiltV+=(Math.random()-.5)*hit*TILT_KICK*4;
+          if(game==='playing'&&!sf.onBridge)c.vx+=(Math.random()-.5)*hit*.3;
+          if(game==='playing'&&hit>2.6){ burstSkinFx(c, 5); if(isMyCheese(c)) SFX.bounce(hit); }
+        } else c.vy=gvy;
+        c.y=gy; c.grounded=true;
+      } else if(fellBelowRim || c.y-gy>.03) c.grounded=false;
+    }
 
     if(game==='playing'&&!c.finished){
       checkSpecialBoost(c);
-      if(cfg.course==='special'&&c.y<ground(c.x,c.s)-4.2){
-        const rp=findSafeRespawn(c.s); c.s=rp.s; c.x=rp.x; c.y=surfaceAt(rp.x,rp.s).y+cfg.cheeseR+1;
-        c.v=cfg.targetSpeed*.45; c.vx=0; c.vy=0; c.tilt=0; c.tiltV=0; c.boostT=0; c.grounded=false;
+      if(cfg.course==='special'&&c.y<ground(c.x,c.s)-3.8){
+        const rp=findSafeRespawn(c.s); c.s=rp.s; c.x=rp.x; c.y=surfaceAt(rp.x,rp.s).y+cfg.cheeseR+(cfg.isRace?0.05:1);
+        c.v=cfg.targetSpeed*.45; c.vx=0; c.vy=0; c.tilt=0; c.tiltV=0; c.boostT=0; c.grounded=cfg.isRace;
         if(isMyCheese(c)){ trail.length=0; showToast('落下！少し戻されました','fall'); SFX.fall(); }
       }
     }
@@ -1366,7 +1461,17 @@
         const sec=getSpSection(idx); if(!sec)continue;
         if(sec.valley){ const y1=toY(sec.valley.s1), y2=toY(sec.valley.s0); mmCtx.fillStyle='#0c1512'; mmCtx.fillRect(pad, y1, innerW, y2-y1); }
         for(const h of sec.holes){ const x1=toX(h.x-h.w/2), x2=toX(h.x+h.w/2), y1=toY(h.s+h.len/2), y2=toY(h.s-h.len/2); mmCtx.fillStyle='#0c1512'; mmCtx.fillRect(x1,y1,x2-x1,y2-y1); mmCtx.strokeStyle='#f59e0b'; mmCtx.lineWidth=1; mmCtx.strokeRect(x1,y1,x2-x1,y2-y1); }
-        for(const b of sec.bridges){ const x1=toX(b.x-b.w/2), x2=toX(b.x+b.w/2), y1=toY(b.s1), y2=toY(b.s0); mmCtx.fillStyle='#d69e56'; mmCtx.fillRect(x1,y1,x2-x1,y2-y1); }
+        if(sec.bridges.length){
+          mmCtx.strokeStyle='#d69e56';
+          mmCtx.lineWidth=Math.max(4, (sec.bridges[0].w / (cfg.halfW * 2)) * innerW);
+          mmCtx.lineCap='round'; mmCtx.lineJoin='round';
+          mmCtx.beginPath();
+          sec.bridges.forEach((b, bi) => {
+            if(bi===0) mmCtx.moveTo(toX(b.x0), toY(b.s0));
+            mmCtx.lineTo(toX(b.x1), toY(b.s1));
+          });
+          mmCtx.stroke();
+        }
         for(const p of sec.boosts){ const x1=toX(p.x-p.w/2), x2=toX(p.x+p.w/2), y1=toY(p.s+p.len/2), y2=toY(p.s-p.len/2); mmCtx.fillStyle='#00f5d4'; mmCtx.fillRect(x1,y1,x2-x1,y2-y1); }
       }
     }
@@ -1514,9 +1619,9 @@
       cfg.bounce=0;cfg.bounceMin=1e30;cfg.airControl=1;cfg.chAddEvery=1e5;cfg.startDelay=isOn?.5:.01;cfg.startGrace=1;cfg.runAcc=Math.max(30,cfg.targetSpeed*1.6);cfg.chVx=Math.max(10,cfg.vxMax*.55);
       cfg.boardW=cfg.halfW;cfg.thigh=.1;cfg.shin=.7;cfg.camBack=5;cfg.camFollowX=1;cfg.camVfovMax=110;
     } else {
-      cfg.halfW=(isRace||course==='special')?10:8;cfg.cheeseR=.32;cfg.cheeseW=.2;cfg.gFall=11.5;cfg.gAlong=9.8*Math.sin(SLOPE_ANG)*Math.pow(cfg.targetSpeed/9.5,1.3);
-      cfg.drag=cfg.gAlong/(cfg.targetSpeed*cfg.targetSpeed);cfg.turnCost=course==='special'?.03:.1;cfg.latAcc=Math.max(26,cfg.vxMax*5.5);
-      cfg.bounce=course==='special'?.15:.3;cfg.bounceMin=course==='special'?2.2:1.2;cfg.airControl=course==='special'?.85:.6;cfg.chAddEvery=100;
+      cfg.halfW=(isRace||course==='special')?10:8;cfg.cheeseR=.32;cfg.cheeseW=.2;cfg.gFall=isRace?38:11.5;cfg.gAlong=9.8*Math.sin(SLOPE_ANG)*Math.pow(cfg.targetSpeed/9.5,1.3);
+      cfg.drag=cfg.gAlong/(cfg.targetSpeed*cfg.targetSpeed);cfg.turnCost=course==='special'?.02:.1;cfg.latAcc=Math.max(26,cfg.vxMax*(course==='special'?6.5:5.5));
+      cfg.bounce=isRace?0:(course==='special'?.15:.3);cfg.bounceMin=isRace?1e30:(course==='special'?2.2:1.2);cfg.airControl=isRace?1:(course==='special'?.85:.6);cfg.chAddEvery=100;
       cfg.startDelay=cfg.humanPlayerCount>0?.5:1;cfg.startGrace=cfg.humanPlayerCount>0?1:2;cfg.runAcc=Math.max(7,cfg.targetSpeed*.8);cfg.chVx=Math.max(3.2,cfg.vxMax*.7);
       cfg.thigh=.43;cfg.shin=.43;cfg.camBack=cfg.myRole==='human'?7:8;cfg.camFollowX=.75;cfg.camVfovMax=68;
     }
@@ -1787,22 +1892,73 @@
     const ha=assign['host']; startMatchInternal(true,seed,ha.role,ha.idx,tc,hc,assign,labels,skins);
   }
 
-  // ---------- スキンショップ＆全国ランキングUI ----------
+  // ---------- スキンガチャ＆全国ランキングUI ----------
+  let gachaRolling = false;
+  const gachaPool = SKINS.filter(s => s.weight > 0);
+  function pickGachaSkin(){
+    const total = gachaPool.reduce((a, s) => a + s.weight, 0);
+    let r = Math.random() * total;
+    for(const s of gachaPool){ if(r < s.weight) return s; r -= s.weight; }
+    return gachaPool[0];
+  }
+  function setGachaStageSkin(sk, note){
+    const rm = RARITY_META[sk.rarity] || RARITY_META.N;
+    $('gachaStage').innerHTML = `<span class="skin-swatch" style="background:${sk.swatch};width:38px;height:38px"></span><div style="text-align:left"><div><i class="rar-badge" style="background:${rm.bg};color:${rm.color}">${rm.label}</i><strong style="font-size:13px">${sk.name}</strong></div><div style="font-size:11px;color:#ffd23f;font-weight:800;margin-top:2px">${note}</div></div>`;
+  }
+  function rollGacha(){
+    if(gachaRolling) return;
+    if(profile.pts < GACHA_COST){ SFX.hit(); showToast(`あと ${GACHA_COST - profile.pts} pt 必要です`, 'fall'); return; }
+    profile.pts -= GACHA_COST; saveProfile();
+    gachaRolling = true;
+    const btn = $('gachaRollBtn'), st = $('gachaStage');
+    btn.disabled = true; st.classList.add('rolling');
+    const winSk = pickGachaSkin();
+    let stepCnt = 0;
+    const iv = setInterval(() => {
+      const tmp = gachaPool[Math.floor(Math.random() * gachaPool.length)];
+      setGachaStageSkin(tmp, '抽選中…');
+      SFX.click();
+      if(++stepCnt >= 11){
+        clearInterval(iv);
+        gachaRolling = false;
+        st.classList.remove('rolling');
+        const isDup = profile.owned.includes(winSk.id);
+        if(isDup){
+          profile.pts += winSk.refund;
+          saveProfile();
+          setGachaStageSkin(winSk, `ダブり還元 +${winSk.refund} pt！`);
+          showToast(`${winSk.name}（ダブり +${winSk.refund}pt）`, '');
+        } else {
+          profile.owned.push(winSk.id);
+          profile.skin = winSk.id;
+          saveProfile();
+          applyCheeseSkin(0, profile.skin, null);
+          setGachaStageSkin(winSk, `NEW! ゲット＆自動装備（効果: ${winSk.fx}）`);
+          showToast(`${winSk.rarity} ${winSk.name} 獲得！`, 'boost');
+        }
+        if(winSk.rarity === 'UR' || winSk.rarity === 'SSR' || winSk.rarity === 'SR') SFX.rare(); else SFX.buy();
+        renderShop();
+      }
+    }, 65);
+  }
   function renderShop(){
     $('shopPtsVal').textContent = `${profile.pts} pt`;
+    const btn = $('gachaRollBtn');
+    if(btn){ btn.disabled = gachaRolling || profile.pts < GACHA_COST; btn.textContent = `🎲 ガチャを回す (${GACHA_COST} pt)`; }
     const grid = $('skinGrid'); grid.innerHTML = '';
     for(const sk of SKINS){
       const owned = profile.owned.includes(sk.id), eq = profile.skin === sk.id;
-      const btn = document.createElement('button'); btn.type = 'button';
-      btn.className = 'skin-item' + (eq ? ' equipped' : '');
-      const status = eq ? '装備中' : owned ? 'タップで装備' : `${sk.cost} pt で解放`;
-      btn.innerHTML = `<span class="skin-swatch" style="background:${sk.swatch}"></span><span class="skin-meta"><strong>${sk.name}</strong><span>${status}</span><small>効果: ${sk.fx}</small></span>`;
-      btn.addEventListener('click', () => {
+      const rm = RARITY_META[sk.rarity] || RARITY_META.N;
+      const btnEl = document.createElement('button'); btnEl.type = 'button';
+      btnEl.className = 'skin-item' + (eq ? ' equipped' : owned ? '' : ' locked-skin');
+      const status = eq ? '装備中' : owned ? 'タップで装備' : `未所持（${sk.weight}%）`;
+      btnEl.innerHTML = `<span class="skin-swatch" style="background:${sk.swatch}"></span><span class="skin-meta"><strong><i class="rar-badge" style="background:${rm.bg};color:${rm.color}">${rm.label}</i>${sk.name}</strong><span>${status}</span><small>効果: ${sk.fx}</small></span>`;
+      btnEl.addEventListener('click', () => {
+        if(gachaRolling) return;
         if(owned){ profile.skin = sk.id; saveProfile(); applyCheeseSkin(0, profile.skin, null); SFX.click(); renderShop(); }
-        else if(profile.pts >= sk.cost){ profile.pts -= sk.cost; profile.owned.push(sk.id); profile.skin = sk.id; saveProfile(); applyCheeseSkin(0, profile.skin, null); SFX.buy(); renderShop(); showToast(`${sk.name}を解放！`,'boost'); }
-        else { SFX.hit(); showToast(`あと ${sk.cost - profile.pts} pt 必要です`, 'fall'); }
+        else { SFX.hit(); showToast('ガチャで解放できます！', 'fall'); }
       });
-      grid.appendChild(btn);
+      grid.appendChild(btnEl);
     }
   }
   function renderLeaderboard(){
@@ -2062,7 +2218,8 @@
   const onMute = () => { SFX.toggle(); syncMuteUI(); SFX.click(); };
   $('muteMenuBtn').addEventListener('click', onMute); $('muteHudBtn').addEventListener('click', onMute);
   $('openShopBtn').addEventListener('click',()=>{ SFX.click(); renderShop(); $('shopOverlay').classList.remove('hidden'); });
-  $('closeShopBtn').addEventListener('click',()=>{ SFX.click(); $('shopOverlay').classList.add('hidden'); });
+  $('closeShopBtn').addEventListener('click',()=>{ if(gachaRolling)return; SFX.click(); $('shopOverlay').classList.add('hidden'); });
+  if($('gachaRollBtn')) $('gachaRollBtn').addEventListener('click', rollGacha);
   const openLb=()=>{ SFX.click(); renderLeaderboard(); $('lbOverlay').classList.remove('hidden'); if(fbBase()) fetchGlobalLb().then(ok=>{ if(ok) renderLeaderboard(); }); };
   $('openLbBtn').addEventListener('click',openLb); $('taViewLbBtn').addEventListener('click',openLb);
   $('closeLbBtn').addEventListener('click',()=>{ SFX.click(); $('lbOverlay').classList.add('hidden'); });
