@@ -46,16 +46,18 @@
   #joy{position:absolute;left:0;top:0;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.72);pointer-events:none;z-index:6}
   #knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.92)}
 
-  /* オーバーレイ＆メニューカード */
-  .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(15,23,42,.54);backdrop-filter:blur(5px);z-index:10}
-  .card{width:100%;max-width:460px;max-height:94vh;overflow-y:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:16px 15px;box-shadow:0 20px 48px rgba(0,0,0,.48)}
+  /* オーバーレイ＆メニュー */
+  .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(15,23,42,.56);backdrop-filter:blur(5px);z-index:10}
+  .card{width:100%;max-width:468px;max-height:94vh;overflow-y:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:16px 15px;box-shadow:0 20px 48px rgba(0,0,0,.48)}
   .card h1{margin:0 0 10px;text-align:center;font-size:21px;letter-spacing:.03em;color:var(--gold)}
-  .top-bar{display:flex;gap:7px;margin-bottom:10px}
-  .pill{flex:1;border:1.5px solid var(--line);border-radius:11px;background:rgba(255,255,255,.07);color:#fff;padding:8px 8px;font-size:12px;font-weight:800;cursor:pointer;text-align:center}
+  .top-bar{display:flex;gap:6px;margin-bottom:10px}
+  .pill{flex:1;border:1.5px solid var(--line);border-radius:11px;background:rgba(255,255,255,.07);color:#fff;padding:8px 6px;font-size:11.5px;font-weight:800;cursor:pointer;text-align:center}
   .pill.gold{border-color:rgba(251,191,36,.6);color:var(--gold)}
-  .pill.sm{flex:0 0 auto;padding:8px 12px}
+  .pill.paint{border-color:rgba(56,189,248,.6);color:#7dd3fc}
+  .pill.sm{flex:0 0 auto;padding:8px 11px}
   .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:9px}
   .mode-btn{border:2px solid var(--line);border-radius:12px;padding:8px 6px;cursor:pointer;background:rgba(255,255,255,.05);color:#fff;text-align:center}
+  .mode-btn.wide{grid-column:span 2;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.42)}
   .mode-btn strong{display:block;font-size:12.5px;margin-bottom:2px}
   .mode-btn span{display:block;font-size:9.5px;opacity:.82;line-height:1.25}
   .mode-btn.active{border-color:var(--gold);background:rgba(251,191,36,.18);color:var(--gold)}
@@ -69,6 +71,7 @@
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .seg{border:1.5px solid var(--line);border-radius:9px;padding:7px 4px;cursor:pointer;background:rgba(255,255,255,.06);color:#fff;font-size:11px;font-weight:800}
   .seg.active{border-color:var(--gold);background:rgba(251,191,36,.22);color:var(--gold)}
+  .seg:disabled{opacity:.42;cursor:not-allowed}
   .sliders{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}
   .s-row{background:rgba(255,255,255,.06);border-radius:10px;padding:7px 10px}
   .s-row.locked{opacity:.5}
@@ -77,10 +80,44 @@
   input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer;margin:0}
   input[type=range]:disabled{cursor:not-allowed}
   .btn-row{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{flex:1;min-width:100px;border:none;border-radius:11px;padding:11px 10px;font-size:13.5px;font-weight:900;cursor:pointer}
+  .btn{flex:1;min-width:96px;border:none;border-radius:11px;padding:11px 10px;font-size:13px;font-weight:900;cursor:pointer}
   .btn-main{background:var(--gold);color:var(--gold-fg)}
+  .btn-ok{background:var(--mint);color:#064e3b}
   .btn-sub{background:rgba(255,255,255,.14);color:#fff}
+  .btn-danger{background:rgba(251,113,133,.24);color:#fecdd3}
   .btn:disabled{opacity:.42;cursor:not-allowed}
+
+  /* オンラインUI */
+  .online-panel{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:10px}
+  .status-bar{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;background:rgba(255,255,255,.07);border-radius:9px;padding:7px 10px;margin:8px 0}
+  .sdot{width:10px;height:10px;border-radius:50%;background:#94a3b8;flex-shrink:0}
+  .sdot.wait{background:var(--gold);animation:blink 1s infinite}
+  .sdot.ok{background:var(--mint)} .sdot.err{background:var(--rose)}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+  .chip{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.13)}
+  .chip.me{background:var(--gold);color:var(--gold-fg)}
+  .in-row{display:flex;gap:6px;margin-bottom:8px}
+  .txt-in{flex:1;min-width:0;border:1px solid rgba(255,255,255,.26);border-radius:9px;background:rgba(255,255,255,.1);color:#fff;padding:8px 10px;font-size:13.5px;font-weight:700;user-select:text;-webkit-user-select:text;outline:none}
+  .mini-btn{border:none;border-radius:9px;padding:0 11px;font-size:12px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+  .chat-box{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
+  .chat-log{height:104px;overflow-y:auto;background:rgba(0,0,0,.35);border-radius:9px;padding:6px 8px;margin-bottom:6px;display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:1.35;text-align:left}
+  .chat-ln{word-break:break-word}
+  .chat-ln .cn{color:var(--gold);font-weight:800;margin-right:5px}
+  .chat-ln.sys{color:#6ee7b7;font-size:10.5px}
+  .q-row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+  .q-btn{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;cursor:pointer}
+
+  /* 塗り絵スタジオ */
+  .paint-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;margin-bottom:11px}
+  .paint-canvas-box{position:relative;width:224px;height:224px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.45);touch-action:none;background:#fde047}
+  #paintCv{width:224px;height:224px;display:block;cursor:crosshair;touch-action:none}
+  .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}
+  .pcol{height:30px;border-radius:8px;border:2px solid rgba(255,255,255,.35);cursor:pointer}
+  .pcol.active{border-color:#fff;transform:scale(1.08);box-shadow:0 0 8px rgba(255,255,255,.75)}
+  .paint-tools{display:flex;gap:6px;width:100%;align-items:center;flex-wrap:wrap}
+  .color-pick{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:5px 9px;border-radius:9px;font-size:11px;font-weight:800}
+  .color-pick input{width:28px;height:24px;border:none;background:none;cursor:pointer;padding:0}
 
   /* ガチャ＆結果 */
   .gacha-box{background:rgba(0,0,0,.3);border:1.5px solid rgba(251,191,36,.45);border-radius:12px;padding:10px;margin-bottom:10px;text-align:center}
@@ -93,7 +130,7 @@
   .skin-card{border:1.5px solid var(--line);border-radius:11px;padding:8px;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px}
   .skin-card.eq{border-color:var(--gold);background:rgba(251,191,36,.2)}
   .skin-card.lock{opacity:.55;cursor:default}
-  .swatch{width:28px;height:28px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.65)}
+  .swatch{width:28px;height:28px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.65);background-size:cover;background-position:center}
   .smeta strong{display:block;font-size:11px} .smeta span{display:block;font-size:10px;color:var(--gold);font-weight:800} .smeta small{display:block;font-size:9.5px;opacity:.75}
   .res-card{text-align:center;max-width:400px}
   .res-mode{font-size:12px;opacity:.8;margin:0 0 4px;font-weight:700}
@@ -112,7 +149,7 @@
 <body>
 <div id="game">
   <div id="topLeftBtns" class="hidden">
-    <button id="menuBtn" type="button" class="hud-btn">メニュー</button>
+    <button id="menuBtn" type="button" class="hud-btn">メニュー / 退出</button>
     <button id="taQuitBtn" type="button" class="hud-btn danger hidden">途中でやめる</button>
     <button id="taRetryBtn" type="button" class="hud-btn hidden">やり直す</button>
     <button id="muteHudBtn" type="button" class="hud-btn">🔊</button>
@@ -137,7 +174,8 @@
     <div class="card">
       <h1>🧀 CHEDDAR RUSH 3D</h1>
       <div class="top-bar">
-        <button id="openGachaBtn" type="button" class="pill gold">🎰 <span id="ptsDisp">0</span> pt / スキンガチャ</button>
+        <button id="openGachaBtn" type="button" class="pill gold">🎰 <span id="ptsDisp">0</span> pt / ガチャ</button>
+        <button id="openPaintBtn" type="button" class="pill paint">🎨 スキン塗り絵</button>
         <button id="muteMenuBtn" type="button" class="pill sm">🔊</button>
       </div>
 
@@ -146,15 +184,96 @@
         <button type="button" class="mode-btn" data-mode="race"><strong>🏁 坂道レース</strong><span>6コース＆CPU強さ</span></button>
         <button type="button" class="mode-btn" data-mode="ta500"><strong>⏱ 500mタイム</strong><span>固定コース最速挑戦</span></button>
         <button type="button" class="mode-btn" data-mode="tag"><strong>🎯 FPS鬼ごっこ</strong><span>一人称アリーナ戦</span></button>
+        <button type="button" class="mode-btn wide" data-mode="online"><strong>🌐 オンライン対戦（最大6人・チャット付き）</strong><span>全国フリーマッチ＆合言葉ルーム／チェイス・レース・FPS鬼ごっこ対応</span></button>
       </div>
       <div id="modeHint" class="hint"></div>
       <div id="rewardBanner" class="banner"></div>
       <div id="bestBox" class="best-row"><span id="bestLabel">ベスト記録</span><span id="bestVal" class="val">---</span></div>
 
+      <!-- オンライン対戦パネル -->
+      <div id="onlineBox" class="online-panel hidden">
+        <span class="sec-label">プレイヤー名（オンライン表示用）</span>
+        <div class="in-row">
+          <input id="playerNameIn" class="txt-in" type="text" maxlength="12" placeholder="プレイヤー名">
+        </div>
+        <div class="grid2" style="margin-bottom:8px">
+          <button type="button" class="seg omatch-btn active" data-omatch="free">全国フリーマッチ</button>
+          <button type="button" class="seg omatch-btn" data-omatch="room">合言葉ルーム</button>
+        </div>
+        <div class="status-bar"><span id="netDot" class="sdot"></span><span id="netMsg">ルールを選んで開始してください</span></div>
+        <div id="rosterChips" class="chips hidden"></div>
+
+        <div class="sec-box">
+          <span class="sec-label">オンライン対戦ルール</span>
+          <div class="grid3">
+            <button type="button" class="seg ogame-btn active" data-ogame="chase">坂道チェイス</button>
+            <button type="button" class="seg ogame-btn" data-ogame="race">坂道レース</button>
+            <button type="button" class="seg ogame-btn" data-ogame="tag">FPS鬼ごっこ</button>
+          </div>
+        </div>
+        <div id="onlineCourseBox" class="sec-box">
+          <span class="sec-label">オンラインコース</span>
+          <div class="grid3">
+            <button type="button" class="seg ocourse-btn active" data-ocourse="pasture">牧場</button>
+            <button type="button" class="seg ocourse-btn" data-ocourse="winding">くねくね橋</button>
+            <button type="button" class="seg ocourse-btn" data-ocourse="ice">アイス坂</button>
+            <button type="button" class="seg ocourse-btn" data-ocourse="slalom">スラローム</button>
+            <button type="button" class="seg ocourse-btn" data-ocourse="sky">スカイ橋</button>
+            <button type="button" class="seg ocourse-btn" data-ocourse="hurdle">ハードル壁</button>
+          </div>
+        </div>
+
+        <div id="freeUI">
+          <div class="btn-row">
+            <button id="freeFindBtn" type="button" class="btn btn-main">全国フリーマッチ開始</button>
+            <button id="freeGoBtn" type="button" class="btn btn-ok hidden">今すぐ開始</button>
+            <button id="freeStopBtn" type="button" class="btn btn-danger hidden">中止</button>
+          </div>
+        </div>
+        <div id="roomUI" class="hidden">
+          <div id="roomJoinForm">
+            <div class="in-row">
+              <input id="roomCodeIn" class="txt-in" type="text" maxlength="16" placeholder="合言葉（例: 4821）" autocomplete="off">
+              <button id="randRoomBtn" type="button" class="mini-btn">ランダム</button>
+            </div>
+            <div class="btn-row">
+              <button id="createRoomBtn" type="button" class="btn btn-main">部屋を作る</button>
+              <button id="joinRoomBtn" type="button" class="btn btn-sub">部屋に入る</button>
+            </div>
+          </div>
+          <div id="roomConnCtrl" class="hidden">
+            <div class="btn-row" style="margin-bottom:7px">
+              <button id="roomStartBtn" type="button" class="btn btn-main hidden">対戦スタート</button>
+              <button id="copyUrlBtn" type="button" class="btn btn-sub hidden">招待URLコピー</button>
+              <button id="leaveNetBtn" type="button" class="btn btn-danger">退出</button>
+            </div>
+            <div id="swapCheeseBox" class="btn-row hidden">
+              <button id="swapCheeseBtn" type="button" class="btn btn-sub" style="padding:8px">🔄 次のチーズ役を交代</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 待機所トーク -->
+        <div id="chatBox" class="chat-box hidden">
+          <span class="sec-label">💬 待機所トーク</span>
+          <div id="chatLog" class="chat-log"></div>
+          <div class="q-row">
+            <button type="button" class="q-btn" data-q="よろしく！">よろしく！</button>
+            <button type="button" class="q-btn" data-q="準備OK！">準備OK！</button>
+            <button type="button" class="q-btn" data-q="もう一回！">もう一回！</button>
+            <button type="button" class="q-btn" data-q="コース変えよう！">コース変えよう！</button>
+          </div>
+          <div class="in-row" style="margin-bottom:0">
+            <input id="chatIn" class="txt-in" type="text" maxlength="50" placeholder="メッセージを入力…" autocomplete="off" style="padding:6px 9px;font-size:12.5px">
+            <button id="chatSendBtn" type="button" class="mini-btn">送信</button>
+          </div>
+        </div>
+      </div>
+
       <!-- 坂道チェイス専用設定 -->
       <div id="chaseSettings">
         <div class="sec-box">
-          <span class="sec-label">自分の役割</span>
+          <span class="sec-label">自分の役割（ハンターもS/↓で後ろへ下がれます）</span>
           <div class="grid2">
             <button type="button" class="seg crole-btn active" data-crole="cheese">🧀 チーズ（逃げる）</button>
             <button type="button" class="seg crole-btn" data-crole="hunter">🏃 ハンター（追う）</button>
@@ -222,9 +341,36 @@
         </div>
       </div>
 
-      <div class="btn-row">
+      <div id="bottomStartRow" class="btn-row">
         <button id="resetOptBtn" type="button" class="btn btn-sub">初期値</button>
         <button id="startBtn" type="button" class="btn btn-main">スタート</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- スキン塗り絵スタジオ -->
+  <div id="paintOverlay" class="overlay hidden">
+    <div class="card">
+      <h1>🎨 スキン塗り絵スタジオ</h1>
+      <p class="hint" style="margin-bottom:10px">丸いチーズの表面を自由に塗ろう！保存すると自分のオリジナルスキンとして即装備でき、オンラインでも相手に見えます。</p>
+      <div class="paint-wrap">
+        <div class="paint-canvas-box">
+          <canvas id="paintCv" width="256" height="256"></canvas>
+        </div>
+        <div id="paintPalette" class="palette"></div>
+        <div class="paint-tools">
+          <label class="color-pick">自由色<input id="paintColorPick" type="color" value="#e11d48"></label>
+          <label class="color-pick">フチ色<input id="paintRindPick" type="color" value="#d97706"></label>
+          <button type="button" class="seg psize-btn" data-ps="6">細</button>
+          <button type="button" class="seg psize-btn active" data-ps="14">中</button>
+          <button type="button" class="seg psize-btn" data-ps="28">太</button>
+          <button type="button" id="paintFillBtn" class="seg">全面塗り</button>
+          <button type="button" id="paintResetBtn" class="seg">リセット</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="closePaintBtn" type="button" class="btn btn-sub">キャンセル</button>
+        <button id="savePaintBtn" type="button" class="btn btn-main">保存して装備する</button>
       </div>
     </div>
   </div>
@@ -257,6 +403,7 @@
       <p id="resSub" class="res-sub"></p>
       <ul id="resList" class="res-list hidden"></ul>
       <div class="btn-row">
+        <button id="resLobbyBtn" type="button" class="btn btn-ok hidden">待機所へ戻る</button>
         <button id="resMenuBtn" type="button" class="btn btn-sub">メニューへ</button>
         <button id="resRetryBtn" type="button" class="btn btn-main">もう一回</button>
       </div>
@@ -265,6 +412,7 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 (() => {
   'use strict';
@@ -273,9 +421,8 @@
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const lerp = (a, b, t) => a + (b - a) * t;
   const TAU = Math.PI * 2;
-  const SAVE_KEY = 'cheddarRush3d_save_v2';
+  const SAVE_KEY = 'cheddarRush3d_save_v3';
 
-  // ---------- 乱数 ----------
   function makeRng(seed){
     let a = seed >>> 0;
     return () => {
@@ -286,7 +433,7 @@
     };
   }
 
-  // ---------- スキン＆ガチャ定義 ----------
+  // ---------- スキン＆ガチャ定義（カスタム塗り絵対応） ----------
   const GACHA_COST = 5;
   const RARITY = {
     N:   { label:'N',   fg:'#e2e8f0', bg:'rgba(148,163,184,.35)' },
@@ -294,9 +441,11 @@
     SR:  { label:'SR',  fg:'#1e293b', bg:'#fbbf24'               },
     SSR: { label:'SSR', fg:'#064e3b', bg:'#2dd4bf'               },
     UR:  { label:'UR',  fg:'#1e293b', bg:'linear-gradient(90deg,#fb7185,#fbbf24,#34d399,#38bdf8,#c084fc)' },
+    ART: { label:'MY',  fg:'#082f49', bg:'#7dd3fc'               },
   };
   const SKINS = [
     { id:'cheddar', name:'チェダー（標準）', rarity:'N',   weight:0,  refund:0,  rind:'#d97706', face:'#fde047', style:'solid',   fx:'チーズ粒',     pCol:['#fef08a','#f59e0b'], swatch:'linear-gradient(135deg,#fde047,#d97706)' },
+    { id:'custom',  name:'🎨 マイ塗り絵',    rarity:'ART', weight:0,  refund:0,  rind:'#d97706', face:'#fde047', style:'custom',  fx:'カラフル粒',   pCol:['#fb7185','#fbbf24','#38bdf8','#34d399'], swatch:'linear-gradient(135deg,#38bdf8,#fbbf24)' },
     { id:'cream',   name:'クリームチーズ',   rarity:'N',   weight:26, refund:2,  rind:'#cbd5e1', face:'#ffffff', style:'solid',   fx:'ミルクスノー', pCol:['#ffffff','#e0f2fe'], swatch:'linear-gradient(135deg,#ffffff,#cbd5e1)' },
     { id:'gorgon',  name:'ゴルゴンゾーラ',   rarity:'N',   weight:24, refund:2,  rind:'#94a3b8', face:'#f1f5f9', style:'marble',  fx:'ブルーミスト', pCol:['#38bdf8','#bae6fd'], swatch:'radial-gradient(circle,#0284c7 25%,#f1f5f9 65%)' },
     { id:'berry',   name:'ベリーレアチーズ', rarity:'R',   weight:16, refund:3,  rind:'#e11d48', face:'#fda4af', style:'solid',   fx:'ベリー結晶',   pCol:['#fb7185','#fecdd3'], swatch:'linear-gradient(135deg,#fda4af,#e11d48)' },
@@ -309,7 +458,9 @@
 
   // ---------- セーブデータ ----------
   const save = {
-    pts:10, owned:['cheddar'], skin:'cheddar', muted:false,
+    name:'チーズ' + Math.floor(100 + Math.random()*900),
+    pts:10, owned:['cheddar','custom'], skin:'cheddar', muted:false,
+    customFace:'', customRind:'#d97706',
     bestChaseCheese:0, bestChaseHunter:null, bestRace:null, bestTA:null, tagWins:0, taHistory:[]
   };
   function loadSave(){
@@ -317,10 +468,13 @@
       const raw = localStorage.getItem(SAVE_KEY);
       if(!raw) return;
       const d = JSON.parse(raw);
+      if(d.name) save.name = String(d.name).slice(0, 12);
       if(Number.isFinite(d.pts)) save.pts = Math.max(0, Math.floor(d.pts));
-      if(Array.isArray(d.owned)) save.owned = Array.from(new Set(['cheddar', ...d.owned]));
+      if(Array.isArray(d.owned)) save.owned = Array.from(new Set(['cheddar', 'custom', ...d.owned]));
       if(d.skin && save.owned.includes(d.skin)) save.skin = d.skin;
       save.muted = !!d.muted;
+      if(typeof d.customFace === 'string') save.customFace = d.customFace;
+      if(typeof d.customRind === 'string') save.customRind = d.customRind;
       if(Number.isFinite(d.bestChaseCheese)) save.bestChaseCheese = Math.max(0, d.bestChaseCheese);
       if(Number.isFinite(d.bestChaseHunter) && d.bestChaseHunter > 0) save.bestChaseHunter = d.bestChaseHunter;
       if(Number.isFinite(d.bestRace) && d.bestRace > 0) save.bestRace = d.bestRace;
@@ -360,6 +514,7 @@
     };
     return {
       click(){ beep(540, 720, 0.05, 'triangle', 0.08); },
+      chat(){ beep(760, 960, 0.06, 'sine', 0.07); },
       start(){ beep(440, 440, 0.09, 'triangle', 0.12, 0); beep(660, 880, 0.16, 'triangle', 0.13, 0.1); },
       boost(){ beep(420, 1120, 0.18, 'sawtooth', 0.1, 0); beep(680, 1420, 0.2, 'triangle', 0.11, 0.06); },
       launch(){ beep(220, 560, 0.14, 'triangle', 0.15, 0); beep(320, 740, 0.12, 'sine', 0.1, 0.04); },
@@ -385,6 +540,11 @@
   // ---------- 定数＆設定 ----------
   const MAX_ENT = 6;
   const MAX_HUNTERS = 30;
+  const ROOM_PREFIX = 'cheddar-rush-r1-';
+  const FREE_PREFIX = 'cheddar-rush-f1-';
+  const FREE_SLOTS = 10;
+  const PEER_OPTS = { debug:0, config:{ iceServers:[{ urls:'stun:stun.l.google.com:19302' },{ urls:'stun:stun1.l.google.com:19302' },{ urls:'stun:stun.cloudflare.com:3478' }] } };
+
   const COURSES = {
     pasture: { name:'牧場（丸太物理）', defSpeed:18, defLat:14, halfW:9.5, sky:'#93c5fd' },
     winding: { name:'くねくね橋',       defSpeed:20, defLat:16, halfW:10,  sky:'#93c5fd' },
@@ -398,7 +558,8 @@
     mode:'chase',
     chaseRole:'cheese', chaseCourse:'pasture', chaseGoal:1200, chaseHunters:8, chaseHSpd:1.0, chaseSpd:18, chaseLat:14,
     course:'winding', cpu:'normal', goal:1200, speed:20, lat:16, racers:6,
-    tagRole:'hunter', tagTeam:3, tagTime:90
+    tagRole:'hunter', tagTeam:3, tagTime:90,
+    onlineMatch:'free', onlineGame:'chase', onlineCourse:'pasture', cheeseTurn:0
   };
   const RACER_COLORS = ['#fbbf24','#fb7185','#38bdf8','#34d399','#c084fc','#fb923c'];
   const HUNTER_COATS = ['#ef4444','#3b82f6','#10b981','#f97316','#8b5cf6','#ec4899','#14b8a6','#eab308'];
@@ -429,7 +590,7 @@
   sun.shadow.bias = -0.0005;
   scene.add(sun, sun.target);
 
-  // ---------- テクスチャ生成 ----------
+  // ---------- テクスチャ＆カスタム塗り絵マテリアル ----------
   function makeCanvasTex(w, h, drawFn, repeatX, repeatY){
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     drawFn(c.getContext('2d'), w, h);
@@ -492,9 +653,36 @@
     }
   }, 2, 2);
 
-  // スキン用マテリアルキャッシュ
   const skinMatCache = new Map();
-  function getSkinMats(skinId, tintRind){
+  function getSkinMats(skinId, tintRind, customFaceUrl, customRindHex){
+    if(skinId === 'custom'){
+      const faceSrc = customFaceUrl || save.customFace;
+      const rindCol = customRindHex || save.customRind || '#d97706';
+      const cKey = `custom|${rindCol}|${faceSrc ? faceSrc.slice(0, 48) + faceSrc.length : 'blank'}`;
+      if(skinMatCache.has(cKey)) return skinMatCache.get(cKey);
+      const rm = new THREE.MeshStandardMaterial({ color:rindCol, roughness:0.68, metalness:0.06 });
+      const fm = new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.68, metalness:0.06 });
+      if(faceSrc){
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'); c.width = c.height = 128;
+          const g = c.getContext('2d');
+          g.fillStyle = rindCol; g.fillRect(0, 0, 128, 128);
+          g.save(); g.beginPath(); g.arc(64, 64, 56, 0, TAU); g.clip();
+          g.drawImage(img, 0, 0, 128, 128);
+          g.restore();
+          const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding;
+          fm.map = tx; fm.needsUpdate = true;
+        };
+        img.src = faceSrc;
+      } else {
+        fm.color.set('#fde047');
+      }
+      const mats = [rm, fm, fm];
+      skinMatCache.set(cKey, mats);
+      return mats;
+    }
+
     const key = `${skinId}|${tintRind || ''}`;
     if(skinMatCache.has(key)) return skinMatCache.get(key);
     const sk = getSkin(skinId);
@@ -574,13 +762,10 @@
 
     const torso = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.66, 0.34), matCoat);
     torso.position.y = 1.05; torso.castShadow = true; bodyGrp.add(torso);
-
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.38, 0.38), matSkin);
     head.position.y = 1.62; head.castShadow = true; bodyGrp.add(head);
-
     const cap = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.44), matCoat);
     cap.position.set(0, 1.84, 0.03); bodyGrp.add(cap);
-
     const visor = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.11, 0.06), matVisor);
     visor.position.set(0, 1.65, 0.2); bodyGrp.add(visor);
 
@@ -600,34 +785,23 @@
     return { root, bodyGrp, armL, armR, legL, legR, marker };
   }
 
-  // ---------- オリジナル坂道コースビルダー（丸太・コブ・岩・橋・穴すべて対応） ----------
+  // ---------- 坂道コースビルダー ----------
   const raceGroup = new THREE.Group(); scene.add(raceGroup);
-  const track = {
-    course:'pasture', goal:1200, halfW:10, seed:1,
-    sections:[], obstacles:[], boosts:[], bridges:[], holes:[], meshes:[]
-  };
+  const track = { course:'pasture', goal:1200, halfW:10, seed:1, sections:[], obstacles:[], boosts:[], bridges:[], holes:[], meshes:[] };
   const elevAt = s => -SLOPE_GRADE * s;
 
   function clearRaceMeshes(){
     for(const m of track.meshes) raceGroup.remove(m);
-    track.meshes.length = 0;
-    track.sections.length = 0;
-    track.obstacles.length = 0;
-    track.boosts.length = 0;
-    track.bridges.length = 0;
-    track.holes.length = 0;
+    track.meshes.length = 0; track.sections.length = 0; track.obstacles.length = 0;
+    track.boosts.length = 0; track.bridges.length = 0; track.holes.length = 0;
   }
-
   function addTrackMesh(geo, mat, x, y, z, rx, ry, rz){
     const m = new THREE.Mesh(geo, mat);
     m.position.set(x, y, z);
     if(rx || ry || rz) m.rotation.set(rx || 0, ry || 0, rz || 0);
     m.receiveShadow = true; m.castShadow = true;
-    raceGroup.add(m);
-    track.meshes.push(m);
-    return m;
+    raceGroup.add(m); track.meshes.push(m); return m;
   }
-
   const matGrassRoad = new THREE.MeshStandardMaterial({ map:texGrass, roughness:0.92 });
   const matIceRoad   = new THREE.MeshStandardMaterial({ map:texIce, roughness:0.22, metalness:0.1 });
   const matWood      = new THREE.MeshStandardMaterial({ map:texWood, roughness:0.8 });
@@ -640,160 +814,103 @@
   const matCrate     = new THREE.MeshStandardMaterial({ map:texWood, color:0xeab308, roughness:0.75 });
   const matRock      = new THREE.MeshStandardMaterial({ color:0x64748b, roughness:0.95, flatShading:true });
   const matMound     = new THREE.MeshStandardMaterial({ color:0x65a30d, roughness:0.95 });
-
-  const logGeoBase = new THREE.CylinderGeometry(1, 1, 1, 14).rotateZ(Math.PI / 2);
+  const logGeoBase   = new THREE.CylinderGeometry(1, 1, 1, 14).rotateZ(Math.PI / 2);
   const moundGeoBase = new THREE.SphereGeometry(1, 14, 8, 0, TAU, 0, Math.PI * 0.5);
 
   function addRoadSlab(x0, x1, s0, s1, mat){
-    const w = x1 - x0, len = s1 - s0;
-    if(w <= 0.1 || len <= 0.1) return;
-    const xm = (x0 + x1) * 0.5, sm = (s0 + s1) * 0.5;
-    const slopeLen = len / Math.cos(SLOPE_PITCH);
-    const thick = 0.8;
-    const geo = new THREE.BoxGeometry(w, thick, slopeLen);
-    const m = addTrackMesh(geo, mat, xm, elevAt(sm) - thick * 0.5, -sm, -SLOPE_PITCH, 0, 0);
+    const w = x1 - x0, len = s1 - s0; if(w <= 0.1 || len <= 0.1) return;
+    const xm = (x0 + x1) * 0.5, sm = (s0 + s1) * 0.5, slopeLen = len / Math.cos(SLOPE_PITCH);
+    const m = addTrackMesh(new THREE.BoxGeometry(w, 0.8, slopeLen), mat, xm, elevAt(sm) - 0.4, -sm, -SLOPE_PITCH);
     m.castShadow = false;
   }
-
   function addSideRails(s0, s1, halfW){
     const len = s1 - s0; if(len <= 0.2) return;
     const sm = (s0 + s1) * 0.5, slopeLen = len / Math.cos(SLOPE_PITCH);
     const geo = new THREE.BoxGeometry(0.28, 0.9, slopeLen);
     for(const side of [-1, 1]){
-      const m = addTrackMesh(geo, matRail, side * (halfW + 0.16), elevAt(sm) + 0.35, -sm, -SLOPE_PITCH, 0, 0);
+      const m = addTrackMesh(geo, matRail, side * (halfW + 0.16), elevAt(sm) + 0.35, -sm, -SLOPE_PITCH);
       m.castShadow = false;
     }
   }
-
   function addBoostPad(x, s, w, len){
-    const slopeLen = len / Math.cos(SLOPE_PITCH);
-    const geo = new THREE.BoxGeometry(w, 0.14, slopeLen);
-    const m = addTrackMesh(geo, matBoost, x, elevAt(s) + 0.08, -s, -SLOPE_PITCH, 0, 0);
-    m.castShadow = false;
-    track.boosts.push({ x, s, w, len });
+    const m = addTrackMesh(new THREE.BoxGeometry(w, 0.14, len / Math.cos(SLOPE_PITCH)), matBoost, x, elevAt(s) + 0.08, -s, -SLOPE_PITCH);
+    m.castShadow = false; track.boosts.push({ x, s, w, len });
   }
-
   function addFallenLog(x, s, len, r){
-    const m = addTrackMesh(logGeoBase, [matBark, matCutWood, matCutWood], x, elevAt(s) + r * 0.72, -s, 0, 0, 0);
-    m.scale.set(len, r, r);
-    track.obstacles.push({ kind:'log', x, s, hw:len * 0.5, hs:r * 1.15, r });
+    const m = addTrackMesh(logGeoBase, [matBark, matCutWood, matCutWood], x, elevAt(s) + r * 0.72, -s);
+    m.scale.set(len, r, r); track.obstacles.push({ kind:'log', x, s, hw:len * 0.5, hs:r * 1.15, r });
   }
-
   function addMound(x, s, rx, ry, rs){
-    const m = addTrackMesh(moundGeoBase, matMound, x, elevAt(s) - 0.05, -s, -SLOPE_PITCH, 0, 0);
-    m.scale.set(rx, ry, rs);
-    m.castShadow = false;
+    const m = addTrackMesh(moundGeoBase, matMound, x, elevAt(s) - 0.05, -s, -SLOPE_PITCH);
+    m.scale.set(rx, ry, rs); m.castShadow = false;
     track.obstacles.push({ kind:'mound', x, s, hw:rx * 0.85, hs:rs * 0.85, h:ry });
   }
 
   function buildRaceCourse(courseId, goalDist, fixedSeed){
     clearRaceMeshes();
     const info = COURSES[courseId] || COURSES.pasture;
-    track.course = courseId;
-    track.goal = goalDist;
-    track.halfW = info.halfW;
+    track.course = courseId; track.goal = goalDist; track.halfW = info.halfW;
     track.seed = fixedSeed !== undefined ? fixedSeed : Math.floor(Math.random() * 999999);
-    const rng = makeRng(track.seed);
-    const roadMat = courseId === 'ice' ? matIceRoad : matGrassRoad;
-    const hw = info.halfW;
+    const rng = makeRng(track.seed), roadMat = courseId === 'ice' ? matIceRoad : matGrassRoad, hw = info.halfW;
+    scene.background = new THREE.Color(info.sky); scene.fog.color.set(info.sky);
 
-    scene.background = new THREE.Color(info.sky);
-    scene.fog.color.set(info.sky);
-
-    // スタート区間（安全地帯 -24m 〜 40m）
-    addRoadSlab(-hw, hw, -24, 40, roadMat);
-    addSideRails(-24, 40, hw);
-
-    let sCur = 40, secIdx = 0;
-    const endSafe = goalDist - 40;
+    addRoadSlab(-hw, hw, -28, 40, roadMat); addSideRails(-28, 40, hw);
+    let sCur = 40, secIdx = 0; const endSafe = goalDist - 40;
 
     while(sCur < endSafe){
-      secIdx++;
-      const remain = endSafe - sCur;
-      if(remain < 30){
-        addRoadSlab(-hw, hw, sCur, endSafe, roadMat);
-        addSideRails(sCur, endSafe, hw);
-        sCur = endSafe;
-        break;
-      }
+      secIdx++; const remain = endSafe - sCur;
+      if(remain < 30){ addRoadSlab(-hw, hw, sCur, endSafe, roadMat); addSideRails(sCur, endSafe, hw); sCur = endSafe; break; }
 
       if(courseId === 'pasture'){
-        // 坂道チェイス用牧場：丸太ジャンプ台・草コブ・岩・木箱
         const sNext = Math.min(endSafe, sCur + 34);
-        addRoadSlab(-hw, hw, sCur, sNext, roadMat);
-        addSideRails(sCur, sNext, hw);
-
-        // 必ず1〜2本の丸太（踏むと宙に浮く！）を配置
+        addRoadSlab(-hw, hw, sCur, sNext, roadMat); addSideRails(sCur, sNext, hw);
         const nLogs = 1 + (rng() < 0.65 ? 1 : 0);
         for(let i=0;i<nLogs;i++){
-          const ls = sCur + 7 + i * 16 + rng() * 3;
-          const lLen = 2.8 + rng() * 2.2;
-          const lr = 0.28 + rng() * 0.1;
-          const lx = (rng() * 2 - 1) * (hw - lLen * 0.5 - 0.9);
-          addFallenLog(lx, ls, lLen, lr);
+          const ls = sCur + 7 + i * 16 + rng() * 3, lLen = 2.8 + rng() * 2.2, lr = 0.28 + rng() * 0.1;
+          addFallenLog((rng() * 2 - 1) * (hw - lLen * 0.5 - 0.9), ls, lLen, lr);
         }
-        // 草のコブ（小ジャンプ）
-        if(rng() < 0.7){
-          const ms = sCur + 14 + rng() * 10;
-          const mx = (rng() * 2 - 1) * (hw - 2.6);
-          addMound(mx, ms, 1.9 + rng()*0.7, 0.55 + rng()*0.25, 2.0 + rng()*0.6);
-        }
-        // 岩 or 木箱
-        const os = sCur + 4 + rng() * 24;
-        const ox = (rng() * 2 - 1) * (hw - 2.2);
+        if(rng() < 0.7) addMound((rng() * 2 - 1) * (hw - 2.6), sCur + 14 + rng() * 10, 1.9 + rng()*0.7, 0.55 + rng()*0.25, 2.0 + rng()*0.6);
+        const os = sCur + 4 + rng() * 24, ox = (rng() * 2 - 1) * (hw - 2.2);
         if(!track.obstacles.some(o => Math.abs(o.s - os) < 3.2 && Math.abs(o.x - ox) < 2.8)){
           if(rng() < 0.55){
             const r = 0.65 + rng() * 0.35;
-            addTrackMesh(new THREE.DodecahedronGeometry(r, 0), matRock, ox, elevAt(os) + r * 0.72, -os, 0, rng()*TAU, 0);
+            addTrackMesh(new THREE.DodecahedronGeometry(r, 0), matRock, ox, elevAt(os) + r * 0.72, -os, 0, rng()*TAU);
             track.obstacles.push({ kind:'rock', x:ox, s:os, hw:r, hs:r, r });
           } else {
-            addTrackMesh(new THREE.BoxGeometry(1.5, 1.2, 1.5), matCrate, ox, elevAt(os) + 0.6, -os, 0, rng()*0.4, 0);
+            addTrackMesh(new THREE.BoxGeometry(1.5, 1.2, 1.5), matCrate, ox, elevAt(os) + 0.6, -os, 0, rng()*0.4);
             track.obstacles.push({ kind:'box', x:ox, s:os, hw:0.8, hs:0.8, r:0.8 });
           }
         }
         sCur = sNext;
       } else if(courseId === 'sky' || (courseId === 'winding' && secIdx % 2 === 1)){
-        // つながった長いくねくね空中橋
-        const isSky = courseId === 'sky';
-        const vLen = Math.min(remain - 10, isSky ? 72 : 58);
+        const isSky = courseId === 'sky', vLen = Math.min(remain - 10, isSky ? 72 : 58);
         const sStart = sCur + 8, sEnd = sStart + vLen;
-        addRoadSlab(-hw, hw, sCur, sStart, roadMat);
-        addSideRails(sCur, sStart, hw);
-        addSideRails(sStart, sEnd, hw);
-
-        const segs = 22, bw = isSky ? 2.9 : 3.3;
-        const amp = hw - 2.9, dir = rng() < 0.5 ? 1 : -1;
-        const freq = (isSky ? 1.05 : 0.85) + rng() * 0.45, ph = rng() * TAU;
-        const startX = (rng() * 2 - 1) * (hw - 4.0);
+        addRoadSlab(-hw, hw, sCur, sStart, roadMat); addSideRails(sCur, sEnd, hw);
+        const segs = 22, bw = isSky ? 2.9 : 3.3, amp = hw - 2.9, dir = rng() < 0.5 ? 1 : -1;
+        const freq = (isSky ? 1.05 : 0.85) + rng() * 0.45, ph = rng() * TAU, startX = (rng() * 2 - 1) * (hw - 4.0);
         const bxAt = t => {
           const env = Math.sin(Math.PI * t);
           return clamp(startX * (1 - env * 0.72) + dir * Math.sin(t * TAU * freq + ph) * amp * Math.min(1, env * 1.6 + 0.15), -hw + 2.4, hw - 2.4);
         };
-        const bs0 = sStart - 1.5, bs1 = sEnd + 1.5;
-        const brList = [];
+        const bs0 = sStart - 1.5, bs1 = sEnd + 1.5, brList = [];
         for(let k=0;k<segs;k++){
           const t0 = k / segs, t1 = (k + 1) / segs;
           const b = { s0:lerp(bs0, bs1, t0), s1:lerp(bs0, bs1, t1), x0:bxAt(t0), x1:bxAt(t1), w:bw };
           brList.push(b); track.bridges.push(b);
           const xm = (b.x0 + b.x1) * 0.5, sm = (b.s0 + b.s1) * 0.5;
-          const y0 = elevAt(b.s0) + 0.1, y1 = elevAt(b.s1) + 0.1, ym = (y0 + y1) * 0.5 - 0.2;
+          const y0 = elevAt(b.s0) + 0.1, y1 = elevAt(b.s1) + 0.1;
           const segLen = Math.hypot(b.x1 - b.x0, y1 - y0, b.s1 - b.s0) + 0.52;
-          const m = addTrackMesh(new THREE.BoxGeometry(bw, 0.36, segLen), matWood, xm, ym, -sm, 0, 0, 0);
+          const m = addTrackMesh(new THREE.BoxGeometry(bw, 0.36, segLen), matWood, xm, (y0 + y1) * 0.5 - 0.2, -sm);
           m.lookAt(b.x1, y1 - 0.2, -b.s1);
         }
         track.sections.push({ type:'valley', key:`v_${secIdx}`, s0:sStart, s1:sEnd, bridges:brList, entryX:bxAt(0) });
         const sNext = Math.min(endSafe, sEnd + 12);
-        addRoadSlab(-hw, hw, sEnd, sNext, roadMat);
-        addSideRails(sEnd, sNext, hw);
-        sCur = sNext;
+        addRoadSlab(-hw, hw, sEnd, sNext, roadMat); addSideRails(sEnd, sNext, hw); sCur = sNext;
       } else if(courseId === 'winding' || courseId === 'ice'){
-        const sLen = Math.min(remain, 54);
-        const sNext = sCur + sLen;
-        addSideRails(sCur, sNext, hw);
+        const sNext = sCur + Math.min(remain, 54); addSideRails(sCur, sNext, hw);
         const holesLocal = [];
         for(let i=0;i<2;i++){
-          const hl = 5.0 + rng() * 1.8, hwH = 3.8 + rng() * 1.5;
-          const hs = sCur + 14 + i * 22;
+          const hl = 5.0 + rng() * 1.8, hwH = 3.8 + rng() * 1.5, hs = sCur + 14 + i * 22;
           if(hs + hl * 0.5 >= sNext - 4) break;
           const hx = (rng() * 2 - 1) * (hw - hwH * 0.5 - 2.2);
           const hObj = { key:`h_${secIdx}_${i}`, x:hx, s:hs, w:hwH, len:hl, s0:hs - hl*0.5, s1:hs + hl*0.5 };
@@ -812,42 +929,29 @@
           cursor = h.s1;
         }
         addRoadSlab(-hw, hw, cursor, sNext, roadMat);
-        const ps = sCur + 6, px = (rng() * 2 - 1) * (hw - 3.6);
-        addBoostPad(px, ps, 2.8, 4.4);
-        track.sections.push({ type:'holes', s0:sCur, s1:sNext, holes:holesLocal });
-        sCur = sNext;
+        addBoostPad((rng() * 2 - 1) * (hw - 3.6), sCur + 6, 2.8, 4.4);
+        track.sections.push({ type:'holes', s0:sCur, s1:sNext, holes:holesLocal }); sCur = sNext;
       } else if(courseId === 'slalom' || courseId === 'hurdle'){
-        const isHurdle = courseId === 'hurdle';
-        const stepS = isHurdle ? 26 : 22;
+        const isHurdle = courseId === 'hurdle', stepS = isHurdle ? 26 : 22;
         const sNext = Math.min(endSafe, sCur + stepS);
-        addRoadSlab(-hw, hw, sCur, sNext, roadMat);
-        addSideRails(sCur, sNext, hw);
+        addRoadSlab(-hw, hw, sCur, sNext, roadMat); addSideRails(sCur, sNext, hw);
         const side = isHurdle ? (rng() < 0.5 ? -1 : 1) : (secIdx % 2 === 0 ? 1 : -1);
-        const bw = isHurdle ? hw * 1.05 : hw * 1.12;
-        const bx = side * (hw - bw * 0.5);
-        const bs = sCur + stepS * 0.55;
-        const bh = isHurdle ? 3.2 : 2.3;
-        addTrackMesh(new THREE.BoxGeometry(bw, bh, 1.4), isHurdle ? matWood : matGate, bx, elevAt(bs) + bh * 0.5, -bs, 0, 0, 0);
+        const bw = isHurdle ? hw * 1.05 : hw * 1.12, bx = side * (hw - bw * 0.5), bs = sCur + stepS * 0.55, bh = isHurdle ? 3.2 : 2.3;
+        addTrackMesh(new THREE.BoxGeometry(bw, bh, 1.4), isHurdle ? matWood : matGate, bx, elevAt(bs) + bh * 0.5, -bs);
         track.obstacles.push({ kind:'wall', x:bx, s:bs, hw:bw*0.5, hs:0.75 });
-        if(!isHurdle){
-          const openX = -side * (hw - 4.0);
-          addBoostPad(openX, bs + 4.5, 2.6, 4.4);
-        }
+        if(!isHurdle) addBoostPad(-side * (hw - 4.0), bs + 4.5, 2.6, 4.4);
         sCur = sNext;
       } else {
-        // クラシック牧場（レース・500mタイム用）
         const sNext = Math.min(endSafe, sCur + 36);
-        addRoadSlab(-hw, hw, sCur, sNext, roadMat);
-        addSideRails(sCur, sNext, hw);
+        addRoadSlab(-hw, hw, sCur, sNext, roadMat); addSideRails(sCur, sNext, hw);
         for(let i=0;i<3;i++){
-          const os = sCur + 6 + i * 10 + rng() * 3;
-          const ox = (rng() * 2 - 1) * (hw - 2.2);
+          const os = sCur + 6 + i * 10 + rng() * 3, ox = (rng() * 2 - 1) * (hw - 2.2);
           if(rng() < 0.5){
-            addTrackMesh(new THREE.BoxGeometry(1.6, 1.3, 1.6), matCrate, ox, elevAt(os) + 0.65, -os, 0, rng()*0.5, 0);
+            addTrackMesh(new THREE.BoxGeometry(1.6, 1.3, 1.6), matCrate, ox, elevAt(os) + 0.65, -os, 0, rng()*0.5);
             track.obstacles.push({ kind:'box', x:ox, s:os, hw:0.85, hs:0.85 });
           } else {
             const r = 0.75 + rng() * 0.35;
-            addTrackMesh(new THREE.DodecahedronGeometry(r, 0), matRock, ox, elevAt(os) + r * 0.75, -os, 0, rng()*TAU, 0);
+            addTrackMesh(new THREE.DodecahedronGeometry(r, 0), matRock, ox, elevAt(os) + r * 0.75, -os, 0, rng()*TAU);
             track.obstacles.push({ kind:'rock', x:ox, s:os, hw:r, hs:r });
           }
         }
@@ -859,11 +963,8 @@
       }
     }
 
-    // ゴール区間＆ゲート
-    addRoadSlab(-hw, hw, endSafe, goalDist + 40, roadMat);
-    addSideRails(endSafe, goalDist + 40, hw);
-    const gy = elevAt(goalDist);
-    const poleMat = new THREE.MeshStandardMaterial({ color:0xe11d48, roughness:0.45 });
+    addRoadSlab(-hw, hw, endSafe, goalDist + 40, roadMat); addSideRails(endSafe, goalDist + 40, hw);
+    const gy = elevAt(goalDist), poleMat = new THREE.MeshStandardMaterial({ color:0xe11d48, roughness:0.45 });
     addTrackMesh(new THREE.CylinderGeometry(0.24, 0.24, 7.2, 12), poleMat, -hw, gy + 3.6, -goalDist);
     addTrackMesh(new THREE.CylinderGeometry(0.24, 0.24, 7.2, 12), poleMat,  hw, gy + 3.6, -goalDist);
     addTrackMesh(new THREE.BoxGeometry(hw * 2 + 0.6, 1.8, 0.3), new THREE.MeshStandardMaterial({ map:texChecker }), 0, gy + 6.4, -goalDist);
@@ -875,18 +976,13 @@
     for(const b of track.bridges){
       if(s >= b.s0 - 0.18 && s <= b.s1 + 0.18){
         const t = clamp((s - b.s0) / Math.max(0.01, b.s1 - b.s0), 0, 1);
-        const cx = lerp(b.x0, b.x1, t);
-        if(Math.abs(x - cx) <= b.w * 0.5 + 0.18){
-          return { solid:true, y:elevAt(s) + 0.12, onBridge:true, key:'' };
-        }
+        if(Math.abs(x - lerp(b.x0, b.x1, t)) <= b.w * 0.5 + 0.18) return { solid:true, y:elevAt(s) + 0.12, onBridge:true, key:'' };
       }
     }
     for(const sec of track.sections){
       if(sec.type === 'valley' && s >= sec.s0 && s <= sec.s1) return { solid:false, y:-1e9, onBridge:false, key:sec.key };
       if(sec.type === 'holes' && s >= sec.s0 && s <= sec.s1){
-        for(const h of sec.holes){
-          if(Math.abs(x - h.x) < h.w * 0.5 && s >= h.s0 && s <= h.s1) return { solid:false, y:-1e9, onBridge:false, key:h.key };
-        }
+        for(const h of sec.holes) if(Math.abs(x - h.x) < h.w * 0.5 && s >= h.s0 && s <= h.s1) return { solid:false, y:-1e9, onBridge:false, key:h.key };
       }
     }
     return { solid:true, y:elevAt(s), onBridge:false, key:'' };
@@ -894,15 +990,11 @@
 
   function findRespawnPos(s){
     for(const sec of track.sections){
-      if(sec.type === 'valley' && s >= sec.s0 - 2 && s <= sec.s1 + 4){
-        return { s:Math.max(4, sec.s0 - 18), x:sec.entryX };
-      }
+      if(sec.type === 'valley' && s >= sec.s0 - 2 && s <= sec.s1 + 4) return { s:Math.max(4, sec.s0 - 18), x:sec.entryX };
     }
     for(let back = 22; back <= 46; back += 4){
       const ts = Math.max(4, s - back);
-      for(const tx of [0, -3.5, 3.5, -6.5, 6.5]){
-        if(Math.abs(tx) <= track.halfW - 1 && trackSurfaceAt(tx, ts).solid && trackSurfaceAt(tx, ts + 2).solid) return { s:ts, x:tx };
-      }
+      for(const tx of [0, -3.5, 3.5, -6.5, 6.5]) if(Math.abs(tx) <= track.halfW - 1 && trackSurfaceAt(tx, ts).solid && trackSurfaceAt(tx, ts + 2).solid) return { s:ts, x:tx };
     }
     return { s:Math.max(4, s - 24), x:0 };
   }
@@ -914,40 +1006,22 @@
     const floorTex = texGrass.clone(); floorTex.needsUpdate = true; floorTex.repeat.set(20, 20);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(ARENA_HALF*2 + 2, ARENA_HALF*2 + 2).rotateX(-Math.PI/2), new THREE.MeshStandardMaterial({ map:floorTex, roughness:0.92 }));
     floor.receiveShadow = true; tagGroup.add(floor);
-
     const matOuter = new THREE.MeshStandardMaterial({ map:texBrick, color:0x64748b, roughness:0.9 });
     const matTall  = new THREE.MeshStandardMaterial({ map:texBrick, color:0xd6a67a, roughness:0.85 });
     const matBox   = new THREE.MeshStandardMaterial({ map:texWood, roughness:0.8 });
     const addWall = (x, z, w, d, h, mat) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-      m.position.set(x, h * 0.5, z); m.castShadow = m.receiveShadow = true;
-      tagGroup.add(m);
+      m.position.set(x, h * 0.5, z); m.castShadow = m.receiveShadow = true; tagGroup.add(m);
       tagWalls.push({ minX:x - w*0.5, maxX:x + w*0.5, minZ:z - d*0.5, maxZ:z + d*0.5, h });
     };
     const H = ARENA_HALF;
-    addWall(0, -H - 0.8, H*2 + 3.2, 1.6, 6.2, matOuter);
-    addWall(0,  H + 0.8, H*2 + 3.2, 1.6, 6.2, matOuter);
-    addWall(-H - 0.8, 0, 1.6, H*2 + 3.2, 6.2, matOuter);
-    addWall( H + 0.8, 0, 1.6, H*2 + 3.2, 6.2, matOuter);
-
-    [
-      [0,-9,10,1.4,4.8],[0,9,10,1.4,4.8],[-9,0,1.4,10,4.8],[9,0,1.4,10,4.8],
-      [-20,-18,9,1.4,4.8],[-24,-13,1.4,9,4.8],[20,-18,9,1.4,4.8],[24,-13,1.4,9,4.8],
-      [-20,18,9,1.4,4.8],[-24,13,1.4,9,4.8],[20,18,9,1.4,4.8],[24,13,1.4,9,4.8],
-      [0,-23,1.4,9,4.5],[0,23,1.4,9,4.5],[-18,0,7,1.4,4.5],[18,0,7,1.4,4.5]
-    ].forEach(([x,z,w,d,h]) => addWall(x,z,w,d,h,matTall));
-
-    [
-      [0,0,3.2,3.2,2.5],[-13,-11,3.4,2.4,2.2],[13,-11,3.4,2.4,2.2],
-      [-13,11,3.4,2.4,2.2],[13,11,3.4,2.4,2.2],[-10,-23,4.2,2.2,2.4],
-      [10,-23,4.2,2.2,2.4],[-10,23,4.2,2.2,2.4],[10,23,4.2,2.2,2.4],
-      [-25,0,2.6,5.2,2.5],[25,0,2.6,5.2,2.5]
-    ].forEach(([x,z,w,d,h]) => addWall(x,z,w,d,h,matBox));
+    addWall(0,-H-0.8,H*2+3.2,1.6,6.2,matOuter); addWall(0,H+0.8,H*2+3.2,1.6,6.2,matOuter);
+    addWall(-H-0.8,0,1.6,H*2+3.2,6.2,matOuter); addWall(H+0.8,0,1.6,H*2+3.2,6.2,matOuter);
+    [[0,-9,10,1.4,4.8],[0,9,10,1.4,4.8],[-9,0,1.4,10,4.8],[9,0,1.4,10,4.8],[-20,-18,9,1.4,4.8],[-24,-13,1.4,9,4.8],[20,-18,9,1.4,4.8],[24,-13,1.4,9,4.8],[-20,18,9,1.4,4.8],[-24,13,1.4,9,4.8],[20,18,9,1.4,4.8],[24,13,1.4,9,4.8],[0,-23,1.4,9,4.5],[0,23,1.4,9,4.5],[-18,0,7,1.4,4.5],[18,0,7,1.4,4.5]].forEach(([x,z,w,d,h]) => addWall(x,z,w,d,h,matTall));
+    [[0,0,3.2,3.2,2.5],[-13,-11,3.4,2.4,2.2],[13,-11,3.4,2.4,2.2],[-13,11,3.4,2.4,2.2],[13,11,3.4,2.4,2.2],[-10,-23,4.2,2.2,2.4],[10,-23,4.2,2.2,2.4],[-10,23,4.2,2.2,2.4],[10,23,4.2,2.2,2.4],[-25,0,2.6,5.2,2.5],[25,0,2.6,5.2,2.5]].forEach(([x,z,w,d,h]) => addWall(x,z,w,d,h,matBox));
   }
-
   function pushOutArenaWalls(obj, r){
-    let x = clamp(obj.x, -ARENA_HALF + r, ARENA_HALF - r);
-    let z = clamp(obj.z, -ARENA_HALF + r, ARENA_HALF - r);
+    let x = clamp(obj.x, -ARENA_HALF + r, ARENA_HALF - r), z = clamp(obj.z, -ARENA_HALF + r, ARENA_HALF - r);
     for(let it=0;it<3;it++){
       for(const w of tagWalls){
         const cx = clamp(x, w.minX, w.maxX), cz = clamp(z, w.minZ, w.maxZ);
@@ -957,35 +1031,22 @@
           else {
             const dl = Math.abs(x - w.minX), dr = Math.abs(w.maxX - x), dt = Math.abs(z - w.minZ), db = Math.abs(w.maxZ - z);
             const m = Math.min(dl, dr, dt, db);
-            if(m === dl) x = w.minX - r; else if(m === dr) x = w.maxX + r;
-            else if(m === dt) z = w.minZ - r; else z = w.maxZ + r;
+            if(m === dl) x = w.minX - r; else if(m === dr) x = w.maxX + r; else if(m === dt) z = w.minZ - r; else z = w.maxZ + r;
           }
         }
       }
-      x = clamp(x, -ARENA_HALF + r, ARENA_HALF - r);
-      z = clamp(z, -ARENA_HALF + r, ARENA_HALF - r);
+      x = clamp(x, -ARENA_HALF + r, ARENA_HALF - r); z = clamp(z, -ARENA_HALF + r, ARENA_HALF - r);
     }
     obj.x = x; obj.z = z;
   }
-
   function hasArenaLOS(x1, z1, x2, z2){
     const dx = x2 - x1, dz = z2 - z1;
     for(const w of tagWalls){
       let tmin = 0, tmax = 1;
       if(Math.abs(dx) < 1e-8){ if(x1 < w.minX || x1 > w.maxX) continue; }
-      else {
-        let t1 = (w.minX - x1) / dx, t2 = (w.maxX - x1) / dx;
-        if(t1 > t2){ const tmp = t1; t1 = t2; t2 = tmp; }
-        tmin = Math.max(tmin, t1); tmax = Math.min(tmax, t2);
-        if(tmin > tmax) continue;
-      }
+      else { let t1 = (w.minX - x1)/dx, t2 = (w.maxX - x1)/dx; if(t1 > t2){ const tmp=t1; t1=t2; t2=tmp; } tmin = Math.max(tmin,t1); tmax = Math.min(tmax,t2); if(tmin > tmax) continue; }
       if(Math.abs(dz) < 1e-8){ if(z1 < w.minZ || z1 > w.maxZ) continue; }
-      else {
-        let t1 = (w.minZ - z1) / dz, t2 = (w.maxZ - z1) / dz;
-        if(t1 > t2){ const tmp = t1; t1 = t2; t2 = tmp; }
-        tmin = Math.max(tmin, t1); tmax = Math.min(tmax, t2);
-        if(tmin > tmax) continue;
-      }
+      else { let t1 = (w.minZ - z1)/dz, t2 = (w.maxZ - z1)/dz; if(t1 > t2){ const tmp=t1; t1=t2; t2=tmp; } tmin = Math.max(tmin,t1); tmax = Math.min(tmax,t2); if(tmin > tmax) continue; }
       if(tmin < 1 && tmax > 0) return false;
     }
     return true;
@@ -1019,13 +1080,9 @@
       p.vy -= 6.5 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.rot += 6 * dt;
       const sc = 1 - p.life / p.maxLife;
       fxDummy.position.set(p.x, p.y, p.z); fxDummy.rotation.set(p.rot, p.rot*0.7, 0); fxDummy.scale.setScalar(sc);
-      fxDummy.updateMatrix();
-      fxMesh.setMatrixAt(cnt, fxDummy.matrix);
-      fxMesh.setColorAt(cnt, p.col);
-      cnt++;
+      fxDummy.updateMatrix(); fxMesh.setMatrixAt(cnt, fxDummy.matrix); fxMesh.setColorAt(cnt, p.col); cnt++;
     }
-    fxMesh.count = cnt;
-    fxMesh.instanceMatrix.needsUpdate = true;
+    fxMesh.count = cnt; fxMesh.instanceMatrix.needsUpdate = true;
     if(fxMesh.instanceColor) fxMesh.instanceColor.needsUpdate = true;
   }
   // === PART 1 END ===
@@ -1035,17 +1092,17 @@
     idx:i, visual:createCheeseVisual(RACER_COLORS[i]), color:RACER_COLORS[i],
     s:0, x:0, y:0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, grounded:true,
     boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0,
-    isPlayer:false, label:`CPU${i}`, skin:'cheddar', aiPace:1, fallCounts:{},
+    ctrlId:'ai', label:`CPU${i}`, skin:'cheddar', cFace:'', cRind:'', aiPace:1, fallCounts:{},
     caught:false, heldBy:null, yaw:0, aiThinkT:0, aiDirX:0, aiDirZ:1, stuckT:0
   }));
   const hunters = Array.from({ length:MAX_HUNTERS }, (_, i) => ({
     idx:i, visual:createHunterVisual(HUNTER_COATS[i % HUNTER_COATS.length]),
-    x:0, y:0, z:0, s:0, v:0, vx:0, vy:0, yaw:0, spd:0, phase:0, cool:0,
+    x:0, y:0, z:0, s:0, v:0, vx:0, vy:0, yaw:0, pitch:0, spd:0, phase:0, cool:0,
     state:'run', stateT:0, tumbleRot:0, offX:0, vary:0, canCatch:false,
-    isPlayer:false, label:`ハンター${i+1}`, active:false, aiThinkT:0, aiWander:0
+    ctrlId:null, label:`ハンター${i+1}`, active:false, aiThinkT:0, aiWander:0
   }));
 
-  // 進行メーター用ピン（チーズ＋チェイス用ハンター）
+  // 進行メーター用ピン
   const progPins = Array.from({ length:MAX_ENT }, (_, i) => {
     const el = document.createElement('div');
     el.className = 'p-pin hidden';
@@ -1058,21 +1115,30 @@
   hunterPin.style.background = '#38bdf8';
   $('progTrack').appendChild(hunterPin);
 
-  // ---------- 全体状態 ----------
+  // ---------- 全体状態＆オンライン通信状態 ----------
   const st = {
     phase:'menu', // 'menu' | 'play' | 'endwait' | 'over'
     mode:'chase', course:'pasture', cpu:'normal',
+    isOnline:false, myRole:'cheese', myIdx:0,
     goal:1200, targetSpeed:18, latMax:14, racerN:1,
     isPointRace:false, time:0, endT:0, raceOrder:[], finishWait:0,
     hudKey:'', fxAcc:0,
     // 坂道チェイス用
-    chaseRole:'cheese', chaseCourse:'pasture', chaseHunterN:8, chaseHSpd:1.0,
-    chaseOutcome:'', chaseMaxDist:0, chaseCatcher:'', diveReq:false,
+    chaseRole:'cheese', chaseHunterN:8, chaseHSpd:1.0,
+    chaseOutcome:'', chaseMaxDist:0, chaseCatcher:'', actReq:false,
     // FPS鬼ごっこ用
     tagRole:'hunter', tagTeam:3, tagLimit:90, tagLeft:90,
     caughtCount:0, earnedCatchPts:0, aimIdx:-1, winFlag:false,
     myYaw:0, myPitch:0, ptrLocked:false, lookDragId:null, lookX:0, lookY:0
   };
+  const net = {
+    peer:null, hostConn:null, clients:new Map(), roster:[], myId:'host',
+    role:'none', // 'none' | 'host' | 'guest'
+    searching:false, connected:false, room:'', gen:0,
+    startTimer:null, joinTimer:null, helloTimer:null,
+    lastSend:0, snap:null, chatLog:[]
+  };
+
   const keys = { l:false, r:false, u:false, d:false };
   const stick = { x:0, y:0 };
   let joyId = null, joyX0 = 0, joyY0 = 0;
@@ -1087,8 +1153,25 @@
     joyId = null; stick.x = stick.y = 0;
     $('joy').classList.add('hidden');
   }
+  function getCtrlFor(ctrlId, consumeAct){
+    if(ctrlId === 'host'){
+      const inp = getMoveInput();
+      let act = false;
+      if(consumeAct){ act = st.actReq; st.actReq = false; }
+      return { x:inp.x, y:inp.y, act, yaw:st.myYaw, pitch:st.myPitch };
+    }
+    const cl = net.clients.get(ctrlId);
+    if(cl){
+      let act = false;
+      if(consumeAct){ act = cl.in.act; cl.in.act = false; }
+      return { x:cl.in.x, y:cl.in.y, act, yaw:cl.in.yaw, pitch:cl.in.pitch };
+    }
+    return null;
+  }
+  const isMyCheese = c => (st.mode === 'race' || st.mode === 'ta500') ? c.idx === st.myIdx : (st.myRole === 'cheese' && c.idx === st.myIdx);
+  const isMyHunter = h => (st.myRole === 'hunter' && h.idx === st.myIdx);
 
-  // ---------- 坂道チェイス（チーズ逃走＆ハンター追跡＋丸太ジャンプ物理） ----------
+  // ---------- 坂道チェイス（ハンター後退対応＆丸太ジャンプ物理） ----------
   function computeChaseCheeseAI(c){
     let steer = 0, pushY = 0.5;
     const look = st.course === 'hurdle' ? 24 : 13;
@@ -1096,15 +1179,13 @@
       const ah = o.s - c.s;
       if(ah < 0.2 || ah > look) continue;
       if(o.kind === 'log' || o.kind === 'mound'){
-        // 近くにハンターがいる時は丸太ジャンプを狙う
         let closeH = false;
         for(let i=0;i<st.chaseHunterN;i++){
           const h = hunters[i];
           if(h.active && Math.abs(c.s - h.s) < 6 && Math.abs(c.x - h.x) < 3.5){ closeH = true; break; }
         }
         if(closeH && Math.abs(c.x - o.x) < o.hw + 1.5){
-          steer += clamp((o.x - c.x) * 0.6, -0.8, 0.8);
-          pushY = 0.9;
+          steer += clamp((o.x - c.x) * 0.6, -0.8, 0.8); pushY = 0.9;
         }
         continue;
       }
@@ -1114,22 +1195,17 @@
         steer += dir * (1 - ah / look) * (o.kind === 'wall' ? 3.4 : 2.3);
       }
     }
-    // 追ってくる一番近いハンターから横へ逃げる
     let nearD = 999, nearX = 0;
     for(let i=0;i<st.chaseHunterN;i++){
       const h = hunters[i]; if(!h.active) continue;
       const ds = c.s - h.s;
-      if(ds > -1.5 && ds < 11){
-        const d = Math.hypot(ds, c.x - h.x);
-        if(d < nearD){ nearD = d; nearX = h.x; }
-      }
+      if(ds > -1.5 && ds < 11){ const d = Math.hypot(ds, c.x - h.x); if(d < nearD){ nearD = d; nearX = h.x; } }
     }
     if(nearD < 8.5){
       let dir = c.x >= nearX ? 1 : -1;
       if(c.x > track.halfW - 2.0) dir = -1;
       if(c.x < -track.halfW + 2.0) dir = 1;
-      steer += dir * (1 - nearD / 8.5) * 1.65;
-      pushY = 0.85;
+      steer += dir * (1 - nearD / 8.5) * 1.65; pushY = 0.85;
     }
     steer += Math.sin(st.time * 1.15 + track.seed) * 0.18;
     if(c.x > track.halfW - 1.5) steer -= 1.3;
@@ -1141,16 +1217,18 @@
     h.state = 'dive'; h.stateT = 0; h.canCatch = true;
     const isHurdle = st.course === 'hurdle';
     const boostFwd = isHurdle ? Math.max(8, st.targetSpeed * 0.25) : 7.5;
-    h.v = Math.max(h.v, st.targetSpeed * st.chaseHSpd) + boostFwd;
-    // プレイヤーダイブ時は近くのチーズ方向へ少しホーミング補正
+    h.v = Math.max(Math.max(0, h.v), st.targetSpeed * st.chaseHSpd * 0.75) + boostFwd;
     const ds = cheese.s - h.s;
-    if(h.isPlayer && ds > -1 && ds < 6.8 && Math.abs(cheese.x - h.x) < 3.6){
+    if(h.ctrlId && ds > -1 && ds < 6.8 && Math.abs(cheese.x - h.x) < 3.6){
       h.vx = clamp((cheese.x - h.x) * 3.2, -st.latMax, st.latMax);
-    } else if(!h.isPlayer){
+    } else if(!h.ctrlId){
       h.vx = clamp((cheese.x + cheese.vx * 0.28 - h.x) * 2.8, -st.latMax * 0.9, st.latMax * 0.9);
     }
     h.vy = 4.6;
-    if(h.isPlayer) Sound.dive();
+    if(isMyHunter(h)) Sound.dive();
+    if(st.isOnline && net.role === 'host' && h.ctrlId && h.ctrlId !== 'host'){
+      const cl = net.clients.get(h.ctrlId); if(cl && cl.conn.open) try{ cl.conn.send({ t:'sfx', kind:'dive' }); }catch{}
+    }
   }
 
   function endChase(outcomeCode, catcherLabel){
@@ -1158,36 +1236,29 @@
     st.chaseOutcome = outcomeCode;
     st.chaseCatcher = catcherLabel || '';
     st.phase = 'endwait'; st.endT = 0; endJoy();
-    const won = (st.chaseRole === 'cheese' && outcomeCode === 'cheese_goal')
-             || (st.chaseRole === 'hunter' && outcomeCode === 'hunter_win');
+    const won = (st.myRole === 'cheese' && outcomeCode === 'cheese_goal')
+             || (st.myRole === 'hunter' && outcomeCode === 'hunter_win');
     if(won) Sound.win(); else Sound.lose();
+    if(st.isOnline && net.role === 'host') sendSnap(true);
   }
 
   function stepChase(dt){
     if(st.phase === 'play') st.time += dt;
-    const c = racers[0];
-    const radius = 0.42;
-    const xlim = track.halfW - 0.55;
-    const isHurdle = st.course === 'hurdle';
-
+    const c = racers[0], radius = 0.42, xlim = track.halfW - 0.55, isHurdle = st.course === 'hurdle';
     if(c.launchCool > 0) c.launchCool = Math.max(0, c.launchCool - dt);
 
-    // --- チーズの物理更新（丸太ジャンプ＆空中＆バウンド＆傾き） ---
     if(c.heldBy){
       const h = c.heldBy;
-      c.x = h.x + Math.sin(h.yaw) * 0.45;
-      c.s = h.s + Math.cos(h.yaw) * 0.45;
-      c.y = h.y + 0.95;
+      c.x = h.x + Math.sin(h.yaw) * 0.45; c.s = h.s + Math.cos(h.yaw) * 0.45; c.y = h.y + 0.95;
       c.v = 0; c.vx = 0; c.vy = 0;
     } else {
       if(st.phase === 'play'){
-        const ctrl = c.isPlayer ? getMoveInput() : computeChaseCheeseAI(c);
-        const airK = c.grounded ? 1.0 : 0.48;
-        const latAcc = Math.max(46, st.latMax * 4.4);
+        const ctrl = (c.ctrlId && c.ctrlId !== 'ai') ? (getCtrlFor(c.ctrlId, false) || computeChaseCheeseAI(c)) : computeChaseCheeseAI(c);
+        const airK = c.grounded ? 1.0 : 0.48, latAcc = Math.max(46, st.latMax * 4.4);
         c.vx += clamp(ctrl.x * st.latMax - c.vx, -latAcc * airK * dt, latAcc * airK * dt);
 
         const braking = ctrl.y < -0.15;
-        let desiredV = st.targetSpeed * (c.isPlayer ? 1.0 : 0.95);
+        let desiredV = st.targetSpeed * (c.ctrlId !== 'ai' ? 1.0 : 0.95);
         if(ctrl.y > 0) desiredV *= (1 + 0.16 * ctrl.y);
 
         if(braking){
@@ -1200,145 +1271,107 @@
         }
         if(c.grounded) c.vx -= c.tilt * 2.2 * dt;
       } else {
-        c.v = Math.max(0, c.v - 16 * dt);
-        c.vx *= Math.max(0, 1 - 6 * dt);
+        c.v = Math.max(0, c.v - 16 * dt); c.vx *= Math.max(0, 1 - 6 * dt);
       }
 
-      c.s += c.v * dt;
-      c.x += c.vx * dt;
-
-      // 重力＆高さ更新
-      const gAcc = isHurdle ? 34 : 20;
-      c.vy -= gAcc * dt;
-      c.y += c.vy * dt;
-
-      // 横柵
+      c.s += c.v * dt; c.x += c.vx * dt;
+      c.vy -= (isHurdle ? 34 : 20) * dt; c.y += c.vy * dt;
       if(c.x < -xlim){ c.x = -xlim; c.vx = Math.max(0, c.vx); c.tiltV -= 4; }
       if(c.x >  xlim){ c.x =  xlim; c.vx = Math.min(0, c.vx); c.tiltV += 4; }
 
-      // 障害物＆丸太ジャンプ物理
       if(st.phase === 'play'){
         const baseY = elevAt(c.s);
         for(const o of track.obstacles){
           if(Math.abs(o.s - c.s) > o.hs + 1.6) continue;
           const dx = c.x - o.x, ds = c.s - o.s;
-          const penX = (o.hw + radius) - Math.abs(dx);
-          const penS = (o.hs + radius) - Math.abs(ds);
+          const penX = (o.hw + radius) - Math.abs(dx), penS = (o.hs + radius) - Math.abs(ds);
           if(penX <= 0 || penS <= 0) continue;
 
           if(o.kind === 'log'){
-            // 丸太に乗ったら宙に大きく浮く！
-            const hAbove = c.y - radius - baseY;
-            if(hAbove < o.r * 2.1 && c.launchCool <= 0){
+            if(c.y - radius - baseY < o.r * 2.1 && c.launchCool <= 0){
               const spdFactor = clamp(c.v / 16, 0.75, 1.55);
               c.y = Math.max(c.y, baseY + o.r * 1.9 + radius);
               c.vy = Math.max(c.vy, 9.6 * spdFactor);
-              c.grounded = false;
-              c.launchCool = 0.28;
-              c.tiltV += (Math.random() - 0.5) * 9;
+              c.grounded = false; c.launchCool = 0.28; c.tiltV += (Math.random() - 0.5) * 9;
               emitFx(c.x, c.y - 0.2, -c.s, c.skin, 12);
-              if(c.isPlayer){ Sound.launch(); toast('LOG JUMP!! 宙に浮いた！', 'ok'); }
+              if(isMyCheese(c)){ Sound.launch(); toast('LOG JUMP!! 宙に浮いた！', 'ok'); }
             }
           } else if(o.kind === 'mound'){
-            // 草コブでフワッと小ジャンプ
-            const hAbove = c.y - radius - baseY;
-            if(hAbove < o.h + 0.3 && c.launchCool <= 0){
+            if(c.y - radius - baseY < o.h + 0.3 && c.launchCool <= 0){
               c.y = Math.max(c.y, baseY + o.h + radius);
               c.vy = Math.max(c.vy, 6.2 * clamp(c.v / 16, 0.7, 1.4));
-              c.grounded = false;
-              c.launchCool = 0.3;
-              c.tiltV += (Math.random() - 0.5) * 5;
+              c.grounded = false; c.launchCool = 0.3; c.tiltV += (Math.random() - 0.5) * 5;
               emitFx(c.x, c.y - 0.2, -c.s, c.skin, 6);
-              if(c.isPlayer) Sound.launch();
+              if(isMyCheese(c)) Sound.launch();
             }
           } else {
-            // 岩・木箱・ハードル壁（丸太ジャンプで頭上を越えられる！）
             const obTop = baseY + (o.kind === 'wall' ? 3.2 : (o.kind === 'box' ? 1.2 : o.r * 1.45));
             if(c.y - radius > obTop - 0.15){
-              // 上に乗って跳ねる
-              c.y = obTop + radius;
-              if(c.vy < 0) c.vy = Math.abs(c.vy) * 0.45 + 2.5;
-              c.grounded = false;
+              c.y = obTop + radius; if(c.vy < 0) c.vy = Math.abs(c.vy) * 0.45 + 2.5; c.grounded = false;
             } else {
               if(penS < penX){
                 c.s += ds >= 0 ? penS : -penS;
-                if(ds < 0){
-                  c.v = o.kind === 'wall' ? -2.0 : Math.max(2, c.v * 0.42);
-                  if(!isHurdle) c.vy = Math.max(c.vy, 3.8);
-                  c.grounded = false;
-                }
+                if(ds < 0){ c.v = o.kind === 'wall' ? -2.0 : Math.max(2, c.v * 0.42); if(!isHurdle) c.vy = Math.max(c.vy, 3.8); c.grounded = false; }
               } else {
-                c.x += dx >= 0 ? penX : -penX;
-                c.vx = (dx >= 0 ? 1 : -1) * Math.max(3.5, Math.abs(c.vx) * 0.6);
+                c.x += dx >= 0 ? penX : -penX; c.vx = (dx >= 0 ? 1 : -1) * Math.max(3.5, Math.abs(c.vx) * 0.6);
               }
               c.tiltV += (Math.random() - 0.5) * 11;
               emitFx(c.x, c.y, -c.s, c.skin, 8);
-              if(c.isPlayer) Sound.bump();
+              if(isMyCheese(c)) Sound.bump();
             }
           }
         }
       }
 
-      // 路面とのバウンド判定（チェイスは物理バウンドあり！）
       const gy = elevAt(c.s) + radius;
       if(c.y <= gy){
-        const slopeVy = -SLOPE_GRADE * c.v;
-        const impact = slopeVy - c.vy;
+        const slopeVy = -SLOPE_GRADE * c.v, impact = slopeVy - c.vy;
         c.y = gy;
         if(!isHurdle && impact > 2.6){
-          c.vy = slopeVy + impact * 0.38;
-          c.grounded = false;
+          c.vy = slopeVy + impact * 0.38; c.grounded = false;
           c.tiltV += (Math.random() - 0.5) * impact * 1.1;
           emitFx(c.x, c.y - 0.2, -c.s, c.skin, 5);
-          if(c.isPlayer) Sound.bounce(impact);
-        } else {
-          c.vy = slopeVy;
-          c.grounded = true;
-        }
-      } else if(c.y > gy + 0.08){
-        c.grounded = false;
-      }
+          if(isMyCheese(c)) Sound.bounce(impact);
+        } else { c.vy = slopeVy; c.grounded = true; }
+      } else if(c.y > gy + 0.08) c.grounded = false;
 
-      // チーズの傾きバネ
       c.tiltV += (-28 * c.tilt - 4.2 * c.tiltV) * dt;
       c.tilt = clamp(c.tilt + c.tiltV * dt, -0.58, 0.58);
       c.rot = (c.rot + c.v / radius * dt) % TAU;
 
       if(st.phase === 'play'){
         st.chaseMaxDist = Math.min(st.goal, Math.max(st.chaseMaxDist, c.s));
-        if(c.s >= st.goal){
-          c.s = st.goal;
-          st.chaseMaxDist = st.goal;
-          emitFx(c.x, c.y, -c.s, c.skin, 26);
-          endChase('cheese_goal', '');
-        }
+        if(c.s >= st.goal){ c.s = st.goal; st.chaseMaxDist = st.goal; emitFx(c.x, c.y, -c.s, c.skin, 26); endChase('cheese_goal', ''); }
       }
     }
 
-    // --- 追っ手ハンター更新（ダイブ・転がり・起き上がり） ---
-    const cheeseAirH = c.y - radius - elevAt(c.s);
-    const catchableHeight = cheeseAirH < 1.15; // 丸太ジャンプで高く浮いている間は飛び越せる！
-
+    // --- 追っ手ハンター更新（S/↓で後ろへ下がれる！） ---
+    const catchableHeight = (c.y - radius - elevAt(c.s)) < 1.15;
     for(let i=0;i<st.chaseHunterN;i++){
       const h = hunters[i]; if(!h.active) continue;
       h.cool = Math.max(0, h.cool - dt);
       const behind = c.s - h.s;
 
       if(h.state === 'wait'){
-        h.stateT += dt;
-        h.y = elevAt(h.s);
-        if(h.stateT >= (h.isPlayer ? 0.45 : 0.9)){ h.state = 'run'; h.stateT = 0; }
+        h.stateT += dt; h.y = elevAt(h.s);
+        if(h.stateT >= (h.ctrlId ? 0.45 : 0.9)){ h.state = 'run'; h.stateT = 0; }
       } else if(h.state === 'run'){
-        if(h.isPlayer && st.phase === 'play'){
-          const inp = getMoveInput();
-          let tgtV = (st.targetSpeed + 1.2) * st.chaseHSpd;
-          if(inp.y > 0) tgtV += inp.y * Math.max(2.6, st.targetSpeed * 0.14);
-          else if(inp.y < 0) tgtV = Math.max(0, tgtV + inp.y * Math.max(10, st.targetSpeed * 0.55));
-          if(behind > 16) tgtV += Math.min(5.0, (behind - 16) * 0.22);
-          h.v += clamp(tgtV - h.v, -22 * dt, 20 * dt);
-          h.vx += clamp(inp.x * st.latMax - h.vx, -65 * dt, 65 * dt);
-          if(st.diveReq && h.cool <= 0){ st.diveReq = false; triggerChaseDive(h, c); }
-          else st.diveReq = false;
+        const pCtrl = h.ctrlId ? getCtrlFor(h.ctrlId, true) : null;
+        if(pCtrl && st.phase === 'play'){
+          let tgtV;
+          if(pCtrl.y < -0.15){
+            // 後ろ入力でしっかり後ろへ下がる（バック移動）
+            const backK = clamp(-pCtrl.y, 0, 1);
+            tgtV = -Math.max(9, st.targetSpeed * 0.55) * backK;
+          } else {
+            tgtV = (st.targetSpeed + 1.2) * st.chaseHSpd;
+            if(pCtrl.y > 0) tgtV += pCtrl.y * Math.max(2.6, st.targetSpeed * 0.16);
+            if(behind > 16) tgtV += Math.min(5.0, (behind - 16) * 0.22);
+          }
+          const accV = pCtrl.y < -0.15 ? 40 : 22;
+          h.v += clamp(tgtV - h.v, -accV * dt, accV * dt);
+          h.vx += clamp(pCtrl.x * st.latMax - h.vx, -68 * dt, 68 * dt);
+          if(pCtrl.act && h.cool <= 0) triggerChaseDive(h, c);
         } else if(st.phase === 'play'){
           let tgtV = (Math.max(c.v, st.targetSpeed * 0.72) + 1.15 + h.vary) * st.chaseHSpd;
           if(behind > 10) tgtV += 4.0 * st.chaseHSpd;
@@ -1347,91 +1380,63 @@
           const wantX = c.x + h.offX * clamp((behind - 2) / 9, 0, 1);
           const maxLat = Math.max(6.5, st.latMax * 0.72);
           h.vx += clamp(clamp((wantX - h.x) * 3.2, -maxLat, maxLat) - h.vx, -36 * dt, 36 * dt);
-          // 接近したらダイブ！
-          if(h.cool <= 0 && behind > -0.4 && behind < (isHurdle ? 2.6 : 3.6) && Math.abs(c.x - h.x) < 2.2 && catchableHeight){
-            triggerChaseDive(h, c);
-          }
+          if(h.cool <= 0 && behind > -0.4 && behind < (isHurdle ? 2.6 : 3.6) && Math.abs(c.x - h.x) < 2.2 && catchableHeight) triggerChaseDive(h, c);
         } else {
-          h.v = Math.max(0, h.v - 14 * dt);
-          h.vx *= Math.max(0, 1 - 6 * dt);
+          h.v = Math.max(0, h.v - 14 * dt); h.vx *= Math.max(0, 1 - 6 * dt);
         }
 
-        h.s += h.v * dt;
+        h.s = Math.max(-25, h.s + h.v * dt);
         h.x = clamp(h.x + h.vx * dt, -track.halfW + 0.6, track.halfW - 0.6);
         h.y = elevAt(h.s);
-        h.yaw = Math.atan2(h.vx, Math.max(h.v, 1.5)) * 0.75;
+        h.yaw = Math.atan2(h.vx, Math.max(Math.abs(h.v), 2.0)) * 0.65;
         h.spd = Math.hypot(h.v, h.vx);
-        h.phase += clamp(h.v * 0.75, 1.5, 6.5) * dt;
+        h.phase += clamp(h.v * 0.75, -5.5, 6.5) * dt;
 
-        // ハードル壁コース高速時は近接タッチでも捕獲
         if(isHurdle && st.phase === 'play' && h.cool <= 0 && catchableHeight && Math.abs(c.s - h.s) < 1.35 && Math.abs(c.x - h.x) < 1.05){
           c.heldBy = h;
-          endChase(h.isPlayer ? 'hunter_win' : 'caught', h.label);
+          endChase(h.ctrlId ? 'hunter_win' : 'caught', h.label);
         }
       } else if(h.state === 'dive'){
-        h.stateT += dt;
-        h.s += h.v * dt;
+        h.stateT += dt; h.s = Math.max(-25, h.s + h.v * dt);
         h.x = clamp(h.x + h.vx * dt, -track.halfW + 0.6, track.halfW - 0.6);
-        h.vy -= 22 * dt;
-        h.y += h.vy * dt;
-        h.yaw = Math.atan2(h.vx, Math.max(h.v, 1.5)) * 0.5;
+        h.vy -= 22 * dt; h.y += h.vy * dt;
+        h.yaw = Math.atan2(h.vx, Math.max(Math.abs(h.v), 1.5)) * 0.5;
 
-        // ダイブ中の捕獲判定（丸太ジャンプで上にいれば回避可能！）
         if(st.phase === 'play' && h.canCatch && h.stateT < 0.68){
           const d3 = Math.hypot(c.x - h.x, (c.y - (h.y + 0.55)), c.s - (h.s + 0.55));
-          const reach = h.isPlayer ? 1.48 : 1.24;
-          if(d3 < reach){
-            c.heldBy = h;
-            h.v *= 0.3; h.vx = 0;
+          if(d3 < (h.ctrlId ? 1.48 : 1.24)){
+            c.heldBy = h; h.v *= 0.3; h.vx = 0;
             emitFx(c.x, c.y, -c.s, c.skin, 18);
-            endChase(h.isPlayer ? 'hunter_win' : 'caught', h.label);
+            endChase(h.ctrlId ? 'hunter_win' : 'caught', h.label);
           }
         }
-
         const gy = elevAt(h.s);
         if(h.y <= gy && h.stateT > 0.14){
           h.y = gy; h.vy = 0;
-          if(c.heldBy === h){
-            h.state = 'run'; h.v = 0;
-          } else {
-            h.state = 'tumble'; h.stateT = 0; h.tumbleRot = 0; h.canCatch = false;
-            h.v = Math.max(5, h.v * 0.65);
-          }
+          if(c.heldBy === h){ h.state = 'run'; h.v = 0; }
+          else { h.state = 'tumble'; h.stateT = 0; h.tumbleRot = 0; h.canCatch = false; h.v = Math.max(5, h.v * 0.65); }
         }
       } else if(h.state === 'tumble'){
-        // ダイブ失敗後に坂道をゴロゴロ転がる演出
-        h.stateT += dt;
-        h.v = Math.max(1.5, h.v - 8.5 * dt);
-        h.s += h.v * dt;
-        h.x = clamp(h.x + h.vx * 0.25 * dt, -track.halfW + 0.6, track.halfW - 0.6);
-        h.y = elevAt(h.s);
-        h.tumbleRot += (6.5 + h.v * 0.35) * dt;
-        if(h.stateT >= (h.isPlayer ? 0.72 : 1.05)){
-          h.state = 'getup'; h.stateT = 0; h.vx = 0;
-        }
+        h.stateT += dt; h.v = Math.max(1.5, h.v - 8.5 * dt);
+        h.s += h.v * dt; h.x = clamp(h.x + h.vx * 0.25 * dt, -track.halfW + 0.6, track.halfW - 0.6);
+        h.y = elevAt(h.s); h.tumbleRot += (6.5 + h.v * 0.35) * dt;
+        if(h.stateT >= (h.ctrlId ? 0.72 : 1.05)){ h.state = 'getup'; h.stateT = 0; h.vx = 0; }
       } else if(h.state === 'getup'){
-        h.stateT += dt;
-        h.v += (4 - h.v) * Math.min(1, 5 * dt);
-        h.s += h.v * dt;
-        h.y = elevAt(h.s);
-        if(h.stateT >= 0.38){
-          h.state = 'run'; h.stateT = 0; h.cool = h.isPlayer ? 0.45 : 0.95;
-        }
+        h.stateT += dt; h.v += (4 - h.v) * Math.min(1, 5 * dt);
+        h.s += h.v * dt; h.y = elevAt(h.s);
+        if(h.stateT >= 0.38){ h.state = 'run'; h.stateT = 0; h.cool = h.ctrlId ? 0.45 : 0.95; }
       }
 
-      // 引き離されたAIハンターを少し後ろに再配置
-      if(st.phase === 'play' && !h.isPlayer && c.s - h.s > 28 && c.heldBy !== h){
+      if(st.phase === 'play' && !h.ctrlId && c.s - h.s > 28 && c.heldBy !== h){
         h.s = c.s - 18 - Math.random() * 5;
         h.x = clamp(c.x + (Math.random() * 2 - 1) * track.halfW * 0.6, -track.halfW + 0.8, track.halfW - 0.8);
         h.y = elevAt(h.s); h.v = Math.max(c.v, 8); h.vx = 0; h.state = 'run'; h.cool = 0.5;
       }
-      // プレイヤーハンターが大きく離されたらワープ救済
-      if(st.phase === 'play' && h.isPlayer && c.s - h.s > 42 && h.state === 'run'){
-        h.s = c.s - 22; h.x = clamp(c.x, -track.halfW + 1, track.halfW - 1); h.y = elevAt(h.s); h.v = Math.max(h.v, c.v);
+      if(st.phase === 'play' && h.ctrlId && c.s - h.s > 46 && h.state === 'run' && h.v >= 0){
+        h.s = c.s - 24; h.x = clamp(c.x, -track.halfW + 1, track.halfW - 1); h.y = elevAt(h.s); h.v = Math.max(h.v, c.v);
       }
     }
 
-    // ハンター同士の軽い押し合い
     for(let i=0;i<st.chaseHunterN;i++) for(let j=i+1;j<st.chaseHunterN;j++){
       const a = hunters[i], b = hunters[j];
       if(!a.active || !b.active || a.state !== 'run' || b.state !== 'run') continue;
@@ -1443,29 +1448,22 @@
     }
   }
 
-  // ---------- 坂道レース＆500mタイムアタック 更新（跳ねない＆即落下） ----------
+  // ---------- 坂道レース＆500mタイム（跳ねない＆空間即落下） ----------
   function computeRaceAI(c){
-    const diff = st.cpu;
-    const isWeak = diff === 'weak', isStrong = diff === 'strong';
-    let steer = 0;
-    let pushY = isStrong ? 0.95 : isWeak ? 0.25 : (0.45 + 0.35 * c.aiPace);
+    const diff = st.cpu, isWeak = diff === 'weak', isStrong = diff === 'strong';
+    let steer = 0, pushY = isStrong ? 0.95 : isWeak ? 0.25 : (0.45 + 0.35 * c.aiPace);
 
     for(const sec of track.sections){
       if(sec.type === 'valley' && c.s + 13 >= sec.s0 - 2 && c.s <= sec.s1 + 2){
         const vFalls = c.fallCounts[sec.key] || 0;
         const lookS = clamp(c.s + (isStrong ? 2.2 : 3.2), sec.s0 - 1.2, sec.s1 + 1.2);
         let tb = sec.bridges[0], bd = 999;
-        for(const b of sec.bridges){
-          const d = Math.abs(lookS - (b.s0 + b.s1) * 0.5);
-          if(d < bd){ bd = d; tb = b; }
-        }
+        for(const b of sec.bridges){ const d = Math.abs(lookS - (b.s0 + b.s1) * 0.5); if(d < bd){ bd = d; tb = b; } }
         if(tb){
-          const t = clamp((lookS - tb.s0) / Math.max(0.01, tb.s1 - tb.s0), 0, 1);
-          const bx = lerp(tb.x0, tb.x1, t);
+          const bx = lerp(tb.x0, tb.x1, clamp((lookS - tb.s0) / Math.max(0.01, tb.s1 - tb.s0), 0, 1));
           if(isWeak && vFalls < 2 && c.s > sec.s0 + 1.5){
             const side = (c.idx % 2 === 0 ? 1 : -1) * (vFalls === 0 ? 1 : -1);
-            const missX = clamp(bx + side * (tb.w * 0.8 + 1.6), -track.halfW + 0.8, track.halfW - 0.8);
-            steer += clamp((missX - c.x) * 1.1, -1, 1) * 2.4;
+            steer += clamp((clamp(bx + side * (tb.w * 0.8 + 1.6), -track.halfW + 0.8, track.halfW - 0.8) - c.x) * 1.1, -1, 1) * 2.4;
           } else {
             const wob = isStrong ? 0 : Math.sin(st.time * 2.6 + c.idx * 2.3) * 0.75;
             steer += clamp(((bx + wob) - c.x) * (isStrong ? 1.5 : 0.95), -1, 1) * (isStrong ? 3.2 : 2.3);
@@ -1474,67 +1472,48 @@
         }
       } else if(sec.type === 'holes' && c.s + 18 >= sec.s0 && c.s <= sec.s1 + 2){
         for(const h of sec.holes){
-          const ah = h.s - c.s;
-          const hFalls = c.fallCounts[h.key] || 0;
-          if(isWeak && hFalls < 2 && ah > -h.len * 0.2 && ah < 15){
-            steer += clamp((h.x - c.x) * 0.95, -1, 1) * 2.5;
-          } else if(ah > -h.len * 0.45 && ah < (isStrong ? 20 : 14) && Math.abs(c.x - h.x) < h.w * 0.5 + (isStrong ? 1.8 : 1.15)){
-            const dir = (h.x > 0 && h.x - h.w*0.5 > -track.halfW + 2.4) ? -1
-                      : (h.x < 0 && h.x + h.w*0.5 < track.halfW - 2.4) ? 1
-                      : (c.x < h.x ? -1 : 1);
+          const ah = h.s - c.s, hFalls = c.fallCounts[h.key] || 0;
+          if(isWeak && hFalls < 2 && ah > -h.len * 0.2 && ah < 15) steer += clamp((h.x - c.x) * 0.95, -1, 1) * 2.5;
+          else if(ah > -h.len * 0.45 && ah < (isStrong ? 20 : 14) && Math.abs(c.x - h.x) < h.w * 0.5 + (isStrong ? 1.8 : 1.15)){
+            const dir = (h.x > 0 && h.x - h.w*0.5 > -track.halfW + 2.4) ? -1 : (h.x < 0 && h.x + h.w*0.5 < track.halfW - 2.4) ? 1 : (c.x < h.x ? -1 : 1);
             steer += dir * (isStrong ? 3.5 : 2.2);
           }
         }
       }
     }
-
     const lookOb = (st.course === 'hurdle' || st.course === 'slalom') ? 22 : (isStrong ? 15 : 11);
     for(const o of track.obstacles){
-      const ah = o.s - c.s;
-      if(ah < 0.2 || ah > lookOb) continue;
-      const margin = o.hw + (o.kind === 'wall' ? 1.2 : 0.85);
-      if(Math.abs(c.x - o.x) < margin){
-        const dir = o.kind === 'wall' ? (o.x < 0 ? 1 : -1) : (c.x < o.x ? -1 : 1);
-        steer += dir * (1 - ah / lookOb) * (o.kind === 'wall' ? 3.6 : (isStrong ? 3.0 : 2.1));
+      const ah = o.s - c.s; if(ah < 0.2 || ah > lookOb) continue;
+      if(Math.abs(c.x - o.x) < o.hw + (o.kind === 'wall' ? 1.2 : 0.85)){
+        steer += (o.kind === 'wall' ? (o.x < 0 ? 1 : -1) : (c.x < o.x ? -1 : 1)) * (1 - ah / lookOb) * (o.kind === 'wall' ? 3.6 : (isStrong ? 3.0 : 2.1));
       }
     }
-
-    if(!isWeak){
-      for(const b of track.boosts){
-        const ah = b.s - c.s;
-        if(ah > 0.6 && ah < 14 && Math.abs(c.x - b.x) < 4.2) steer += clamp((b.x - c.x) * 0.35, -0.7, 0.7);
-      }
-    }
-
+    if(!isWeak) for(const b of track.boosts){ const ah = b.s - c.s; if(ah > 0.6 && ah < 14 && Math.abs(c.x - b.x) < 4.2) steer += clamp((b.x - c.x) * 0.35, -0.7, 0.7); }
     if(!isStrong) steer += Math.sin(st.time * (0.9 + c.idx * 0.17) + c.idx * 2.1) * (isWeak ? 0.22 : 0.12);
-    if(c.x > track.halfW - 1.4) steer -= 1.3;
-    if(c.x < -track.halfW + 1.4) steer += 1.3;
+    if(c.x > track.halfW - 1.4) steer -= 1.3; if(c.x < -track.halfW + 1.4) steer += 1.3;
     return { x:clamp(steer, -1, 1), y:pushY };
   }
 
   function stepRace(dt){
     if(st.phase === 'play') st.time += dt;
-    const isIce = st.course === 'ice';
-    const xlim = track.halfW - 0.55;
-    const radius = 0.42;
+    const isIce = st.course === 'ice', xlim = track.halfW - 0.55, radius = 0.42;
 
     for(let i=0;i<st.racerN;i++){
       const c = racers[i];
       if(c.boostT > 0) c.boostT = Math.max(0, c.boostT - dt);
       if(c.boostCool > 0) c.boostCool = Math.max(0, c.boostCool - dt);
 
-      const wasGrounded = c.grounded;
-      const isStrongAI = !c.isPlayer && st.cpu === 'strong';
-      const isWeakAI   = !c.isPlayer && st.cpu === 'weak';
+      const wasGrounded = c.grounded, isHuman = (c.ctrlId && c.ctrlId !== 'ai');
+      const isStrongAI = !isHuman && st.cpu === 'strong', isWeakAI = !isHuman && st.cpu === 'weak';
 
       if(st.phase === 'play'){
-        const ctrl = c.finished ? { x:0, y:-0.7 } : (c.isPlayer ? getMoveInput() : computeRaceAI(c));
+        const ctrl = c.finished ? { x:0, y:-0.7 } : (isHuman ? (getCtrlFor(c.ctrlId, false) || computeRaceAI(c)) : computeRaceAI(c));
         const latMax = isStrongAI ? Math.max(st.latMax, 18) : st.latMax;
         const latAcc = isIce ? Math.max(10, latMax * 0.9) : (isStrongAI ? Math.max(95, latMax * 6.5) : Math.max(52, latMax * 5.2));
         c.vx += clamp(ctrl.x * latMax - c.vx, -latAcc * dt, latAcc * dt);
 
         const braking = !c.finished && ctrl.y < -0.15;
-        const paceMul = c.isPlayer ? 1.0 : (isStrongAI ? 1.02 + 0.04*c.aiPace : isWeakAI ? 0.75 + 0.09*c.aiPace : 0.87 + 0.1*c.aiPace);
+        const paceMul = isHuman ? 1.0 : (isStrongAI ? 1.02 + 0.04*c.aiPace : isWeakAI ? 0.75 + 0.09*c.aiPace : 0.87 + 0.1*c.aiPace);
         let desiredV = st.targetSpeed * paceMul;
         if(ctrl.y > 0) desiredV *= (1 + 0.18 * ctrl.y);
         if(c.boostT > 0) desiredV = Math.max(desiredV * 1.55, st.targetSpeed + 14);
@@ -1542,8 +1521,7 @@
 
         if(braking){
           const br = clamp(-ctrl.y, 0, 1);
-          const dec = Math.max(26, st.targetSpeed * 2.4) * br;
-          c.v = Math.max(0, c.v - dec * dt);
+          c.v = Math.max(0, c.v - Math.max(26, st.targetSpeed * 2.4) * br * dt);
           if(br > 0.6) c.boostT = 0;
           if(c.v < 0.25 && br >= 0.7) c.v = 0;
         } else {
@@ -1552,80 +1530,48 @@
         }
       }
 
-      const prevX = c.x;
-      c.s += c.v * dt;
-      c.x += c.vx * dt;
-
+      const prevX = c.x; c.s += c.v * dt; c.x += c.vx * dt;
       if(isStrongAI && st.phase === 'play' && !c.finished && !trackSurfaceAt(c.x, c.s).solid){
         let rescued = false;
         for(const b of track.bridges){
-          if(c.s >= b.s0 - 0.3 && c.s <= b.s1 + 0.3){
-            const t = clamp((c.s - b.s0) / Math.max(0.01, b.s1 - b.s0), 0, 1);
-            c.x = lerp(b.x0, b.x1, t); c.vx *= 0.25; rescued = true; break;
-          }
+          if(c.s >= b.s0 - 0.3 && c.s <= b.s1 + 0.3){ c.x = lerp(b.x0, b.x1, clamp((c.s - b.s0)/Math.max(0.01, b.s1 - b.s0), 0, 1)); c.vx *= 0.25; rescued = true; break; }
         }
         if(!rescued){
-          for(const off of [0.9,-0.9,1.8,-1.8,3.0,-3.0,4.5,-4.5]){
-            const tx = clamp(prevX + off, -xlim + 0.3, xlim - 0.3);
-            if(trackSurfaceAt(tx, c.s).solid){ c.x = tx; c.vx = off * 2; rescued = true; break; }
-          }
+          for(const off of [0.9,-0.9,1.8,-1.8,3.0,-3.0,4.5,-4.5]){ const tx = clamp(prevX + off, -xlim + 0.3, xlim - 0.3); if(trackSurfaceAt(tx, c.s).solid){ c.x = tx; c.vx = off * 2; rescued = true; break; } }
           if(!rescued) c.x = prevX;
         }
       }
-
       if(c.x < -xlim){ c.x = -xlim; c.vx = Math.max(0, c.vx); }
       if(c.x >  xlim){ c.x =  xlim; c.vx = Math.min(0, c.vx); }
 
       if(st.phase === 'play' && !c.finished){
         for(const o of track.obstacles){
           if(Math.abs(o.s - c.s) > o.hs + 1.5) continue;
-          const dx = c.x - o.x, ds = c.s - o.s;
-          const penX = (o.hw + radius) - Math.abs(dx);
-          const penS = (o.hs + radius) - Math.abs(ds);
+          const dx = c.x - o.x, ds = c.s - o.s, penX = (o.hw + radius) - Math.abs(dx), penS = (o.hs + radius) - Math.abs(ds);
           if(penX > 0 && penS > 0){
-            if(penS < penX){
-              c.s += ds >= 0 ? penS : -penS;
-              if(ds < 0) c.v = Math.min(c.v, 2.5);
-            } else {
-              c.x += dx >= 0 ? penX : -penX;
-              c.vx = (dx >= 0 ? 1 : -1) * Math.max(2, Math.abs(c.vx) * 0.4);
-            }
-            emitFx(c.x, c.y, -c.s, c.skin, 6);
-            if(c.isPlayer) Sound.bump();
+            if(penS < penX){ c.s += ds >= 0 ? penS : -penS; if(ds < 0) c.v = Math.min(c.v, 2.5); }
+            else { c.x += dx >= 0 ? penX : -penX; c.vx = (dx >= 0 ? 1 : -1) * Math.max(2, Math.abs(c.vx) * 0.4); }
+            emitFx(c.x, c.y, -c.s, c.skin, 6); if(isMyCheese(c)) Sound.bump();
           }
         }
       }
 
-      // レースは一切跳ねず、空間があれば即落下
-      const sf = trackSurfaceAt(c.x, c.s);
-      const gy = sf.y + radius;
+      const sf = trackSurfaceAt(c.x, c.s), gy = sf.y + radius;
       if(!sf.solid){
         c.grounded = false;
         const dropVy = -SLOPE_GRADE * Math.max(0, c.v) - 24;
         if(c.vy > dropVy) c.vy = dropVy;
-        c.vy -= 75 * dt;
-        c.y += c.vy * dt;
+        c.vy -= 75 * dt; c.y += c.vy * dt;
       } else {
-        const fellUnder = !wasGrounded && c.y < gy - 0.65;
-        if(fellUnder){
-          c.grounded = false;
-          c.vy = Math.min(c.vy, -SLOPE_GRADE * Math.max(0, c.v) - 24);
-          c.vy -= 75 * dt;
-          c.y += c.vy * dt;
-        } else {
-          c.y = gy;
-          c.vy = -SLOPE_GRADE * c.v;
-          c.grounded = true;
-        }
+        if(!wasGrounded && c.y < gy - 0.65){ c.grounded = false; c.vy = Math.min(c.vy, -SLOPE_GRADE * Math.max(0, c.v) - 24); c.vy -= 75 * dt; c.y += c.vy * dt; }
+        else { c.y = gy; c.vy = -SLOPE_GRADE * c.v; c.grounded = true; }
       }
 
       if(st.phase === 'play' && !c.finished && c.grounded && c.boostCool <= 0){
         for(const b of track.boosts){
           if(Math.abs(c.x - b.x) <= b.w * 0.5 + radius && Math.abs(c.s - b.s) <= b.len * 0.5 + radius){
-            c.boostT = 0.85; c.boostCool = 0.5;
-            c.v = Math.max(c.v + 14, st.targetSpeed * 1.55);
-            emitFx(c.x, c.y, -c.s, c.skin, 14);
-            if(c.isPlayer){ Sound.boost(); toast('DASH BOOST!!', 'ok'); }
+            c.boostT = 0.85; c.boostCool = 0.5; c.v = Math.max(c.v + 14, st.targetSpeed * 1.55);
+            emitFx(c.x, c.y, -c.s, c.skin, 14); if(isMyCheese(c)){ Sound.boost(); toast('DASH BOOST!!', 'ok'); }
             break;
           }
         }
@@ -1637,66 +1583,57 @@
         const rp = findRespawnPos(c.s);
         c.s = rp.s; c.x = rp.x; c.y = elevAt(rp.s) + radius;
         c.v = st.targetSpeed * 0.45; c.vx = 0; c.vy = 0; c.boostT = 0; c.grounded = true;
-        if(c.isPlayer){ Sound.fall(); toast('落下！大きく戻されました', 'bad'); }
+        if(isMyCheese(c)){ Sound.fall(); toast('落下！大きく戻されました', 'bad'); }
       }
 
       c.rot = (c.rot + c.v / radius * dt) % TAU;
-
       if(st.phase === 'play' && !c.finished && c.s >= st.goal){
         c.finished = true; c.finishTime = st.time;
         if(!st.raceOrder.includes(c.idx)) st.raceOrder.push(c.idx);
         emitFx(c.x, c.y, -c.s, c.skin, 22);
-        if(c.isPlayer) Sound.win();
+        if(isMyCheese(c)) Sound.win();
       }
     }
 
     if(st.mode === 'race' && st.phase === 'play'){
       const minD = radius * 2.15;
       for(let i=0;i<st.racerN;i++) for(let j=i+1;j<st.racerN;j++){
-        const a = racers[i], b = racers[j];
-        const dx = a.x - b.x, ds = a.s - b.s, d = Math.hypot(dx, ds);
+        const a = racers[i], b = racers[j], dx = a.x - b.x, ds = a.s - b.s, d = Math.hypot(dx, ds);
         if(d > 1e-4 && d < minD){
           const pen = (minD - d) * 0.5, nx = dx / d, ns = ds / d;
-          a.x = clamp(a.x + nx*pen, -xlim, xlim); b.x = clamp(b.x - nx*pen, -xlim, xlim);
-          a.s += ns*pen; b.s -= ns*pen;
+          a.x = clamp(a.x + nx*pen, -xlim, xlim); b.x = clamp(b.x - nx*pen, -xlim, xlim); a.s += ns*pen; b.s -= ns*pen;
         }
       }
     }
 
     if(st.phase === 'play'){
-      const me = racers[0];
       if(st.mode === 'ta500'){
-        if(me.finished){ st.phase = 'endwait'; st.endT = 0; endJoy(); }
+        if(racers[0].finished){ st.phase = 'endwait'; st.endT = 0; endJoy(); }
       } else {
-        if(me.finished) st.finishWait += dt;
-        if(me.finished && (st.finishWait >= 1.1 || st.raceOrder.length >= st.racerN)){
+        const humans = racers.slice(0, st.racerN).filter(c => c.ctrlId && c.ctrlId !== 'ai');
+        const anyFin = humans.some(c => c.finished), allFin = humans.length > 0 && humans.every(c => c.finished);
+        if(anyFin) st.finishWait += dt;
+        if(allFin || (anyFin && st.finishWait >= 4.0) || st.raceOrder.length >= st.racerN){
           st.phase = 'endwait'; st.endT = 0.25; endJoy();
+          if(st.isOnline && net.role === 'host') sendSnap(true);
         }
       }
     }
   }
 
-  // ---------- FPS鬼ごっこ更新（強いAIチーズ＆捕獲ごと +1 pt） ----------
-  const DIRS_12 = Array.from({ length:12 }, (_, k) => {
-    const a = (k / 12) * TAU;
-    return [Math.sin(a), Math.cos(a)];
-  });
+  // ---------- FPS鬼ごっこ（オンライン対応・強いAIチーズ・捕獲+1pt） ----------
+  const DIRS_12 = Array.from({ length:12 }, (_, k) => [Math.sin((k/12)*TAU), Math.cos((k/12)*TAU)]);
 
-  function findAimTarget(){
-    if(st.mode !== 'tag' || st.tagRole !== 'hunter' || st.phase !== 'play') return -1;
-    const me = hunters[0];
-    const ex = me.x, ey = 1.64, ez = me.z;
-    const cp = Math.cos(st.myPitch);
-    const fx = Math.sin(st.myYaw) * cp, fy = Math.sin(st.myPitch), fz = Math.cos(st.myYaw) * cp;
+  function findAimTargetFor(h, yaw, pitch){
+    const ex = h.x, ey = 1.64, ez = h.z, cp = Math.cos(pitch);
+    const fx = Math.sin(yaw) * cp, fy = Math.sin(pitch), fz = Math.cos(yaw) * cp;
     let best = -1, bestScore = 999;
     for(let i=0;i<st.tagTeam;i++){
       const c = racers[i]; if(c.caught) continue;
-      const dx = c.x - ex, dy = 0.45 - ey, dz = c.z - ez;
-      const dist = Math.hypot(dx, dy, dz);
+      const dx = c.x - ex, dy = 0.45 - ey, dz = c.z - ez, dist = Math.hypot(dx, dy, dz);
       if(dist > TAG_CATCH_DIST || dist < 0.05) continue;
       const dot = (dx*fx + dy*fy + dz*fz) / dist;
-      const thresh = Math.cos(dist < 2.2 ? 0.28 : 0.16);
-      if(dot < thresh) continue;
+      if(dot < Math.cos(dist < 2.2 ? 0.28 : 0.16)) continue;
       if(!hasArenaLOS(ex, ez, c.x, c.z)) continue;
       const sc = (1 - dot) * 4 + dist * 0.14;
       if(sc < bestScore){ bestScore = sc; best = i; }
@@ -1704,83 +1641,66 @@
     return best;
   }
 
-  function catchTagCheese(idx, byPlayer){
+  function catchTagCheese(idx, catcherCtrlId){
     const c = racers[idx]; if(!c || c.caught) return;
     c.caught = true; st.caughtCount++;
     emitFx(c.x, 0.5, c.z, c.skin, 18);
 
-    if(byPlayer){
-      save.pts += 1;
-      st.earnedCatchPts += 1;
-      writeSave();
-      Sound.catchOk();
-      toast(`${c.label} を捕獲！ +1 pt（残り ${st.tagTeam - st.caughtCount}）`, 'ok');
-    } else if(st.tagRole === 'cheese' && idx === 0){
-      Sound.lose();
-      toast('捕まった！仲間を観戦中…', 'bad');
+    if(catcherCtrlId === 'host'){
+      save.pts += 1; st.earnedCatchPts += 1; writeSave();
+      Sound.catchOk(); toast(`${c.label} を捕獲！ +1 pt（残り ${st.tagTeam - st.caughtCount}）`, 'ok');
+    } else if(catcherCtrlId && st.isOnline && net.role === 'host'){
+      const cl = net.clients.get(catcherCtrlId);
+      if(cl && cl.conn.open) try{ cl.conn.send({ t:'tag_catch_pt', label:c.label, rem:st.tagTeam - st.caughtCount }); }catch{}
+      toast(`${c.label} が捕まった！（残り ${st.tagTeam - st.caughtCount}）`, '');
+    } else if(st.myRole === 'cheese' && idx === st.myIdx){
+      Sound.lose(); toast('捕まった！仲間を観戦中…', 'bad');
     } else {
-      Sound.bump();
-      toast(`${c.label} が捕まった！（残り ${st.tagTeam - st.caughtCount}）`, 'bad');
+      Sound.bump(); toast(`${c.label} が捕まった！（残り ${st.tagTeam - st.caughtCount}）`, 'bad');
     }
 
     if(st.caughtCount >= st.tagTeam){
-      st.winFlag = (st.tagRole === 'hunter');
+      st.winFlag = (st.myRole === 'hunter');
       st.phase = 'endwait'; st.endT = 0.2; endJoy();
       if(st.winFlag) Sound.win(); else Sound.lose();
       if(document.pointerLockElement) try{ document.exitPointerLock(); }catch{}
+      if(st.isOnline && net.role === 'host') sendSnap(true);
     }
   }
 
   function tryHunterCatch(){
-    if(st.mode !== 'tag' || st.tagRole !== 'hunter' || st.phase !== 'play') return;
-    const me = hunters[0];
-    if(me.cool > 0) return;
+    if(st.mode !== 'tag' || st.myRole !== 'hunter' || st.phase !== 'play') return;
+    if(st.isOnline && net.role === 'guest'){ st.actReq = true; sendGuestInput(true); return; }
+    const me = hunters[st.myIdx];
+    if(!me || me.cool > 0) return;
     me.cool = 0.25;
-    const idx = findAimTarget();
-    if(idx >= 0) catchTagCheese(idx, true);
+    const idx = findAimTargetFor(me, st.myYaw, st.myPitch);
+    if(idx >= 0) catchTagCheese(idx, 'host');
     else { Sound.miss(); toast('白い丸をチーズに合わせて Space！', ''); }
   }
 
   function pickSmartCheeseEscapeDir(c){
-    let bestScore = -1e9, bestX = c.aiDirX, bestZ = c.aiDirZ;
-    let minH = 999;
-    for(let j=0;j<st.tagTeam;j++){
-      const h = hunters[j], d = Math.hypot(h.x - c.x, h.z - c.z);
-      if(d < minH) minH = d;
-    }
-
+    let bestScore = -1e9, bestX = c.aiDirX, bestZ = c.aiDirZ, minH = 999;
+    for(let j=0;j<st.tagTeam;j++){ const h = hunters[j], d = Math.hypot(h.x - c.x, h.z - c.z); if(d < minH) minH = d; }
     for(const [dx, dz] of DIRS_12){
-      const probe = { x:c.x + dx * 3.4, z:c.z + dz * 3.4 };
-      const bx = probe.x, bz = probe.z;
+      const probe = { x:c.x + dx * 3.4, z:c.z + dz * 3.4 }, bx = probe.x, bz = probe.z;
       pushOutArenaWalls(probe, 0.5);
       const wallBlock = Math.hypot(probe.x - bx, probe.z - bz);
       if(wallBlock > 1.35) continue;
-
-      const pFar = { x:c.x + dx * 6.8, z:c.z + dz * 6.8 };
-      const fx0 = pFar.x, fz0 = pFar.z;
+      const pFar = { x:c.x + dx * 6.8, z:c.z + dz * 6.8 }, fx0 = pFar.x, fz0 = pFar.z;
       pushOutArenaWalls(pFar, 0.5);
-      const farBlock = Math.hypot(pFar.x - fx0, pFar.z - fz0);
-
-      let score = -wallBlock * 6 - farBlock * 1.6;
+      let score = -wallBlock * 6 - Math.hypot(pFar.x - fx0, pFar.z - fz0) * 1.6;
       const edgeDist = ARENA_HALF - Math.max(Math.abs(pFar.x), Math.abs(pFar.z));
       if(edgeDist < 4.5) score -= (4.5 - edgeDist) * 2.2;
-
       let hiddenFromAll = true;
       for(let j=0;j<st.tagTeam;j++){
-        const h = hunters[j];
-        const dNow = Math.hypot(h.x - c.x, h.z - c.z);
-        const dNext = Math.hypot(h.x - pFar.x, h.z - pFar.z);
-        const w = 1 / Math.max(2.5, dNow);
+        const h = hunters[j], dNow = Math.hypot(h.x - c.x, h.z - c.z), dNext = Math.hypot(h.x - pFar.x, h.z - pFar.z), w = 1 / Math.max(2.5, dNow);
         score += (dNext - dNow) * (16 * w + 0.9);
         if(dNext < 5.5) score -= (5.5 - dNext) * 4.5;
-        if(hasArenaLOS(h.x, h.z, pFar.x, pFar.z)){
-          hiddenFromAll = false;
-          if(dNow < 18) score -= 5.5 * w * 6;
-        }
+        if(hasArenaLOS(h.x, h.z, pFar.x, pFar.z)){ hiddenFromAll = false; if(dNow < 18) score -= 5.5 * w * 6; }
       }
       if(hiddenFromAll && minH < 24) score += 9.5;
       score += (dx * c.aiDirX + dz * c.aiDirZ) * 1.4;
-
       if(score > bestScore){ bestScore = score; bestX = dx; bestZ = dz; }
     }
     c.aiDirX = bestX; c.aiDirZ = bestZ;
@@ -1788,45 +1708,44 @@
 
   function stepTag(dt){
     if(st.phase !== 'play') return;
-    st.time += dt;
-    st.tagLeft = Math.max(0, st.tagLeft - dt);
+    st.time += dt; st.tagLeft = Math.max(0, st.tagLeft - dt);
     if(st.tagLeft <= 0){
-      st.winFlag = (st.tagRole === 'cheese');
+      st.winFlag = (st.myRole === 'cheese');
       st.phase = 'endwait'; st.endT = 0.2; endJoy();
       if(st.winFlag) Sound.win(); else Sound.lose();
       if(document.pointerLockElement) try{ document.exitPointerLock(); }catch{}
+      if(st.isOnline && net.role === 'host') sendSnap(true);
       return;
     }
 
     const diffMul = st.cpu === 'strong' ? 1.12 : st.cpu === 'weak' ? 0.84 : 1.0;
-    const inp = getMoveInput();
-    const fwdX = Math.sin(st.myYaw), fwdZ = Math.cos(st.myYaw);
-    const rightX = -Math.cos(st.myYaw), rightZ = Math.sin(st.myYaw);
 
     for(let i=0;i<st.tagTeam;i++){
-      const h = hunters[i];
-      h.cool = Math.max(0, h.cool - dt);
+      const h = hunters[i]; h.cool = Math.max(0, h.cool - dt);
       let mvX = 0, mvZ = 0, spd = 8.4;
-      if(h.isPlayer){
-        mvX = fwdX * inp.y + rightX * inp.x;
-        mvZ = fwdZ * inp.y + rightZ * inp.x;
-        const m = Math.hypot(mvX, mvZ);
-        if(m > 1){ mvX /= m; mvZ /= m; }
-        spd = 8.8;
-        h.yaw = st.myYaw;
+      const pCtrl = h.ctrlId ? getCtrlFor(h.ctrlId, true) : null;
+      if(pCtrl){
+        const fwdX = Math.sin(pCtrl.yaw), fwdZ = Math.cos(pCtrl.yaw);
+        const rightX = -Math.cos(pCtrl.yaw), rightZ = Math.sin(pCtrl.yaw);
+        mvX = fwdX * pCtrl.y + rightX * pCtrl.x; mvZ = fwdZ * pCtrl.y + rightZ * pCtrl.x;
+        const m = Math.hypot(mvX, mvZ); if(m > 1){ mvX /= m; mvZ /= m; }
+        spd = 8.8; h.yaw = pCtrl.yaw; h.pitch = pCtrl.pitch;
+        if(pCtrl.act && h.cool <= 0){
+          h.cool = 0.25;
+          const tid = findAimTargetFor(h, pCtrl.yaw, pCtrl.pitch);
+          if(tid >= 0) catchTagCheese(tid, h.ctrlId);
+          else if(h.ctrlId === 'host'){ Sound.miss(); toast('白い丸をチーズに合わせて Space！', ''); }
+        }
       } else {
         let target = null, bestSc = 999;
         for(let j=0;j<st.tagTeam;j++){
           const c = racers[j]; if(c.caught) continue;
-          const d = Math.hypot(c.x - h.x, c.z - h.z);
-          const vis = hasArenaLOS(h.x, h.z, c.x, c.z);
-          const sc = vis ? d * 0.55 : d;
+          const d = Math.hypot(c.x - h.x, c.z - h.z), vis = hasArenaLOS(h.x, h.z, c.x, c.z), sc = vis ? d * 0.55 : d;
           if(sc < bestSc){ bestSc = sc; target = c; }
         }
         h.aiThinkT -= dt;
         if(target){
-          const dx = target.x - h.x, dz = target.z - h.z, d = Math.hypot(dx, dz) || 1;
-          const vis = hasArenaLOS(h.x, h.z, target.x, target.z);
+          const dx = target.x - h.x, dz = target.z - h.z, d = Math.hypot(dx, dz) || 1, vis = hasArenaLOS(h.x, h.z, target.x, target.z);
           let gx = dx / d, gz = dz / d;
           if(!vis){
             if(h.aiThinkT <= 0){ h.aiThinkT = 0.55 + Math.random()*0.5; h.aiWander = (Math.random()<0.5?1:-1)*(0.7 + Math.random()*0.7); }
@@ -1834,69 +1753,407 @@
             gx = (dx*ca - dz*sa)/d; gz = (dx*sa + dz*ca)/d;
           }
           mvX = gx; mvZ = gz; spd = 7.9 * diffMul;
-          if(d < 2.15 && vis && h.cool <= 0){
-            h.cool = st.cpu === 'strong' ? 0.45 : st.cpu === 'weak' ? 1.5 : 0.85;
-            catchTagCheese(target.idx, false);
-          }
+          if(d < 2.15 && vis && h.cool <= 0){ h.cool = st.cpu === 'strong' ? 0.45 : st.cpu === 'weak' ? 1.5 : 0.85; catchTagCheese(target.idx, null); }
         }
       }
       const ox = h.x, oz = h.z;
-      h.x += mvX * spd * dt; h.z += mvZ * spd * dt;
-      pushOutArenaWalls(h, 0.54);
+      h.x += mvX * spd * dt; h.z += mvZ * spd * dt; pushOutArenaWalls(h, 0.54);
       const moved = Math.hypot(h.x - ox, h.z - oz) / Math.max(dt, 1e-4);
       h.spd = moved;
-      if(!h.isPlayer && moved < 1.5){ h.aiThinkT = 0.45; h.aiWander = (Math.random()*2 - 1) * 2.4; }
-      if(!h.isPlayer && moved > 0.25) h.yaw = Math.atan2(h.x - ox, h.z - oz);
+      if(!pCtrl && moved < 1.5){ h.aiThinkT = 0.45; h.aiWander = (Math.random()*2 - 1) * 2.4; }
+      if(!pCtrl && moved > 0.25) h.yaw = Math.atan2(h.x - ox, h.z - oz);
       h.phase += (moved > 0.3 ? moved * 1.4 : 0) * dt;
     }
 
     for(let i=0;i<st.tagTeam;i++){
       const c = racers[i]; if(c.caught) continue;
       let mvX = 0, mvZ = 0, spd = 8.6;
-      if(c.isPlayer){
-        const backK = inp.y < 0 ? 0.88 : 1.0;
-        mvX = fwdX * inp.y * backK + rightX * inp.x * 0.92;
-        mvZ = fwdZ * inp.y * backK + rightZ * inp.x * 0.92;
-        const m = Math.hypot(mvX, mvZ);
-        if(m > 1){ mvX /= m; mvZ /= m; }
-        spd = 9.0;
-        c.yaw = st.myYaw;
+      const pCtrl = (c.ctrlId && c.ctrlId !== 'ai') ? getCtrlFor(c.ctrlId, false) : null;
+      if(pCtrl){
+        const fwdX = Math.sin(pCtrl.yaw), fwdZ = Math.cos(pCtrl.yaw);
+        const rightX = -Math.cos(pCtrl.yaw), rightZ = Math.sin(pCtrl.yaw);
+        const backK = pCtrl.y < 0 ? 0.88 : 1.0;
+        mvX = fwdX * pCtrl.y * backK + rightX * pCtrl.x * 0.92;
+        mvZ = fwdZ * pCtrl.y * backK + rightZ * pCtrl.x * 0.92;
+        const m = Math.hypot(mvX, mvZ); if(m > 1){ mvX /= m; mvZ /= m; }
+        spd = 9.0; c.yaw = pCtrl.yaw;
       } else {
         let nearD = 999, seen = false;
         for(let j=0;j<st.tagTeam;j++){
           const h = hunters[j], d = Math.hypot(h.x - c.x, h.z - c.z);
-          if(d < nearD) nearD = d;
-          if(d < 22 && hasArenaLOS(h.x, h.z, c.x, c.z)) seen = true;
+          if(d < nearD) nearD = d; if(d < 22 && hasArenaLOS(h.x, h.z, c.x, c.z)) seen = true;
         }
         c.aiThinkT -= dt;
-        if(c.aiThinkT <= 0 || c.stuckT > 0.14){
-          pickSmartCheeseEscapeDir(c);
-          c.aiThinkT = seen ? 0.16 : 0.34;
-          c.stuckT = 0;
-        }
+        if(c.aiThinkT <= 0 || c.stuckT > 0.14){ pickSmartCheeseEscapeDir(c); c.aiThinkT = seen ? 0.16 : 0.34; c.stuckT = 0; }
         mvX = c.aiDirX; mvZ = c.aiDirZ;
         const baseAI = st.cpu === 'strong' ? 9.15 : st.cpu === 'weak' ? 7.6 : 8.55;
-        const panicBoost = (seen && nearD < 13) ? 1.07 : 1.0;
-        spd = baseAI * panicBoost;
-        if(nearD > 26 && !seen) spd *= 0.65;
+        spd = baseAI * ((seen && nearD < 13) ? 1.07 : 1.0) * (nearD > 26 && !seen ? 0.65 : 1.0);
       }
-
       const ox = c.x, oz = c.z;
-      c.x += mvX * spd * dt; c.z += mvZ * spd * dt;
-      pushOutArenaWalls(c, 0.44);
+      c.x += mvX * spd * dt; c.z += mvZ * spd * dt; pushOutArenaWalls(c, 0.44);
       const moved = Math.hypot(c.x - ox, c.z - oz) / Math.max(dt, 1e-4);
       c.v = moved;
-      if(!c.isPlayer){
-        if(moved < 2.2) c.stuckT += dt; else c.stuckT = 0;
-        if(moved > 0.25) c.yaw = Math.atan2(c.x - ox, c.z - oz);
-      }
+      if(!pCtrl){ if(moved < 2.2) c.stuckT += dt; else c.stuckT = 0; if(moved > 0.25) c.yaw = Math.atan2(c.x - ox, c.z - oz); }
       c.rot = (c.rot + moved / 0.44 * dt) % TAU;
     }
 
-    st.aimIdx = findAimTarget();
-    $('crosshair').classList.toggle('lock', st.aimIdx >= 0);
+    if(st.myRole === 'hunter'){
+      st.aimIdx = findAimTargetFor(hunters[st.myIdx], st.myYaw, st.myPitch);
+      $('crosshair').classList.toggle('lock', st.aimIdx >= 0);
+    }
   }
 
+  // ---------- ゲスト補間（オンライン） ----------
+  function applyGuestSnap(dt){
+    const sn = net.snap; if(!sn) return;
+    const k = Math.min(1, dt * 18);
+    st.time = sn.tm; st.tagLeft = sn.tl; st.caughtCount = sn.cc;
+    st.chaseMaxDist = sn.md; st.chaseOutcome = sn.co; st.chaseCatcher = sn.cl;
+    if(sn.ro) st.raceOrder = sn.ro.slice();
+
+    for(let i=0;i<sn.r.length && i<MAX_ENT;i++){
+      const d = sn.r[i], c = racers[i];
+      if(Math.hypot(d.x - c.x, (d.s - c.s) + (d.z - c.z)) > 10){
+        if(st.mode === 'race' && c.s - d.s > 8 && isMyCheese(c)){ Sound.fall(); toast('落下！戻されました', 'bad'); }
+        c.x = d.x; c.y = d.y; c.s = d.s; c.z = d.z;
+      } else {
+        c.x = lerp(c.x, d.x, k); c.y = lerp(c.y, d.y, k); c.s = lerp(c.s, d.s, k); c.z = lerp(c.z, d.z, k);
+      }
+      c.v = d.v; c.vx = d.vx; c.yaw = lerp(c.yaw, d.yw, k); c.tilt = lerp(c.tilt, d.tl, k);
+      c.rot = (c.rot + c.v / 0.42 * dt) % TAU;
+      if(d.bt > 0.5 && c.boostT <= 0.1 && isMyCheese(c)){ Sound.boost(); toast('DASH BOOST!!', 'ok'); }
+      c.boostT = d.bt; c.finished = !!d.fn; c.finishTime = d.ft; c.caught = !!d.cg;
+      c.heldBy = d.hb >= 0 ? hunters[d.hb] : null;
+    }
+    for(let i=0;i<sn.h.length && i<MAX_HUNTERS;i++){
+      const d = sn.h[i], h = hunters[i];
+      h.active = true;
+      if(Math.hypot(d.x - h.x, (d.s - h.s) + (d.z - h.z)) > 10){ h.x = d.x; h.y = d.y; h.s = d.s; h.z = d.z; }
+      else { h.x = lerp(h.x, d.x, k); h.y = lerp(h.y, d.y, k); h.s = lerp(h.s, d.s, k); h.z = lerp(h.z, d.z, k); }
+      h.v = d.v; h.spd = d.sp; h.yaw = lerp(h.yaw, d.yw, k); h.state = d.st; h.stateT = d.sT; h.tumbleRot = d.tr; h.cool = d.cl;
+      h.phase += (h.state === 'run' ? clamp(h.spd * 0.85, 0, 6.5) : 0) * dt;
+    }
+    if(st.mode === 'tag' && st.myRole === 'hunter'){
+      st.aimIdx = findAimTargetFor(hunters[st.myIdx], st.myYaw, st.myPitch);
+      $('crosshair').classList.toggle('lock', st.aimIdx >= 0);
+    }
+    if(sn.ph !== st.phase){
+      if(sn.ph === 'endwait' && st.phase === 'play'){
+        st.phase = 'endwait'; endJoy();
+        if(st.mode === 'tag') st.winFlag = (st.myRole === 'hunter' ? st.caughtCount >= st.tagTeam : st.tagLeft <= 0);
+        const won = st.mode === 'tag' ? st.winFlag : (st.mode === 'chase' ? (st.myRole === 'cheese' ? st.chaseOutcome === 'cheese_goal' : st.chaseOutcome === 'hunter_win') : true);
+        if(won) Sound.win(); else Sound.lose();
+      } else if(sn.ph === 'over' && st.phase !== 'over'){
+        if(st.mode === 'tag') st.winFlag = (st.myRole === 'hunter' ? st.caughtCount >= st.tagTeam : st.tagLeft <= 0);
+        showResult();
+      }
+    }
+  }
+
+  // ---------- PeerJS オンライン通信＆待機所トーク ----------
+  const r2 = v => Math.round(v * 100) / 100;
+  const setNetUI = (dot, msg) => { $('netDot').className = 'sdot ' + (dot || ''); $('netMsg').textContent = msg; };
+  const cleanCode = raw => raw.trim().replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).replace(/\s+/g, '');
+  const encodeCode = raw => { const s = cleanCode(raw).toLowerCase(); return s ? Array.from(new TextEncoder().encode(s), b => b.toString(16).padStart(2, '0')).join('').slice(0, 44) : ''; };
+  const clearNetTimers = () => {
+    if(net.startTimer){ clearTimeout(net.startTimer); net.startTimer = null; }
+    if(net.joinTimer){ clearTimeout(net.joinTimer); net.joinTimer = null; }
+    if(net.helloTimer){ clearInterval(net.helloTimer); net.helloTimer = null; }
+  };
+  const bcast = obj => { for(const cl of net.clients.values()) if(cl.conn && cl.conn.open) try{ cl.conn.send(obj); }catch{} };
+  const sendHost = obj => { if(net.hostConn && net.hostConn.open) try{ net.hostConn.send(obj); }catch{} };
+
+  function buildRoster(){
+    const arr = [{ id:'host', name:save.name || 'ホスト', skin:save.skin, cFace:save.skin==='custom'?save.customFace:'', cRind:save.customRind }];
+    let n = 1;
+    for(const cl of net.clients.values()){
+      arr.push({ id:cl.id, name:cl.name || `ゲスト${n++}`, skin:cl.skin || 'cheddar', cFace:cl.cFace || '', cRind:cl.cRind || '#d97706' });
+    }
+    net.roster = arr; return arr;
+  }
+  function sendLobby(){
+    if(net.role !== 'host') return;
+    bcast({ t:'lobby', og:opt.onlineGame, oc:opt.onlineCourse, ct:opt.cheeseTurn, roster:buildRoster().map(p => ({ id:p.id, name:p.name })) });
+  }
+  function renderChat(){
+    const box = $('chatLog'); box.innerHTML = '';
+    for(const m of net.chatLog){
+      const d = document.createElement('div'); d.className = 'chat-ln' + (m.sys ? ' sys' : '');
+      if(m.sys) d.textContent = m.text;
+      else { const s = document.createElement('span'); s.className = 'cn'; s.textContent = m.name + ':'; d.appendChild(s); d.appendChild(document.createTextNode(m.text)); }
+      box.appendChild(d);
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+  function pushChat(name, text, sys, silent){
+    net.chatLog.push({ name:String(name||'').slice(0,12), text:String(text||'').slice(0,60), sys:!!sys });
+    if(net.chatLog.length > 40) net.chatLog.shift();
+    renderChat(); if(!silent) Sound.chat();
+  }
+  function hostSysChat(text){ pushChat('', text, true, true); bcast({ t:'chat', name:'', text, sys:true }); }
+  function sendChat(raw){
+    const text = String(raw || '').trim().slice(0, 50); if(!text || net.role === 'none') return;
+    const nm = (save.name || 'プレイヤー').slice(0, 12);
+    if(net.role === 'host'){ pushChat(nm, text, false, true); bcast({ t:'chat', name:nm, text, sys:false }); }
+    else if(net.role === 'guest' && net.connected) sendHost({ t:'chat', name:nm, text });
+    Sound.click();
+  }
+
+  function sendSnap(force){
+    if(net.role !== 'host' || net.clients.size === 0) return;
+    const now = performance.now(); if(!force && now - net.lastSend < 33) return; net.lastSend = now;
+    const rArr = [], hArr = [];
+    const rCnt = st.mode === 'tag' ? st.tagTeam : st.racerN;
+    for(let i=0;i<rCnt;i++){
+      const c = racers[i];
+      rArr.push({ x:r2(c.x), y:r2(c.y), s:r2(c.s), z:r2(c.z), v:r2(c.v), vx:r2(c.vx), yw:r2(c.yaw), tl:r2(c.tilt), bt:r2(c.boostT), fn:c.finished?1:0, ft:r2(c.finishTime), cg:c.caught?1:0, hb:c.heldBy?c.heldBy.idx:-1 });
+    }
+    const hCnt = st.mode === 'tag' ? st.tagTeam : (st.mode === 'chase' ? st.chaseHunterN : 0);
+    for(let i=0;i<hCnt;i++){
+      const h = hunters[i];
+      hArr.push({ x:r2(h.x), y:r2(h.y), s:r2(h.s), z:r2(h.z), v:r2(h.v), sp:r2(h.spd), yw:r2(h.yaw), st:h.state, sT:r2(h.stateT), tr:r2(h.tumbleRot), cl:r2(h.cool) });
+    }
+    bcast({ t:'snap', ph:st.phase, tm:r2(st.time), tl:r2(st.tagLeft), cc:st.caughtCount, md:r2(st.chaseMaxDist), co:st.chaseOutcome, cl:st.chaseCatcher, ro:st.raceOrder, r:rArr, h:hArr });
+  }
+  function sendGuestInput(force){
+    if(!net.connected || net.role !== 'guest' || st.phase !== 'play') return;
+    const now = performance.now(); if(!force && !st.actReq && now - net.lastSend < 33) return; net.lastSend = now;
+    const inp = getMoveInput();
+    sendHost({ t:'in', x:r2(inp.x), y:r2(inp.y), act:st.actReq, yaw:r2(st.myYaw), pitch:r2(st.myPitch) });
+    st.actReq = false;
+  }
+
+  function handleHostMsg(cl, m){
+    if(!m || typeof m !== 'object') return;
+    if(m.t === 'hello'){
+      const first = !cl.ok; cl.ok = true;
+      if(m.name) cl.name = String(m.name).slice(0, 12);
+      if(m.skin) cl.skin = String(m.skin);
+      if(typeof m.cFace === 'string' && m.cFace.length < 60000) cl.cFace = m.cFace;
+      if(typeof m.cRind === 'string') cl.cRind = m.cRind;
+      const r = buildRoster();
+      try{ cl.conn.send({ t:'welcome', myId:cl.id, og:opt.onlineGame, oc:opt.onlineCourse, ct:opt.cheeseTurn, roster:r.map(p=>({id:p.id,name:p.name})), chat:net.chatLog }); }catch{}
+      sendLobby();
+      if(first) hostSysChat(`${cl.name || 'ゲスト'} が参加しました！`);
+      syncMenuUI();
+    } else if(m.t === 'chat'){
+      const txt = String(m.text||'').trim().slice(0, 50), nm = cl.name || 'ゲスト';
+      if(txt){ pushChat(nm, txt, false, false); bcast({ t:'chat', name:nm, text:txt, sys:false }); }
+    } else if(m.t === 'in'){
+      cl.in.x = clamp(Number(m.x)||0, -1, 1); cl.in.y = clamp(Number(m.y)||0, -1, 1);
+      cl.in.yaw = Number(m.yaw)||0; cl.in.pitch = clamp(Number(m.pitch)||0, -0.8, 0.8);
+      if(m.act) cl.in.act = true;
+    } else if(m.t === 'skin_upd'){
+      if(m.skin) cl.skin = String(m.skin);
+      if(typeof m.cFace === 'string' && m.cFace.length < 60000) cl.cFace = m.cFace;
+      if(typeof m.cRind === 'string') cl.cRind = m.cRind;
+      if(m.name) cl.name = String(m.name).slice(0, 12);
+      sendLobby(); syncMenuUI();
+    }
+  }
+  function handleGuestMsg(m){
+    if(!m || typeof m !== 'object') return;
+    if(m.t === 'welcome'){
+      clearNetTimers(); net.connected = true; net.searching = false; net.myId = m.myId;
+      opt.onlineGame = m.og; opt.onlineCourse = m.oc; opt.cheeseTurn = m.ct || 0;
+      net.roster = m.roster || [];
+      if(Array.isArray(m.chat)){ net.chatLog = m.chat.slice(-40); renderChat(); }
+      setNetUI('ok', `接続完了（${net.room} / ${net.roster.length}人参加中）ホスト開始待ち`);
+      syncMenuUI();
+    } else if(m.t === 'lobby'){
+      opt.onlineGame = m.og; opt.onlineCourse = m.oc; opt.cheeseTurn = m.ct || 0;
+      net.roster = m.roster || [];
+      if(net.connected) setNetUI('ok', `接続中（${net.room} / ${net.roster.length}人参加中）`);
+      syncMenuUI();
+    } else if(m.t === 'chat'){
+      pushChat(m.name, m.text, !!m.sys, m.name === save.name);
+    } else if(m.t === 'start'){
+      clearNetTimers(); net.connected = true; net.searching = false;
+      const a = m.assign[net.myId] || { role:'hunter', idx:0 };
+      startOnlineGuestMatch(m, a);
+    } else if(m.t === 'snap'){
+      net.snap = m;
+    } else if(m.t === 'sfx'){
+      if(m.kind === 'dive') Sound.dive();
+    } else if(m.t === 'tag_catch_pt'){
+      save.pts += 1; st.earnedCatchPts += 1; writeSave();
+      Sound.catchOk(); toast(`${m.label} を捕獲！ +1 pt（残り ${m.rem}）`, 'ok');
+    } else if(m.t === 'back_lobby'){
+      backToMenu(true);
+    }
+  }
+  function disconnectNet(silent){
+    net.gen++; clearNetTimers();
+    for(const cl of net.clients.values()) try{ cl.conn.close(); }catch{}
+    net.clients.clear();
+    if(net.hostConn){ try{ net.hostConn.close(); }catch{} net.hostConn = null; }
+    if(net.peer){ try{ net.peer.destroy(); }catch{} net.peer = null; }
+    net.role = 'none'; net.searching = false; net.connected = false; net.room = ''; net.roster = []; net.snap = null; net.chatLog = [];
+    renderChat();
+    if(!silent) setNetUI('', opt.onlineMatch === 'free' ? 'ルールを選んで開始してください' : '合言葉で部屋を作るか入ってください（最大6人）');
+    syncMenuUI();
+  }
+  function acceptHostConn(conn, gen, isFree){
+    if(gen !== net.gen || net.clients.size >= MAX_ENT - 1 || st.phase !== 'menu'){
+      const rej = () => { try{ conn.send({ t:'busy' }); }catch{} setTimeout(()=>{ try{ conn.close(); }catch{} }, 200); };
+      if(conn.open) rej(); else conn.on('open', rej); return;
+    }
+    const cid = conn.peer, cl = { conn, id:cid, name:'', skin:'cheddar', cFace:'', cRind:'#d97706', ok:false, in:{ x:0, y:0, act:false, yaw:0, pitch:0 } };
+    net.clients.set(cid, cl);
+    conn.on('data', m => handleHostMsg(cl, m));
+    const onOpen = () => {
+      if(gen !== net.gen || !net.clients.has(cid)) return;
+      net.connected = true; const r = buildRoster();
+      try{ conn.send({ t:'welcome', myId:cid, og:opt.onlineGame, oc:opt.onlineCourse, ct:opt.cheeseTurn, roster:r.map(p=>({id:p.id,name:p.name})), chat:net.chatLog }); }catch{}
+      sendLobby();
+      if(isFree){
+        setNetUI('ok', `${r.length}人集まりました！まもなく開始します…`);
+        if(net.startTimer) clearTimeout(net.startTimer);
+        net.startTimer = setTimeout(() => { if(gen === net.gen && st.phase === 'menu' && net.clients.size > 0) hostLaunchMatch(); }, r.length >= MAX_ENT ? 900 : 3500);
+      } else {
+        setNetUI('ok', `${r.length}/${MAX_ENT}人参加中（部屋: ${net.room}）「対戦スタート」で開始`);
+      }
+      syncMenuUI();
+    };
+    if(conn.open) onOpen(); else conn.on('open', onOpen);
+    conn.on('close', () => {
+      if(!net.clients.has(cid)) return;
+      const nm = cl.name || 'ゲスト'; net.clients.delete(cid);
+      if(st.phase === 'play'){
+        for(const c of racers) if(c.ctrlId === cid) c.ctrlId = 'ai';
+        for(const h of hunters) if(h.ctrlId === cid) h.ctrlId = null;
+      }
+      const r = buildRoster(); net.connected = net.clients.size > 0;
+      sendLobby(); hostSysChat(`${nm} が退出しました`);
+      if(st.phase === 'menu'){
+        if(net.clients.size === 0){ if(net.startTimer){ clearTimeout(net.startTimer); net.startTimer = null; } setNetUI('wait', `待機中（${net.room}）…`); }
+        else setNetUI('ok', `${r.length}/${MAX_ENT}人参加中`);
+        syncMenuUI();
+      }
+    });
+  }
+  function startFreeMatch(){
+    if(typeof Peer === 'undefined'){ setNetUI('err', '通信ライブラリ読み込み失敗'); return; }
+    disconnectNet(true); const gen = ++net.gen, key = `${opt.onlineGame}_${opt.onlineCourse}`;
+    net.searching = true; setNetUI('wait', '全国の相手を探しています…'); syncMenuUI();
+    tryFreeSlot(0, key, gen);
+  }
+  function tryFreeSlot(idx, key, gen){
+    if(gen !== net.gen) return;
+    if(idx >= FREE_SLOTS){ setNetUI('wait', '再探索中…'); net.startTimer = setTimeout(() => tryFreeSlot(0, key, gen), 1500); return; }
+    const slotId = `${FREE_PREFIX}${key}-${idx}`, hp = new Peer(slotId, PEER_OPTS); net.peer = hp; let done = false;
+    setNetUI('wait', `対戦相手を探しています…（エリア${idx+1}）`);
+    hp.on('open', () => {
+      if(gen !== net.gen){ try{ hp.destroy(); }catch{} return; }
+      done = true; net.role = 'host'; net.myId = 'host'; net.room = `全国#${idx+1}`; buildRoster();
+      pushChat('', `全国フリーマッチ（${net.room}）で待機中…`, true, true);
+      setNetUI('wait', `待機中（${net.room}）… 相手の参加待ち`); syncMenuUI();
+    });
+    hp.on('connection', c => acceptHostConn(c, gen, true));
+    hp.on('error', e => {
+      if(gen !== net.gen || done) return; done = true; try{ hp.destroy(); }catch{} net.peer = null;
+      if(e.type === 'unavailable-id') probeFreeSlot(idx, key, gen);
+      else net.startTimer = setTimeout(() => tryFreeSlot(idx + 1, key, gen), 400);
+    });
+  }
+  function probeFreeSlot(idx, key, gen){
+    if(gen !== net.gen) return;
+    const slotId = `${FREE_PREFIX}${key}-${idx}`, gp = new Peer(PEER_OPTS); net.peer = gp; let done = false;
+    const fail = () => { if(done || gen !== net.gen) return; done = true; clearTimeout(tm); try{ gp.destroy(); }catch{} if(net.peer === gp) net.peer = null; tryFreeSlot(idx + 1, key, gen); };
+    const tm = setTimeout(fail, 3800);
+    gp.on('open', () => {
+      if(done || gen !== net.gen){ try{ gp.destroy(); }catch{} return; }
+      const conn = gp.connect(slotId, { reliable:true, serialization:'json' });
+      conn.on('open', () => { try{ conn.send({ t:'hello', name:save.name, skin:save.skin, cFace:save.skin==='custom'?save.customFace:'', cRind:save.customRind }); }catch{} });
+      conn.on('data', m => {
+        if(gen !== net.gen) return;
+        if(!done){
+          if(m && m.t === 'busy'){ fail(); return; }
+          if(m && (m.t === 'welcome' || m.t === 'start')){
+            done = true; clearTimeout(tm); net.role = 'guest'; net.room = `全国#${idx+1}`; net.hostConn = conn;
+            conn.on('close', () => { const wp = st.phase !== 'menu'; disconnectNet(true); setNetUI('err', 'ホスト切断'); if(wp) backToMenu(false); else syncMenuUI(); });
+            handleGuestMsg(m);
+          }
+        } else handleGuestMsg(m);
+      });
+      conn.on('close', () => { if(!done) fail(); }); conn.on('error', () => { if(!done) fail(); });
+    });
+    gp.on('error', () => { if(!done) fail(); });
+  }
+  function createRoom(){
+    if(typeof Peer === 'undefined'){ setNetUI('err', '通信ライブラリ読み込み失敗'); return; }
+    let code = cleanCode($('roomCodeIn').value); if(!code){ code = String(Math.floor(1000 + Math.random()*9000)); $('roomCodeIn').value = code; }
+    disconnectNet(true); const gen = ++net.gen; net.role = 'host'; net.myId = 'host'; net.room = code; opt.cheeseTurn = 0; buildRoster();
+    setNetUI('wait', `部屋「${code}」を作成中…`); syncMenuUI();
+    const p = new Peer(ROOM_PREFIX + encodeCode(code), PEER_OPTS); net.peer = p;
+    p.on('open', () => { if(gen === net.gen){ pushChat('', `部屋「${code}」を作成！待機所でトークできます`, true, true); setNetUI('wait', `部屋「${code}」待機中（1/${MAX_ENT}人）`); syncMenuUI(); } });
+    p.on('connection', c => acceptHostConn(c, gen, false));
+    p.on('error', e => { if(gen !== net.gen) return; setNetUI('err', e.type === 'unavailable-id' ? `合言葉「${code}」は使用中です` : `エラー(${e.type})`); disconnectNet(true); });
+  }
+  function joinRoom(){
+    if(typeof Peer === 'undefined'){ setNetUI('err', '通信ライブラリ読み込み失敗'); return; }
+    const code = cleanCode($('roomCodeIn').value); if(!code){ setNetUI('err', '合言葉を入力してください'); return; }
+    disconnectNet(true); const gen = ++net.gen; net.role = 'guest'; net.room = code;
+    setNetUI('wait', `部屋「${code}」へ接続中…`); syncMenuUI();
+    const p = new Peer(PEER_OPTS); net.peer = p;
+    net.joinTimer = setTimeout(() => { if(gen === net.gen && !net.connected){ disconnectNet(true); setNetUI('err', 'タイムアウト：部屋が見つかりません'); } }, 11000);
+    p.on('open', () => {
+      if(gen !== net.gen) return;
+      const conn = p.connect(ROOM_PREFIX + encodeCode(code), { reliable:true, serialization:'json' }); net.hostConn = conn;
+      conn.on('data', m => { if(gen !== net.gen) return; if(m && m.t === 'busy'){ disconnectNet(true); setNetUI('err', '満員または対戦中です'); return; } handleGuestMsg(m); });
+      const onOpen = () => {
+        if(gen !== net.gen || net.hostConn !== conn) return;
+        const hi = () => { if(gen === net.gen && !net.connected && conn.open) try{ conn.send({ t:'hello', name:save.name, skin:save.skin, cFace:save.skin==='custom'?save.customFace:'', cRind:save.customRind }); }catch{} };
+        hi(); let t = 0; net.helloTimer = setInterval(() => { if(++t > 6 || net.connected || gen !== net.gen){ clearInterval(net.helloTimer); net.helloTimer = null; return; } hi(); }, 600);
+      };
+      if(conn.open) onOpen(); else conn.on('open', onOpen);
+      conn.on('close', () => { if(gen !== net.gen) return; const wp = st.phase !== 'menu'; disconnectNet(true); setNetUI('err', 'ホスト切断'); if(wp) backToMenu(false); else syncMenuUI(); });
+      conn.on('error', () => { if(gen !== net.gen) return; disconnectNet(true); setNetUI('err', 'P2P接続失敗'); });
+    });
+    p.on('error', e => { if(gen !== net.gen) return; disconnectNet(true); setNetUI('err', e.type === 'peer-unavailable' ? `部屋「${code}」が見つかりません` : `エラー(${e.type})`); });
+  }
+  function hostLaunchMatch(){
+    if(net.role !== 'host' || net.clients.size === 0) return;
+    clearNetTimers();
+    const roster = buildRoster(), seed = Math.floor(Math.random() * 999999);
+    const og = opt.onlineGame, oc = opt.onlineCourse;
+    const assign = {}, rMeta = [], hMeta = [];
+    let racerN = 1, hunterN = 0, tagTeam = 3;
+
+    if(og === 'race'){
+      racerN = Math.max(roster.length, 6);
+      roster.forEach((p, i) => { assign[p.id] = { role:'cheese', idx:i }; rMeta.push({ name:p.name, skin:p.skin, cFace:p.cFace, cRind:p.cRind }); });
+      for(let i = roster.length; i < racerN; i++) rMeta.push({ name:`CPU${i - roster.length + 1}`, skin:'cheddar', cFace:'', cRind:'' });
+    } else if(og === 'chase'){
+      const ci = ((opt.cheeseTurn || 0) % roster.length + roster.length) % roster.length;
+      opt.cheeseTurn = (ci + 1) % roster.length;
+      const cp = roster[ci];
+      assign[cp.id] = { role:'cheese', idx:0 };
+      rMeta.push({ name:cp.name, skin:cp.skin, cFace:cp.cFace, cRind:cp.cRind });
+      roster.forEach((p, i) => { if(i !== ci){ assign[p.id] = { role:'hunter', idx:hunterN++ }; hMeta.push({ name:p.name }); } });
+      const totalH = Math.max(hunterN, 6);
+      for(let i = hunterN; i < totalH; i++) hMeta.push({ name:`AIハンター${i - hunterN + 1}` });
+      hunterN = totalH;
+    } else {
+      // オンライン FPS鬼ごっこ（人＝チーズ同数：2〜6人なら半々、足りない枠はAIで同数補完）
+      const half = Math.max(1, Math.ceil(roster.length / 2));
+      tagTeam = clamp(Math.max(half, 3), 1, MAX_ENT);
+      let hi = 0, ci = 0;
+      roster.forEach((p, idx) => {
+        if(idx % 2 === 0){ assign[p.id] = { role:'hunter', idx:hi++ }; hMeta.push({ name:p.name }); }
+        else { assign[p.id] = { role:'cheese', idx:ci++ }; rMeta.push({ name:p.name, skin:p.skin, cFace:p.cFace, cRind:p.cRind }); }
+      });
+      while(hMeta.length < tagTeam) hMeta.push({ name:`AIハンター${hMeta.length + 1}` });
+      while(rMeta.length < tagTeam) rMeta.push({ name:`AIチーズ${rMeta.length + 1}`, skin:'cheddar', cFace:'', cRind:'' });
+      racerN = tagTeam; hunterN = tagTeam;
+    }
+
+    const payload = { t:'start', og, oc, seed, goal:1200, racerN, hunterN, tagTeam, tagLimit:90, assign, rMeta, hMeta };
+    bcast(payload);
+    startOnlineHostMatch(payload, assign['host']);
+  }
+  // === PART 2 END ===
+  // === PART 3 START ===
   // ---------- 進行メーター＆ミニマップ描画 ----------
   const mmCv = $('miniMap'), mmCtx = mmCv.getContext('2d');
   function renderHUDAndMaps(){
@@ -1915,11 +2172,11 @@
       if(hk !== st.hudKey){
         st.hudKey = hk;
         $('hudMain').textContent = `残り ${Math.ceil(st.tagLeft)} 秒`;
-        $('hudSub').textContent = st.tagRole === 'hunter'
-          ? `ハンター ${st.tagTeam}vs${st.tagTeam} / 捕獲 ${st.caughtCount}/${st.tagTeam} (+${st.earnedCatchPts}pt)${st.aimIdx>=0?'【Spaceで捕獲!】':''}`
-          : `チーズ逃走 ${st.tagTeam}vs${st.tagTeam} / 残り味方 ${st.tagTeam - st.caughtCount}人`;
+        $('hudSub').textContent = st.myRole === 'hunter'
+          ? `${st.isOnline?'オンライン':''}ハンター ${st.tagTeam}vs${st.tagTeam} / 捕獲 ${st.caughtCount}/${st.tagTeam} (+${st.earnedCatchPts}pt)${st.aimIdx>=0?'【Spaceで捕獲!】':''}`
+          : `${st.isOnline?'オンライン':''}チーズ逃走 ${st.tagTeam}vs${st.tagTeam} / 残り味方 ${st.tagTeam - st.caughtCount}人`;
         $('fpsHint').textContent = st.ptrLocked
-          ? (st.tagRole === 'hunter' ? 'マウス:360度視点 / WASD:移動 / Space:照準捕獲(+1pt) / Esc:解除' : 'マウス:360度視点 / WASD:移動(Sでバック) / Esc:解除')
+          ? (st.myRole === 'hunter' ? 'マウス:360度視点 / WASD:移動 / Space:照準捕獲(+1pt) / Esc:解除' : 'マウス:360度視点 / WASD:移動(Sでバック) / Esc:解除')
           : '画面クリックでマウス視点回転（ドラッグ・右半分スワイプでも回転できます）';
       }
 
@@ -1934,11 +2191,11 @@
         const x1 = toM(w.minX), z1 = toM(w.minZ), x2 = toM(w.maxX), z2 = toM(w.maxZ);
         mmCtx.fillRect(x1, z1, Math.max(2, x2-x1), Math.max(2, z2-z1));
       }
-      const meObj = st.tagRole === 'hunter' ? hunters[0] : racers[0];
+      const meObj = st.myRole === 'hunter' ? hunters[st.myIdx] : racers[st.myIdx];
       for(let i=0;i<st.tagTeam;i++){
         const c = racers[i]; if(c.caught) continue;
-        const isMe = st.tagRole === 'cheese' && i === 0;
-        if(st.tagRole === 'hunter'){
+        const isMe = st.myRole === 'cheese' && i === st.myIdx;
+        if(st.myRole === 'hunter' && meObj){
           const d = Math.hypot(c.x - meObj.x, c.z - meObj.z);
           if(d > 14 && !hasArenaLOS(meObj.x, meObj.z, c.x, c.z)) continue;
         }
@@ -1947,8 +2204,8 @@
         if(isMe){ mmCtx.lineWidth = 1.6; mmCtx.strokeStyle = '#fff'; mmCtx.stroke(); }
       }
       for(let i=0;i<st.tagTeam;i++){
-        const h = hunters[i], isMe = st.tagRole === 'hunter' && i === 0;
-        if(st.tagRole === 'cheese'){
+        const h = hunters[i], isMe = st.myRole === 'hunter' && i === st.myIdx;
+        if(st.myRole === 'cheese' && meObj){
           const d = Math.hypot(h.x - meObj.x, h.z - meObj.z);
           if(d > 18 && !hasArenaLOS(meObj.x, meObj.z, h.x, h.z)) continue;
         }
@@ -1956,7 +2213,7 @@
         mmCtx.fillStyle = isMe ? '#38bdf8' : '#fb7185'; mmCtx.fill();
         if(isMe){ mmCtx.lineWidth = 1.6; mmCtx.strokeStyle = '#fff'; mmCtx.stroke(); }
       }
-      if(meObj && !(st.tagRole === 'cheese' && meObj.caught)){
+      if(meObj && !(st.myRole === 'cheese' && meObj.caught)){
         const mx = toM(meObj.x), mz = toM(meObj.z);
         mmCtx.strokeStyle = '#fff'; mmCtx.lineWidth = 1.5;
         mmCtx.beginPath(); mmCtx.moveTo(mx, mz); mmCtx.lineTo(mx + Math.sin(st.myYaw)*9, mz + Math.cos(st.myYaw)*9); mmCtx.stroke();
@@ -1964,9 +2221,8 @@
       return;
     }
 
-    // 坂道チェイス／レース／500mタイム 共通進行メーター
-    const c0 = racers[0];
-    const focusS = (st.mode === 'chase' && st.chaseRole === 'hunter') ? hunters[0].s : c0.s;
+    const myC = racers[clamp(st.myIdx, 0, st.racerN - 1)] || racers[0];
+    const focusS = (st.mode === 'chase' && st.myRole === 'hunter') ? hunters[st.myIdx].s : myC.s;
     const pct = clamp(focusS / Math.max(1, st.goal), 0, 1) * 100;
     $('progLeft').textContent = 'START';
     $('progPct').textContent = `${Math.floor(pct)}%`;
@@ -1978,28 +2234,30 @@
       el.classList.toggle('hidden', i >= st.racerN);
       if(i >= st.racerN) continue;
       el.style.left = (clamp(racers[i].s / st.goal, 0, 1) * 100).toFixed(2) + '%';
-      el.classList.toggle('me', i === 0 && !(st.mode === 'chase' && st.chaseRole === 'hunter'));
+      el.classList.toggle('me', isMyCheese(racers[i]));
     }
 
     if(st.mode === 'chase'){
-      let leadH = hunters[0];
-      if(st.chaseRole === 'cheese'){
+      let leadH = st.myRole === 'hunter' ? hunters[st.myIdx] : hunters[0];
+      if(st.myRole === 'cheese'){
         for(let i=1;i<st.chaseHunterN;i++) if(hunters[i].active && hunters[i].s > leadH.s) leadH = hunters[i];
       }
       hunterPin.classList.remove('hidden');
       hunterPin.style.left = (clamp(leadH.s / st.goal, 0, 1) * 100).toFixed(2) + '%';
-      hunterPin.style.background = st.chaseRole === 'hunter' ? '#38bdf8' : '#fb7185';
-      hunterPin.classList.toggle('me', st.chaseRole === 'hunter');
+      hunterPin.style.background = st.myRole === 'hunter' ? '#38bdf8' : '#fb7185';
+      hunterPin.classList.toggle('me', st.myRole === 'hunter');
 
-      if(st.chaseRole === 'hunter'){
-        const gap = Math.max(0, Math.round(c0.s - hunters[0].s));
-        const hk = `chh:${gap}:${Math.floor(c0.s)}`;
+      const c0 = racers[0];
+      if(st.myRole === 'hunter'){
+        const meH = hunters[st.myIdx];
+        const gap = Math.round(c0.s - meH.s);
+        const hk = `chh:${gap}:${Math.floor(c0.s)}:${meH.v < -0.5 ? 1 : 0}`;
         if(hk !== st.hudKey){
           st.hudKey = hk;
-          $('hudMain').textContent = `チーズまで ${gap} m`;
-          $('hudSub').textContent = `坂道チェイス（ハンター） / チーズ ${Math.floor(c0.s)}/${st.goal}m`;
+          $('hudMain').textContent = gap >= 0 ? `チーズまで ${gap} m` : `チーズの ${Math.abs(gap)} m 先`;
+          $('hudSub').textContent = `${st.isOnline?'オンライン':''}ハンター / S/↓でバック・Spaceでダイブ`;
         }
-        $('actionBtn').classList.toggle('disabled', !(st.phase === 'play' && hunters[0].state === 'run' && hunters[0].cool <= 0));
+        $('actionBtn').classList.toggle('disabled', !(st.phase === 'play' && meH.state === 'run' && meH.cool <= 0));
       } else {
         const d = Math.min(st.goal, Math.max(0, Math.floor(st.chaseMaxDist)));
         const air = c0.y - 0.42 - elevAt(c0.s) > 0.6;
@@ -2007,13 +2265,13 @@
         if(hk !== st.hudKey){
           st.hudKey = hk;
           $('hudMain').textContent = `${d} / ${st.goal} m`;
-          $('hudSub').textContent = `${COURSES[st.course].name} / 追っ手 ${st.chaseHunterN}人${air ? '【ジャンプ中!】' : ''}`;
+          $('hudSub').textContent = `${st.isOnline?'オンライン':''}${COURSES[st.course].name} / 追っ手 ${st.chaseHunterN}人${air ? '【ジャンプ中!】' : ''}`;
         }
       }
     } else {
       hunterPin.classList.add('hidden');
       if(st.mode === 'ta500'){
-        const rem = Math.max(0, Math.ceil(st.goal - c0.s));
+        const rem = Math.max(0, Math.ceil(st.goal - myC.s));
         const hk = `ta:${rem}:${Math.floor(st.time * 10)}`;
         if(hk !== st.hudKey){
           st.hudKey = hk;
@@ -2022,21 +2280,20 @@
         }
       } else {
         const stand = getStandings();
-        const rk = stand.findIndex(c => c.idx === 0) + 1;
-        const rem = Math.max(0, Math.ceil(st.goal - c0.s));
+        const rk = stand.findIndex(c => c.idx === st.myIdx) + 1;
+        const rem = Math.max(0, Math.ceil(st.goal - myC.s));
         const hk = `rc:${rk}:${rem}:${Math.floor(st.time * 2)}`;
         if(hk !== st.hudKey){
           st.hudKey = hk;
           $('hudMain').textContent = `${rk}位 / ${st.racerN}（残り ${rem}m）`;
-          $('hudSub').textContent = `${COURSES[st.course].name}${st.isPointRace ? ` (1位 +${calcRaceReward(st.goal)}pt)` : ''} / ${st.time.toFixed(1)}秒`;
+          $('hudSub').textContent = `${st.isOnline?'オンライン':''}${COURSES[st.course].name}${st.isPointRace ? ` (1位 +${calcRaceReward(st.goal)}pt)` : ''} / ${st.time.toFixed(1)}秒`;
         }
       }
     }
 
-    // 坂道ミニマップ
     if(mmCv.width !== 90 || mmCv.height !== 170){ mmCv.width = 90; mmCv.height = 170; mmCv.style.width = '90px'; mmCv.style.height = '170px'; }
     const W = 90, H = 170, pad = 8, iw = W - pad * 2;
-    const sMin = focusS - 22, sMax = focusS + 105, sSpan = sMax - sMin;
+    const sMin = focusS - 24, sMax = focusS + 105, sSpan = sMax - sMin;
     const toX = x => pad + ((x + track.halfW) / (track.halfW * 2)) * iw;
     const toY = s => H - ((s - sMin) / sSpan) * H;
     mmCtx.clearRect(0, 0, W, H);
@@ -2046,16 +2303,10 @@
     for(const sec of track.sections){
       if(sec.s1 < sMin || sec.s0 > sMax) continue;
       if(sec.type === 'valley'){
-        mmCtx.fillStyle = '#090f1a';
-        mmCtx.fillRect(pad, toY(sec.s1), iw, toY(sec.s0) - toY(sec.s1));
-        mmCtx.strokeStyle = '#d99b52';
-        mmCtx.lineWidth = Math.max(4, (sec.bridges[0].w / (track.halfW * 2)) * iw);
-        mmCtx.lineCap = 'round'; mmCtx.lineJoin = 'round';
-        mmCtx.beginPath();
-        sec.bridges.forEach((b, bi) => {
-          if(bi === 0) mmCtx.moveTo(toX(b.x0), toY(b.s0));
-          mmCtx.lineTo(toX(b.x1), toY(b.s1));
-        });
+        mmCtx.fillStyle = '#090f1a'; mmCtx.fillRect(pad, toY(sec.s1), iw, toY(sec.s0) - toY(sec.s1));
+        mmCtx.strokeStyle = '#d99b52'; mmCtx.lineWidth = Math.max(4, (sec.bridges[0].w / (track.halfW * 2)) * iw);
+        mmCtx.lineCap = 'round'; mmCtx.lineJoin = 'round'; mmCtx.beginPath();
+        sec.bridges.forEach((b, bi) => { if(bi === 0) mmCtx.moveTo(toX(b.x0), toY(b.s0)); mmCtx.lineTo(toX(b.x1), toY(b.s1)); });
         mmCtx.stroke();
       } else if(sec.type === 'holes'){
         for(const h of sec.holes){
@@ -2076,20 +2327,18 @@
       mmCtx.fillStyle = o.kind === 'wall' ? '#f97316' : o.kind === 'log' ? '#a16207' : 'rgba(255,255,255,.45)';
       mmCtx.fillRect(x1, y - 2, Math.max(3, x2 - x1), 4);
     }
-    if(st.goal >= sMin && st.goal <= sMax){
-      const gy = toY(st.goal);
-      mmCtx.fillStyle = '#fff'; mmCtx.fillRect(pad, gy - 2, iw, 4);
-    }
+    if(st.goal >= sMin && st.goal <= sMax){ mmCtx.fillStyle = '#fff'; mmCtx.fillRect(pad, toY(st.goal) - 2, iw, 4); }
     if(st.mode === 'chase'){
       for(let i=0;i<st.chaseHunterN;i++){
         const h = hunters[i]; if(!h.active || h.s < sMin || h.s > sMax) continue;
-        mmCtx.beginPath(); mmCtx.arc(toX(h.x), clamp(toY(h.s), 4, H - 4), h.isPlayer ? 4.8 : 2.8, 0, TAU);
-        mmCtx.fillStyle = h.isPlayer ? '#38bdf8' : '#fb7185'; mmCtx.fill();
-        if(h.isPlayer){ mmCtx.lineWidth = 1.6; mmCtx.strokeStyle = '#fff'; mmCtx.stroke(); }
+        const meH = isMyHunter(h);
+        mmCtx.beginPath(); mmCtx.arc(toX(h.x), clamp(toY(h.s), 4, H - 4), meH ? 4.8 : 2.8, 0, TAU);
+        mmCtx.fillStyle = meH ? '#38bdf8' : '#fb7185'; mmCtx.fill();
+        if(meH){ mmCtx.lineWidth = 1.6; mmCtx.strokeStyle = '#fff'; mmCtx.stroke(); }
       }
     }
     for(let i = st.racerN - 1; i >= 0; i--){
-      const c = racers[i], isMe = i === 0 && !(st.mode === 'chase' && st.chaseRole === 'hunter');
+      const c = racers[i], isMe = isMyCheese(c);
       mmCtx.beginPath(); mmCtx.arc(toX(c.x), clamp(toY(c.s), 5, H - 5), isMe ? 5 : 3.6, 0, TAU);
       mmCtx.fillStyle = c.color; mmCtx.fill();
       mmCtx.lineWidth = isMe ? 2 : 1; mmCtx.strokeStyle = isMe ? '#fff' : '#000'; mmCtx.stroke();
@@ -2106,7 +2355,7 @@
     if(isTag){
       for(let i=0;i<MAX_ENT;i++){
         const c = racers[i], v = c.visual;
-        const hideSelf = (st.phase !== 'menu' && st.tagRole === 'cheese' && i === 0);
+        const hideSelf = (st.phase !== 'menu' && st.myRole === 'cheese' && i === st.myIdx);
         v.root.visible = i < st.tagTeam && !c.caught && !hideSelf;
         v.marker.visible = false;
         if(!v.root.visible) continue;
@@ -2116,14 +2365,13 @@
       }
       for(let i=0;i<MAX_HUNTERS;i++){
         const h = hunters[i], v = h.visual;
-        const hideSelf = (st.phase !== 'menu' && st.tagRole === 'hunter' && i === 0);
+        const hideSelf = (st.phase !== 'menu' && st.myRole === 'hunter' && i === st.myIdx);
         v.root.visible = i < st.tagTeam && !hideSelf;
         v.marker.visible = false;
         if(!v.root.visible) continue;
         v.root.position.set(h.x, 0, h.z);
         v.root.rotation.set(0, h.yaw, 0);
-        v.bodyGrp.position.set(0, 0, 0);
-        v.bodyGrp.rotation.set(0, 0, 0);
+        v.bodyGrp.position.set(0, 0, 0); v.bodyGrp.rotation.set(0, 0, 0);
         const sw = h.spd > 0.3 ? Math.sin(h.phase) * 0.72 : 0;
         v.armL.rotation.x = sw; v.armR.rotation.x = -sw;
         v.legL.rotation.x = -sw * 0.9; v.legR.rotation.x = sw * 0.9;
@@ -2135,98 +2383,82 @@
         camera.lookAt(0, 1, 0);
       } else {
         let ex = 0, ey = 1.64, ez = 0;
-        if(st.tagRole === 'hunter'){
-          ex = hunters[0].x; ey = 1.64; ez = hunters[0].z;
-        } else if(!racers[0].caught){
-          ex = racers[0].x; ey = 0.72; ez = racers[0].z;
+        if(st.myRole === 'hunter'){
+          const meH = hunters[st.myIdx]; ex = meH.x; ey = 1.64; ez = meH.z;
         } else {
-          const alive = racers.slice(0, st.tagTeam).find(c => !c.caught);
-          if(alive){ ex = alive.x; ey = 3.2; ez = alive.z; } else { ex = 0; ey = 18; ez = 0; }
+          const meC = racers[st.myIdx];
+          if(meC && !meC.caught){ ex = meC.x; ey = 0.72; ez = meC.z; }
+          else {
+            const alive = racers.slice(0, st.tagTeam).find(c => !c.caught);
+            if(alive){ ex = alive.x; ey = 3.2; ez = alive.z; } else { ex = 0; ey = 18; ez = 0; }
+          }
         }
         const cp = Math.cos(st.myPitch);
         camera.position.set(ex, ey, ez);
         camera.lookAt(ex + Math.sin(st.myYaw)*cp*10, ey + Math.sin(st.myPitch)*10, ez + Math.cos(st.myYaw)*cp*10);
       }
-      sun.target.position.set(0, 0, 0);
-      sun.position.set(-16, 36, -14);
+      sun.target.position.set(0, 0, 0); sun.position.set(-16, 36, -14);
     } else {
-      // チーズ描画
       for(let i=0;i<MAX_ENT;i++){
         const c = racers[i], v = c.visual;
         v.root.visible = i < st.racerN;
         if(!v.root.visible) continue;
         v.root.position.set(c.x, c.y, -c.s);
-        v.root.rotation.set(-SLOPE_PITCH, -Math.atan2(c.vx, Math.max(c.v, 2)) * 0.5, -c.vx / Math.max(10, st.latMax) * 0.25 + (c.tilt || 0));
+        v.root.rotation.set(-SLOPE_PITCH, -Math.atan2(c.vx, Math.max(Math.abs(c.v), 2)) * 0.5, -c.vx / Math.max(10, st.latMax) * 0.25 + (c.tilt || 0));
         v.spin.rotation.x = -c.rot;
-        v.marker.visible = (st.mode === 'race') || (st.mode === 'chase' && st.chaseRole === 'hunter');
+        v.marker.visible = (st.mode === 'race') || (st.mode === 'chase' && st.myRole === 'hunter');
         v.marker.position.y = 0.95 + Math.sin(performance.now() * 0.007 + i) * 0.1;
         v.marker.rotation.y = performance.now() * 0.003;
       }
 
-      // 坂道チェイス用ハンター描画（走行・ダイブ・ゴロゴロ転がりポーズ）
       for(let i=0;i<MAX_HUNTERS;i++){
         const h = hunters[i], v = h.visual;
         v.root.visible = (st.mode === 'chase' && i < st.chaseHunterN && h.active);
         if(!v.root.visible) continue;
         v.root.position.set(h.x, h.y, -h.s);
         v.root.rotation.set(0, Math.PI - h.yaw, 0);
-        v.marker.visible = h.isPlayer;
-        if(h.isPlayer) v.marker.rotation.y = performance.now() * 0.004;
+        v.marker.visible = isMyHunter(h);
+        if(v.marker.visible) v.marker.rotation.y = performance.now() * 0.004;
 
         if(h.state === 'dive'){
-          // 前に飛びつくスーパーマンポーズ
-          v.bodyGrp.position.set(0, 0.52, 0);
-          v.bodyGrp.rotation.set(1.28, 0, 0);
-          v.armL.rotation.x = -2.75; v.armR.rotation.x = -2.75;
-          v.legL.rotation.x = 0.35;  v.legR.rotation.x = 0.15;
+          v.bodyGrp.position.set(0, 0.52, 0); v.bodyGrp.rotation.set(1.28, 0, 0);
+          v.armL.rotation.x = -2.75; v.armR.rotation.x = -2.75; v.legL.rotation.x = 0.35; v.legR.rotation.x = 0.15;
         } else if(h.state === 'tumble'){
-          // 坂道をゴロゴロ転がるポーズ
-          v.bodyGrp.position.set(0, 0.45, 0);
-          v.bodyGrp.rotation.set(h.tumbleRot, 0, h.tumbleRot * 0.4);
-          v.armL.rotation.x = -1.6; v.armR.rotation.x = 1.2;
-          v.legL.rotation.x = 0.8;  v.legR.rotation.x = -0.8;
+          v.bodyGrp.position.set(0, 0.45, 0); v.bodyGrp.rotation.set(h.tumbleRot, 0, h.tumbleRot * 0.4);
+          v.armL.rotation.x = -1.6; v.armR.rotation.x = 1.2; v.legL.rotation.x = 0.8; v.legR.rotation.x = -0.8;
         } else if(h.state === 'getup'){
           const k = clamp(h.stateT / 0.38, 0, 1);
-          v.bodyGrp.position.set(0, (1 - k) * 0.35, 0);
-          v.bodyGrp.rotation.set((1 - k) * 0.8, 0, 0);
-          v.armL.rotation.x = -0.4 * (1 - k); v.armR.rotation.x = -0.4 * (1 - k);
-          v.legL.rotation.x = 0; v.legR.rotation.x = 0;
+          v.bodyGrp.position.set(0, (1 - k) * 0.35, 0); v.bodyGrp.rotation.set((1 - k) * 0.8, 0, 0);
+          v.armL.rotation.x = -0.4 * (1 - k); v.armR.rotation.x = -0.4 * (1 - k); v.legL.rotation.x = 0; v.legR.rotation.x = 0;
         } else {
-          v.bodyGrp.position.set(0, 0, 0);
-          v.bodyGrp.rotation.set(0.18, 0, 0);
+          v.bodyGrp.position.set(0, 0, 0); v.bodyGrp.rotation.set(h.v < -0.5 ? -0.15 : 0.18, 0, 0);
           const sw = h.state === 'wait' ? 0 : Math.sin(h.phase) * 0.82;
-          v.armL.rotation.x = sw; v.armR.rotation.x = -sw;
-          v.legL.rotation.x = -sw * 0.95; v.legR.rotation.x = sw * 0.95;
+          v.armL.rotation.x = sw; v.armR.rotation.x = -sw; v.legL.rotation.x = -sw * 0.95; v.legR.rotation.x = sw * 0.95;
         }
       }
 
+      const myC = racers[clamp(st.myIdx, 0, st.racerN - 1)] || racers[0];
       if(st.phase === 'play'){
         st.fxAcc += dt * 26;
         while(st.fxAcc >= 1){
           st.fxAcc -= 1;
-          const c0 = racers[0];
-          if(c0.v > 3 && !c0.heldBy) emitFx(c0.x, c0.y, -c0.s + 0.3, c0.skin, c0.boostT > 0 ? 2 : 1);
+          if(myC.v > 3 && !myC.heldBy) emitFx(myC.x, myC.y, -myC.s + 0.3, myC.skin, myC.boostT > 0 ? 2 : 1);
         }
       }
 
-      // カメラ追従
-      const c0 = racers[0];
-      if(st.mode === 'chase' && st.chaseRole === 'hunter' && st.phase !== 'menu'){
-        const ph = hunters[0];
+      if(st.mode === 'chase' && st.myRole === 'hunter' && st.phase !== 'menu'){
+        const ph = hunters[st.myIdx], c0 = racers[0];
         camX += (ph.x * 0.78 - camX) * Math.min(1, dt * 6);
         camera.position.set(camX, ph.y + 5.8, -ph.s + 8.8);
         camera.lookAt(lerp(camX, c0.x, 0.25), ph.y - 0.6, -ph.s - 8);
-        sun.target.position.set(ph.x, ph.y, -ph.s);
-        sun.position.set(ph.x - 10, ph.y + 24, -ph.s + 8);
+        sun.target.position.set(ph.x, ph.y, -ph.s); sun.position.set(ph.x - 10, ph.y + 24, -ph.s + 8);
       } else {
-        camX += (c0.x * 0.72 - camX) * Math.min(1, dt * 6);
-        const back = st.course === 'hurdle' ? 11.5 : 9.5;
-        const up = st.course === 'hurdle' ? 8.2 : 6.2;
-        const baseY = lerp(elevAt(c0.s) + 0.42, c0.y, 0.38);
-        camera.position.set(camX, baseY + up, -c0.s + back);
-        camera.lookAt(camX, baseY - 1.2, -c0.s - 8);
-        sun.target.position.set(c0.x, baseY, -c0.s);
-        sun.position.set(c0.x - 10, baseY + 24, -c0.s + 8);
+        camX += (myC.x * 0.72 - camX) * Math.min(1, dt * 6);
+        const back = st.course === 'hurdle' ? 11.5 : 9.5, up = st.course === 'hurdle' ? 8.2 : 6.2;
+        const baseY = lerp(elevAt(myC.s) + 0.42, myC.y, 0.38);
+        camera.position.set(camX, baseY + up, -myC.s + back);
+        camera.lookAt(camX, baseY - 1.2, -myC.s - 8);
+        sun.target.position.set(myC.x, baseY, -myC.s); sun.position.set(myC.x - 10, baseY + 24, -myC.s + 8);
       }
     }
 
@@ -2235,119 +2467,11 @@
     renderer.render(scene, camera);
   }
 
-  // ---------- 開始・終了 ----------
+  // ---------- 試合セットアップ（オフライン＆オンライン共通） ----------
   const getStandings = () => racers.slice(0, st.racerN).sort((a,b) => a.finished && b.finished ? a.finishTime - b.finishTime : a.finished ? -1 : b.finished ? 1 : b.s - a.s);
   const calcRaceReward = g => Math.max(2, Math.round(clamp(g, 400, 2400) / 180));
 
-  function startGame(){
-    if(document.pointerLockElement) try{ document.exitPointerLock(); }catch{}
-    st.ptrLocked = false;
-    st.mode = opt.mode;
-    st.cpu = opt.cpu;
-    st.time = 0; st.endT = 0; st.raceOrder = []; st.finishWait = 0; st.hudKey = '';
-    st.earnedCatchPts = 0; st.caughtCount = 0; st.aimIdx = -1; st.winFlag = false;
-    st.chaseOutcome = ''; st.chaseMaxDist = 0; st.chaseCatcher = ''; st.diveReq = false;
-    endJoy();
-
-    for(const h of hunters){ h.active = false; h.isPlayer = false; }
-
-    if(st.mode === 'tag'){
-      st.tagRole = opt.tagRole;
-      st.tagTeam = opt.tagTeam;
-      st.tagLimit = opt.tagTime;
-      st.tagLeft = opt.tagTime;
-      scene.background = new THREE.Color('#8ec5fc');
-      scene.fog.color.set('#8ec5fc');
-
-      const hSpawns = [[-27,-27],[27,-27],[0,-28],[-16,-26],[16,-26],[-28,-6]];
-      const cSpawns = [[27,27],[-27,27],[0,28],[16,26],[-16,26],[28,6]];
-      for(let i=0;i<st.tagTeam;i++){
-        const c = racers[i], [cx, cz] = cSpawns[i];
-        Object.assign(c, {
-          x:cx, z:cz, y:0.44, s:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, caught:false, heldBy:null,
-          yaw:Math.PI, aiThinkT:0, aiDirX:0, aiDirZ:-1, stuckT:0,
-          isPlayer:(st.tagRole === 'cheese' && i === 0),
-          label:(st.tagRole === 'cheese' && i === 0) ? 'あなた' : `チーズ${i+1}`,
-          skin:(st.tagRole === 'cheese' && i === 0) ? save.skin : 'cheddar'
-        });
-        c.visual.body.scale.set(0.28, 0.44, 0.44);
-        c.visual.body.material = getSkinMats(c.skin, c.isPlayer ? null : c.color);
-
-        const h = hunters[i], [hx, hz] = hSpawns[i];
-        Object.assign(h, {
-          x:hx, y:0, z:hz, s:0, yaw:0, spd:0, phase:Math.random()*TAU, cool:0,
-          state:'run', stateT:0, isPlayer:(st.tagRole === 'hunter' && i === 0), active:true, aiThinkT:0, aiWander:0
-        });
-      }
-      st.myYaw = st.tagRole === 'hunter' ? 0 : Math.PI;
-      st.myPitch = 0;
-    } else if(st.mode === 'chase'){
-      st.chaseRole = opt.chaseRole;
-      st.course = opt.chaseCourse;
-      st.goal = opt.chaseGoal;
-      st.chaseHunterN = clamp(opt.chaseHunters, 1, MAX_HUNTERS);
-      st.chaseHSpd = opt.chaseHSpd;
-      st.targetSpeed = opt.chaseSpd;
-      st.latMax = Math.max(12, opt.chaseLat);
-      st.racerN = 1;
-      buildRaceCourse(st.course, st.goal);
-
-      const c = racers[0];
-      const startS = st.chaseRole === 'hunter' ? 5.5 : 2.5;
-      Object.assign(c, {
-        s:startS, x:0, y:elevAt(startS) + 0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0,
-        grounded:true, boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0,
-        fallCounts:{}, caught:false, heldBy:null,
-        isPlayer:(st.chaseRole === 'cheese'), label:st.chaseRole === 'cheese' ? 'あなた' : '逃げチーズ',
-        skin:save.skin
-      });
-      c.visual.body.scale.set(0.25, 0.42, 0.42);
-      c.visual.body.material = getSkinMats(save.skin, null);
-
-      const perRow = Math.min(8, st.chaseHunterN);
-      for(let i=0;i<st.chaseHunterN;i++){
-        const h = hunters[i];
-        const isPl = (st.chaseRole === 'hunter' && i === 0);
-        const row = isPl ? 0 : Math.floor((st.chaseRole === 'hunter' ? i - 1 : i) / perRow) + (st.chaseRole === 'hunter' ? 1 : 0);
-        const col = isPl ? 0 : (st.chaseRole === 'hunter' ? i - 1 : i) % perRow;
-        const hx = isPl ? 0 : clamp((col - (perRow - 1) * 0.5) * 1.9 + (row % 2) * 0.4, -track.halfW + 1.1, track.halfW - 1.1);
-        const hs = isPl ? -2.2 : (-3.2 - row * 1.8 - (col % 2) * 0.4);
-        Object.assign(h, {
-          active:true, isPlayer:isPl, label:isPl ? 'あなた' : `ハンター${i+1}`,
-          x:hx, s:hs, y:elevAt(hs), z:0, v:0, vx:0, vy:0, yaw:0, spd:0,
-          phase:Math.random()*TAU, cool:isPl ? 0.5 : 1.4, state:'wait', stateT:0, tumbleRot:0,
-          offX:(Math.random()*2 - 1) * Math.min(5, track.halfW * 0.45),
-          vary:(Math.random()*2 - 1) * 0.85, canCatch:false
-        });
-      }
-      camX = 0;
-    } else {
-      const isTA = st.mode === 'ta500';
-      st.course = isTA ? 'classic' : opt.course;
-      st.goal = isTA ? 500 : opt.goal;
-      st.isPointRace = (!isTA && st.course === 'classic');
-      st.racerN = isTA ? 1 : (st.isPointRace ? 6 : opt.racers);
-      st.targetSpeed = isTA ? 22 : (st.isPointRace ? 23 : opt.speed);
-      st.latMax = isTA ? 14 : (st.isPointRace ? 14 : Math.max(12, opt.lat));
-      buildRaceCourse(st.course, st.goal, isTA ? 500777 : undefined);
-
-      for(let i=0;i<st.racerN;i++){
-        const c = racers[i];
-        const gap = st.racerN > 1 ? Math.min(2.6, (track.halfW * 1.4) / st.racerN) : 0;
-        const sx = (i - (st.racerN - 1) * 0.5) * gap;
-        Object.assign(c, {
-          s:0, x:sx, y:0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, grounded:true,
-          boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0, fallCounts:{},
-          caught:false, heldBy:null,
-          isPlayer:(i === 0), label:i === 0 ? 'あなた' : `CPU${i}`,
-          skin:i === 0 ? save.skin : 'cheddar', aiPace:0.45 + Math.random() * 0.55
-        });
-        c.visual.body.scale.set(0.24, 0.42, 0.42);
-        c.visual.body.material = getSkinMats(c.skin, i === 0 ? null : c.color);
-      }
-      camX = 0;
-    }
-
+  function showPlayHUD(){
     st.phase = 'play';
     $('menuOverlay').classList.add('hidden');
     $('resultOverlay').classList.add('hidden');
@@ -2357,30 +2481,164 @@
     $('menuBtn').classList.toggle('hidden', st.mode === 'ta500');
     $('taQuitBtn').classList.toggle('hidden', st.mode !== 'ta500');
     $('taRetryBtn').classList.toggle('hidden', st.mode !== 'ta500');
-    $('crosshair').classList.toggle('hidden', !(st.mode === 'tag' && st.tagRole === 'hunter'));
+    $('crosshair').classList.toggle('hidden', !(st.mode === 'tag' && st.myRole === 'hunter'));
     $('crosshair').classList.remove('lock');
     $('fpsHint').classList.toggle('hidden', st.mode !== 'tag');
 
-    const showAct = (st.mode === 'tag' && st.tagRole === 'hunter') || (st.mode === 'chase' && st.chaseRole === 'hunter');
+    const showAct = (st.mode === 'tag' && st.myRole === 'hunter') || (st.mode === 'chase' && st.myRole === 'hunter');
     $('actionBtn').classList.toggle('hidden', !showAct);
     $('actionBtn').classList.remove('disabled');
     $('actionBtn').innerHTML = st.mode === 'tag' ? '捕まえる!<small>Space</small>' : '飛びつく!<small>Space</small>';
-
+    resize();
     Sound.start();
-    if(st.mode === 'tag'){
-      toast(st.tagRole === 'hunter' ? '白い照準を合わせてSpaceで捕獲！（1体=+1pt）' : '高い壁で隠れて逃げ切れ！（S/↓でバック）', 'ok');
-    } else if(st.mode === 'chase'){
-      toast(st.chaseRole === 'cheese'
-        ? (st.course === 'pasture' ? '丸太に乗ると宙に浮いて追っ手を飛び越せる！' : '壁を避けてゴールまで逃げ切れ！')
-        : 'チーズに近づいて Space で飛びついて捕まえろ！', 'ok');
-    }
   }
 
-  function backToMenu(){
+  function startOnlineMatchCommon(p, myAssign, isHost){
+    if(document.pointerLockElement) try{ document.exitPointerLock(); }catch{}
+    st.ptrLocked = false; st.isOnline = true;
+    st.mode = p.og; st.course = p.oc; st.myRole = myAssign.role; st.myIdx = myAssign.idx;
+    st.cpu = 'normal'; st.time = 0; st.endT = 0; st.raceOrder = []; st.finishWait = 0; st.hudKey = '';
+    st.earnedCatchPts = 0; st.caughtCount = 0; st.aimIdx = -1; st.winFlag = false;
+    st.chaseOutcome = ''; st.chaseMaxDist = 0; st.chaseCatcher = ''; st.actReq = false; net.snap = null;
+    endJoy();
+    if(isHost) for(const cl of net.clients.values()) cl.in = { x:0, y:0, act:false, yaw:0, pitch:0 };
+    for(const h of hunters){ h.active = false; h.ctrlId = null; }
+
+    const cOwn = {}, hOwn = {};
+    for(const [pid, a] of Object.entries(p.assign || {})){
+      if(a.role === 'cheese') cOwn[a.idx] = pid;
+      else if(a.role === 'hunter') hOwn[a.idx] = pid;
+    }
+
+    if(st.mode === 'tag'){
+      st.tagTeam = p.tagTeam; st.tagLimit = p.tagLimit; st.tagLeft = p.tagLimit; st.racerN = p.tagTeam;
+      scene.background = new THREE.Color('#8ec5fc'); scene.fog.color.set('#8ec5fc');
+      const hSp = [[-27,-27],[27,-27],[0,-28],[-16,-26],[16,-26],[-28,-6]];
+      const cSp = [[27,27],[-27,27],[0,28],[16,26],[-16,26],[28,6]];
+      for(let i=0;i<st.tagTeam;i++){
+        const c = racers[i], [cx, cz] = cSp[i], rm = p.rMeta[i] || { name:`チーズ${i+1}`, skin:'cheddar' };
+        Object.assign(c, { x:cx, z:cz, y:0.44, s:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, caught:false, heldBy:null, yaw:Math.PI, aiThinkT:0, aiDirX:0, aiDirZ:-1, stuckT:0, ctrlId:cOwn[i]||'ai', label:rm.name, skin:rm.skin||'cheddar', cFace:rm.cFace||'', cRind:rm.cRind||'' });
+        c.visual.body.scale.set(0.28, 0.44, 0.44);
+        c.visual.body.material = getSkinMats(c.skin, c.skin==='cheddar' && !cOwn[i] ? c.color : null, c.cFace, c.cRind);
+        const h = hunters[i], [hx, hz] = hSp[i], hm = p.hMeta[i] || { name:`ハンター${i+1}` };
+        Object.assign(h, { x:hx, y:0, z:hz, s:0, yaw:0, pitch:0, spd:0, phase:Math.random()*TAU, cool:0, state:'run', stateT:0, ctrlId:hOwn[i]||null, label:hm.name, active:true, aiThinkT:0, aiWander:0 });
+      }
+      st.myYaw = st.myRole === 'hunter' ? 0 : Math.PI; st.myPitch = 0;
+    } else if(st.mode === 'chase'){
+      st.goal = p.goal; st.chaseHunterN = p.hunterN; st.chaseHSpd = 1.05;
+      const ci = COURSES[st.course] || COURSES.pasture;
+      st.targetSpeed = ci.defSpeed; st.latMax = Math.max(14, ci.defLat); st.racerN = 1;
+      buildRaceCourse(st.course, st.goal, p.seed);
+      const c = racers[0], rm = p.rMeta[0] || { name:'チーズ', skin:'cheddar' };
+      Object.assign(c, { s:4.5, x:0, y:elevAt(4.5) + 0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, grounded:true, boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0, fallCounts:{}, caught:false, heldBy:null, ctrlId:cOwn[0]||'ai', label:rm.name, skin:rm.skin||'cheddar', cFace:rm.cFace||'', cRind:rm.cRind||'' });
+      c.visual.body.scale.set(0.25, 0.42, 0.42);
+      c.visual.body.material = getSkinMats(c.skin, null, c.cFace, c.cRind);
+      for(let i=0;i<st.chaseHunterN;i++){
+        const h = hunters[i], hm = p.hMeta[i] || { name:`ハンター${i+1}` };
+        const isPl = !!hOwn[i], hx = clamp((i - (st.chaseHunterN - 1) * 0.5) * 1.9, -track.halfW + 1, track.halfW - 1), hs = isPl ? -2.2 : -4.2 - (i % 3) * 1.4;
+        Object.assign(h, { active:true, ctrlId:hOwn[i]||null, label:hm.name, x:hx, s:hs, y:elevAt(hs), z:0, v:0, vx:0, vy:0, yaw:0, spd:0, phase:Math.random()*TAU, cool:isPl?0.5:1.4, state:'wait', stateT:0, tumbleRot:0, offX:(Math.random()*2-1)*3.8, vary:(Math.random()*2-1)*0.7, canCatch:false });
+      }
+      camX = 0;
+    } else {
+      st.goal = p.goal; st.racerN = p.racerN; st.isPointRace = false;
+      const ci = COURSES[st.course] || COURSES.winding;
+      st.targetSpeed = ci.defSpeed; st.latMax = Math.max(14, ci.defLat);
+      buildRaceCourse(st.course, st.goal, p.seed);
+      for(let i=0;i<st.racerN;i++){
+        const c = racers[i], rm = p.rMeta[i] || { name:`CPU${i}`, skin:'cheddar' };
+        const gap = Math.min(2.6, (track.halfW * 1.4) / st.racerN), sx = (i - (st.racerN - 1) * 0.5) * gap;
+        Object.assign(c, { s:0, x:sx, y:0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, grounded:true, boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0, fallCounts:{}, caught:false, heldBy:null, ctrlId:cOwn[i]||'ai', label:rm.name, skin:rm.skin||'cheddar', cFace:rm.cFace||'', cRind:rm.cRind||'', aiPace:0.5 + (i % 3) * 0.2 });
+        c.visual.body.scale.set(0.24, 0.42, 0.42);
+        c.visual.body.material = getSkinMats(c.skin, c.skin==='cheddar' && !cOwn[i] ? c.color : null, c.cFace, c.cRind);
+      }
+      camX = 0;
+    }
+
+    showPlayHUD();
+    if(st.mode === 'chase') toast(st.myRole === 'cheese' ? 'あなたはチーズ役！ゴールまで逃げ切れ！' : 'あなたはハンター役！S/↓でバック・Spaceでダイブ！', 'ok');
+    else if(st.mode === 'tag') toast(st.myRole === 'hunter' ? 'ハンター役！白い照準で捕獲(+1pt)！' : 'チーズ役！壁で隠れて逃げ切れ！', 'ok');
+  }
+  function startOnlineHostMatch(p, a){ startOnlineMatchCommon(p, a, true); }
+  function startOnlineGuestMatch(p, a){ startOnlineMatchCommon(p, a, false); }
+
+  function startGame(){
+    if(opt.mode === 'online'){ if(net.role === 'host' && net.clients.size > 0) hostLaunchMatch(); return; }
+    if(document.pointerLockElement) try{ document.exitPointerLock(); }catch{}
+    st.ptrLocked = false; st.isOnline = false;
+    st.mode = opt.mode; st.cpu = opt.cpu;
+    st.time = 0; st.endT = 0; st.raceOrder = []; st.finishWait = 0; st.hudKey = '';
+    st.earnedCatchPts = 0; st.caughtCount = 0; st.aimIdx = -1; st.winFlag = false;
+    st.chaseOutcome = ''; st.chaseMaxDist = 0; st.chaseCatcher = ''; st.actReq = false;
+    endJoy();
+    for(const h of hunters){ h.active = false; h.ctrlId = null; }
+
+    if(st.mode === 'tag'){
+      st.myRole = opt.tagRole; st.myIdx = 0;
+      st.tagTeam = opt.tagTeam; st.tagLimit = opt.tagTime; st.tagLeft = opt.tagTime; st.racerN = opt.tagTeam;
+      scene.background = new THREE.Color('#8ec5fc'); scene.fog.color.set('#8ec5fc');
+      const hSp = [[-27,-27],[27,-27],[0,-28],[-16,-26],[16,-26],[-28,-6]];
+      const cSp = [[27,27],[-27,27],[0,28],[16,26],[-16,26],[28,6]];
+      for(let i=0;i<st.tagTeam;i++){
+        const c = racers[i], [cx, cz] = cSp[i], isPl = (st.myRole === 'cheese' && i === 0);
+        Object.assign(c, { x:cx, z:cz, y:0.44, s:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, caught:false, heldBy:null, yaw:Math.PI, aiThinkT:0, aiDirX:0, aiDirZ:-1, stuckT:0, ctrlId:isPl?'host':'ai', label:isPl?'あなた':`チーズ${i+1}`, skin:isPl?save.skin:'cheddar', cFace:isPl?save.customFace:'', cRind:isPl?save.customRind:'' });
+        c.visual.body.scale.set(0.28, 0.44, 0.44);
+        c.visual.body.material = getSkinMats(c.skin, isPl ? null : c.color, c.cFace, c.cRind);
+        const h = hunters[i], [hx, hz] = hSp[i], isHPl = (st.myRole === 'hunter' && i === 0);
+        Object.assign(h, { x:hx, y:0, z:hz, s:0, yaw:0, pitch:0, spd:0, phase:Math.random()*TAU, cool:0, state:'run', stateT:0, ctrlId:isHPl?'host':null, label:isHPl?'あなた':`ハンター${i+1}`, active:true, aiThinkT:0, aiWander:0 });
+      }
+      st.myYaw = st.myRole === 'hunter' ? 0 : Math.PI; st.myPitch = 0;
+    } else if(st.mode === 'chase'){
+      st.myRole = opt.chaseRole; st.myIdx = 0;
+      st.course = opt.chaseCourse; st.goal = opt.chaseGoal;
+      st.chaseHunterN = clamp(opt.chaseHunters, 1, MAX_HUNTERS);
+      st.chaseHSpd = opt.chaseHSpd; st.targetSpeed = opt.chaseSpd; st.latMax = Math.max(12, opt.chaseLat); st.racerN = 1;
+      buildRaceCourse(st.course, st.goal);
+      const c = racers[0], startS = st.myRole === 'hunter' ? 5.5 : 2.5;
+      Object.assign(c, { s:startS, x:0, y:elevAt(startS) + 0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, grounded:true, boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0, fallCounts:{}, caught:false, heldBy:null, ctrlId:st.myRole==='cheese'?'host':'ai', label:st.myRole==='cheese'?'あなた':'逃げチーズ', skin:save.skin, cFace:save.customFace, cRind:save.customRind });
+      c.visual.body.scale.set(0.25, 0.42, 0.42);
+      c.visual.body.material = getSkinMats(save.skin, null, save.customFace, save.customRind);
+
+      const perRow = Math.min(8, st.chaseHunterN);
+      for(let i=0;i<st.chaseHunterN;i++){
+        const h = hunters[i], isPl = (st.myRole === 'hunter' && i === 0);
+        const row = isPl ? 0 : Math.floor((st.myRole === 'hunter' ? i - 1 : i) / perRow) + (st.myRole === 'hunter' ? 1 : 0);
+        const col = isPl ? 0 : (st.myRole === 'hunter' ? i - 1 : i) % perRow;
+        const hx = isPl ? 0 : clamp((col - (perRow - 1) * 0.5) * 1.9 + (row % 2) * 0.4, -track.halfW + 1.1, track.halfW - 1.1);
+        const hs = isPl ? -2.2 : (-3.2 - row * 1.8 - (col % 2) * 0.4);
+        Object.assign(h, { active:true, ctrlId:isPl?'host':null, label:isPl?'あなた':`ハンター${i+1}`, x:hx, s:hs, y:elevAt(hs), z:0, v:0, vx:0, vy:0, yaw:0, spd:0, phase:Math.random()*TAU, cool:isPl?0.5:1.4, state:'wait', stateT:0, tumbleRot:0, offX:(Math.random()*2-1)*Math.min(5, track.halfW*0.45), vary:(Math.random()*2-1)*0.85, canCatch:false });
+      }
+      camX = 0;
+    } else {
+      const isTA = st.mode === 'ta500';
+      st.myRole = 'cheese'; st.myIdx = 0;
+      st.course = isTA ? 'classic' : opt.course; st.goal = isTA ? 500 : opt.goal;
+      st.isPointRace = (!isTA && st.course === 'classic');
+      st.racerN = isTA ? 1 : (st.isPointRace ? 6 : opt.racers);
+      st.targetSpeed = isTA ? 22 : (st.isPointRace ? 23 : opt.speed);
+      st.latMax = isTA ? 14 : (st.isPointRace ? 14 : Math.max(12, opt.lat));
+      buildRaceCourse(st.course, st.goal, isTA ? 500777 : undefined);
+      for(let i=0;i<st.racerN;i++){
+        const c = racers[i], gap = st.racerN > 1 ? Math.min(2.6, (track.halfW * 1.4) / st.racerN) : 0, sx = (i - (st.racerN - 1) * 0.5) * gap;
+        Object.assign(c, { s:0, x:sx, y:0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, grounded:true, boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0, fallCounts:{}, caught:false, heldBy:null, ctrlId:i===0?'host':'ai', label:i===0?'あなた':`CPU${i}`, skin:i===0?save.skin:'cheddar', cFace:i===0?save.customFace:'', cRind:i===0?save.customRind:'', aiPace:0.45 + Math.random()*0.55 });
+        c.visual.body.scale.set(0.24, 0.42, 0.42);
+        c.visual.body.material = getSkinMats(c.skin, i === 0 ? null : c.color, c.cFace, c.cRind);
+      }
+      camX = 0;
+    }
+
+    showPlayHUD();
+    if(st.mode === 'tag') toast(st.myRole === 'hunter' ? '白い照準を合わせてSpaceで捕獲！（1体=+1pt）' : '高い壁で隠れて逃げ切れ！（S/↓でバック）', 'ok');
+    else if(st.mode === 'chase') toast(st.myRole === 'cheese' ? (st.course === 'pasture' ? '丸太に乗ると宙に浮いて追っ手を飛び越せる！' : '壁を避けて逃げ切れ！') : 'S/↓で後ろに下がれる！近づいてSpaceでダイブ！', 'ok');
+  }
+
+  function backToMenu(keepNet){
     if(document.pointerLockElement) try{ document.exitPointerLock(); }catch{}
     st.ptrLocked = false;
-    st.phase = 'menu';
-    endJoy();
+    if(!keepNet && st.isOnline && net.role !== 'none'){
+      if(opt.onlineMatch === 'free' || net.role === 'guest') disconnectNet(false);
+      else if(net.role === 'host') bcast({ t:'back_lobby' });
+    }
+    st.isOnline = false; st.phase = 'menu'; endJoy();
     $('menuOverlay').classList.remove('hidden');
     $('resultOverlay').classList.add('hidden');
     $('topLeftBtns').classList.add('hidden');
@@ -2391,133 +2649,178 @@
     $('actionBtn').classList.add('hidden');
 
     for(const h of hunters) h.active = false;
-    st.mode = opt.mode;
-    if(st.mode !== 'tag'){
-      st.course = opt.mode === 'ta500' ? 'classic' : (opt.mode === 'chase' ? opt.chaseCourse : opt.course);
-      st.goal = opt.mode === 'ta500' ? 500 : (opt.mode === 'chase' ? opt.chaseGoal : opt.goal);
+    const prevMode = opt.mode === 'online' ? opt.onlineGame : opt.mode;
+    st.mode = prevMode; st.myIdx = 0; st.myRole = 'cheese';
+    if(prevMode !== 'tag'){
+      st.course = prevMode === 'ta500' ? 'classic' : (opt.mode === 'online' ? opt.onlineCourse : (prevMode === 'chase' ? opt.chaseCourse : opt.course));
+      st.goal = prevMode === 'ta500' ? 500 : (prevMode === 'chase' ? opt.chaseGoal : opt.goal);
       st.racerN = 1;
       buildRaceCourse(st.course, st.goal, 12345);
       racers[0].s = 0; racers[0].x = 0; racers[0].y = 0.42; racers[0].tilt = 0; racers[0].skin = save.skin;
       racers[0].visual.body.scale.set(0.24, 0.42, 0.42);
-      racers[0].visual.body.material = getSkinMats(save.skin, null);
+      racers[0].visual.body.material = getSkinMats(save.skin, null, save.customFace, save.customRind);
     }
     syncMenuUI();
   }
 
   function showResult(){
     if(document.pointerLockElement) try{ document.exitPointerLock(); }catch{}
-    st.ptrLocked = false;
-    st.phase = 'over';
-    $('crosshair').classList.add('hidden');
-    $('fpsHint').classList.add('hidden');
-    $('actionBtn').classList.add('hidden');
+    st.ptrLocked = false; st.phase = 'over';
+    if(st.isOnline && net.role === 'host') sendSnap(true);
+    $('crosshair').classList.add('hidden'); $('fpsHint').classList.add('hidden'); $('actionBtn').classList.add('hidden');
 
     const rList = $('resList'); rList.innerHTML = ''; rList.classList.add('hidden');
     let isNew = false, totalPts = 0, ptLabel = '';
 
     if(st.mode === 'chase'){
       const d = Math.min(st.goal, Math.max(1, Math.floor(st.chaseMaxDist)));
-      $('resMode').textContent = `坂道チェイス（${st.chaseRole==='cheese'?'チーズ逃走':'ハンター追跡'} / ${COURSES[st.course].name}）`;
-      if(st.chaseRole === 'cheese'){
+      $('resMode').textContent = `${st.isOnline?'オンライン':''}坂道チェイス（${st.myRole==='cheese'?'チーズ役':'ハンター役'} / ${COURSES[st.course].name}）`;
+      if(st.myRole === 'cheese'){
         const won = st.chaseOutcome === 'cheese_goal';
         $('resTitle').textContent = won ? `${st.goal}m ゴール！逃げ切り勝利！` : `${st.chaseCatcher || 'ハンター'}に捕まった…`;
         $('resTitle').classList.toggle('fail', !won);
         $('resValue').textContent = `${d} m`;
-        if(d > save.bestChaseCheese){ save.bestChaseCheese = d; isNew = true; }
-        if(won){
-          totalPts = calcRaceReward(st.goal);
-          save.pts += totalPts;
-          ptLabel = `+${totalPts} pt 獲得！（逃げ切り報酬）`;
-        }
+        if(!st.isOnline && d > save.bestChaseCheese){ save.bestChaseCheese = d; isNew = true; }
+        if(won){ totalPts = calcRaceReward(st.goal); save.pts += totalPts; ptLabel = `+${totalPts} pt 獲得！（逃げ切り報酬）`; }
         writeSave();
-        $('resSub').textContent = `走行タイム ${st.time.toFixed(1)}秒 / BEST ${save.bestChaseCheese} m`;
+        $('resSub').textContent = `タイム ${st.time.toFixed(1)}秒 / BEST ${save.bestChaseCheese} m`;
       } else {
         const won = st.chaseOutcome === 'hunter_win';
         $('resTitle').textContent = won ? 'チーズ捕獲成功！' : (st.chaseOutcome === 'cheese_goal' ? 'ゴールされた…' : '他のハンターに先を越された…');
         $('resTitle').classList.toggle('fail', !won);
         $('resValue').textContent = won ? `${d} m で捕獲` : '失敗';
         if(won){
-          if(save.bestChaseHunter === null || d < save.bestChaseHunter){ save.bestChaseHunter = d; isNew = true; }
-          totalPts = 3; save.pts += totalPts;
-          ptLabel = '+3 pt 獲得！（ハンター捕獲報酬）';
-          writeSave();
+          if(!st.isOnline && (save.bestChaseHunter === null || d < save.bestChaseHunter)){ save.bestChaseHunter = d; isNew = true; }
+          totalPts = 3; save.pts += totalPts; ptLabel = '+3 pt 獲得！（ハンター捕獲報酬）'; writeSave();
         }
         $('resSub').textContent = `経過 ${st.time.toFixed(1)}秒 / 最短捕獲 ${save.bestChaseHunter ? save.bestChaseHunter + ' m' : '---'}`;
       }
     } else if(st.mode === 'tag'){
-      const won = st.winFlag;
-      const winBonus = won ? 5 : 0;
+      const won = st.winFlag, winBonus = won ? 5 : 0;
       if(winBonus > 0){ save.pts += winBonus; save.tagWins += 1; isNew = true; writeSave(); }
       totalPts = st.earnedCatchPts + winBonus;
-      $('resMode').textContent = `FPS鬼ごっこ（${st.tagRole==='hunter'?'ハンター':'チーズ'} / ${st.tagTeam}vs${st.tagTeam}）`;
-      $('resTitle').textContent = won ? (st.tagRole==='hunter' ? '全チーズ捕獲！ハンター勝利！' : 'タイムアップ！チーズ逃げ切り勝利！')
-                                      : (st.tagRole==='hunter' ? '時間切れ…逃げ切られた！' : '全員捕獲された…');
+      $('resMode').textContent = `${st.isOnline?'オンライン':''}FPS鬼ごっこ（${st.myRole==='hunter'?'ハンター':'チーズ'} / ${st.tagTeam}vs${st.tagTeam}）`;
+      $('resTitle').textContent = won ? (st.myRole==='hunter' ? '全チーズ捕獲！ハンター勝利！' : 'タイムアップ！チーズ逃げ切り勝利！')
+                                      : (st.myRole==='hunter' ? '時間切れ…逃げ切られた！' : '全員捕獲された…');
       $('resTitle').classList.toggle('fail', !won);
-      $('resValue').textContent = st.tagRole==='hunter' ? `${st.caughtCount} / ${st.tagTeam} 捕獲` : `残り ${st.tagTeam - st.caughtCount} 人`;
+      $('resValue').textContent = st.myRole==='hunter' ? `${st.caughtCount} / ${st.tagTeam} 捕獲` : `残り ${st.tagTeam - st.caughtCount} 人`;
       $('resSub').textContent = `経過 ${st.time.toFixed(1)}秒 / 通算勝利 ${save.tagWins} 勝`;
-      if(totalPts > 0){
-        ptLabel = st.tagRole==='hunter'
-          ? `+${totalPts} pt 獲得！（捕獲 +${st.earnedCatchPts} / 勝利 +${winBonus}）`
-          : `+${totalPts} pt 獲得！（勝利ボーナス）`;
-      }
+      if(totalPts > 0) ptLabel = st.myRole==='hunter' ? `+${totalPts} pt 獲得！（捕獲 +${st.earnedCatchPts} / 勝利 +${winBonus}）` : `+${totalPts} pt 獲得！（勝利ボーナス）`;
     } else if(st.mode === 'ta500'){
       const t = Math.round(racers[0].finishTime * 100) / 100;
       if(save.bestTA === null || t < save.bestTA){ save.bestTA = t; isNew = true; }
-      save.taHistory.push(t);
-      save.taHistory.sort((a,b)=>a-b);
-      save.taHistory = save.taHistory.slice(0, 6);
-      writeSave();
+      save.taHistory.push(t); save.taHistory.sort((a,b)=>a-b); save.taHistory = save.taHistory.slice(0, 6); writeSave();
       $('resMode').textContent = '500m タイムアタック（固定コース）';
-      $('resTitle').textContent = '500m フィニッシュ！';
-      $('resTitle').classList.remove('fail');
+      $('resTitle').textContent = '500m フィニッシュ！'; $('resTitle').classList.remove('fail');
       $('resValue').textContent = `${t.toFixed(2)} 秒`;
       $('resSub').textContent = `BEST ${save.bestTA.toFixed(2)} 秒`;
       rList.classList.remove('hidden');
-      save.taHistory.forEach((v, idx) => {
-        const li = document.createElement('li');
-        li.className = 'res-item' + (v === t ? ' me' : '');
-        li.innerHTML = `<span>#${idx+1} 記録</span><span>${v.toFixed(2)} 秒</span>`;
-        rList.appendChild(li);
-      });
+      save.taHistory.forEach((v, idx) => { const li = document.createElement('li'); li.className = 'res-item' + (v === t ? ' me' : ''); li.innerHTML = `<span>#${idx+1} 記録</span><span>${v.toFixed(2)} 秒</span>`; rList.appendChild(li); });
     } else {
-      const stand = getStandings();
-      const rk = stand.findIndex(c => c.idx === 0) + 1;
-      const me = racers[0];
-      $('resMode').textContent = `坂道レース（${COURSES[st.course].name} / ${st.goal}m）`;
+      const stand = getStandings(), rk = stand.findIndex(c => c.idx === st.myIdx) + 1, me = racers[st.myIdx];
+      $('resMode').textContent = `${st.isOnline?'オンライン':''}坂道レース（${COURSES[st.course].name} / ${st.goal}m）`;
       $('resTitle').textContent = rk === 1 ? '1位 優勝！' : `${rk}位 フィニッシュ`;
       $('resTitle').classList.toggle('fail', rk > 1);
-      $('resValue').textContent = `${me.finishTime.toFixed(2)} 秒`;
-      if(rk === 1){
+      $('resValue').textContent = me.finished ? `${me.finishTime.toFixed(2)} 秒` : `${Math.floor(me.s)} m`;
+      if(!st.isOnline && rk === 1 && me.finished){
         if(save.bestRace === null || me.finishTime < save.bestRace){ save.bestRace = me.finishTime; isNew = true; }
-        if(st.isPointRace){
-          totalPts = calcRaceReward(st.goal);
-          save.pts += totalPts;
-          ptLabel = `+${totalPts} pt 獲得！（クラシック牧場 1位報酬）`;
-        }
+        if(st.isPointRace){ totalPts = calcRaceReward(st.goal); save.pts += totalPts; ptLabel = `+${totalPts} pt 獲得！（クラシック牧場 1位報酬）`; }
         writeSave();
       }
-      $('resSub').textContent = `BEST ${save.bestRace ? save.bestRace.toFixed(2) + ' 秒' : '---'}`;
+      $('resSub').textContent = st.isOnline ? `${st.racerN}チーズ対戦` : `BEST ${save.bestRace ? save.bestRace.toFixed(2) + ' 秒' : '---'}`;
       rList.classList.remove('hidden');
-      stand.forEach((c, idx) => {
-        const li = document.createElement('li');
-        li.className = 'res-item' + (c.idx === 0 ? ' me' : '');
-        li.innerHTML = `<span><i class="dot-c" style="background:${c.color}"></i>${idx+1}位 ${c.label}</span><span>${c.finished ? c.finishTime.toFixed(2)+'秒' : Math.floor(c.s)+'m'}</span>`;
-        rList.appendChild(li);
-      });
+      stand.forEach((c, idx) => { const li = document.createElement('li'); li.className = 'res-item' + (c.idx === st.myIdx ? ' me' : ''); li.innerHTML = `<span><i class="dot-c" style="background:${c.color}"></i>${idx+1}位 ${c.label}${c.idx===st.myIdx?' (あなた)':''}</span><span>${c.finished ? c.finishTime.toFixed(2)+'秒' : Math.floor(c.s)+'m'}</span>`; rList.appendChild(li); });
     }
 
     $('resPts').classList.toggle('hidden', totalPts <= 0);
     if(totalPts > 0) $('resPts').textContent = ptLabel;
     $('resNewBest').classList.toggle('hidden', !isNew);
+    const inRoom = st.isOnline && opt.onlineMatch === 'room' && net.role !== 'none';
+    $('resLobbyBtn').classList.toggle('hidden', !inRoom);
+    $('resRetryBtn').classList.toggle('hidden', st.isOnline);
+    $('resMenuBtn').textContent = st.isOnline ? 'ルーム退出' : 'メニューへ';
     $('resultOverlay').classList.remove('hidden');
   }
+
+  // ---------- 🎨 スキン塗り絵スタジオ ----------
+  const paintCv = $('paintCv'), pCtx = paintCv.getContext('2d');
+  const PAINT_COLORS = ['#fde047','#f97316','#e11d48','#ec4899','#a855f7','#3b82f6','#06b6d4','#22c55e','#ffffff','#cbd5e1','#475569','#0f172a'];
+  let paintCol = '#e11d48', paintSize = 14, painting = false, pLast = null;
+
+  function initPaintBase(){
+    pCtx.fillStyle = '#fde047'; pCtx.fillRect(0, 0, 256, 256);
+    pCtx.fillStyle = 'rgba(217,119,6,.25)';
+    [[86,94,18],[168,108,22],[118,176,15]].forEach(([x,y,r]) => { pCtx.beginPath(); pCtx.arc(x,y,r,0,TAU); pCtx.fill(); });
+  }
+  function openPaintStudio(){
+    $('paintRindPick').value = save.customRind || '#d97706';
+    $('paintColorPick').value = paintCol;
+    if(save.customFace){
+      const img = new Image();
+      img.onload = () => { pCtx.clearRect(0, 0, 256, 256); pCtx.drawImage(img, 0, 0, 256, 256); };
+      img.src = save.customFace;
+    } else initPaintBase();
+    $('paintOverlay').classList.remove('hidden');
+  }
+  {
+    const pal = $('paintPalette');
+    PAINT_COLORS.forEach(hex => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'pcol' + (hex === paintCol ? ' active' : '');
+      b.style.background = hex;
+      b.addEventListener('click', () => {
+        paintCol = hex; $('paintColorPick').value = hex;
+        pal.querySelectorAll('.pcol').forEach(el => el.classList.toggle('active', el === b));
+        Sound.click();
+      });
+      pal.appendChild(b);
+    });
+  }
+  function paintPos(e){
+    const r = paintCv.getBoundingClientRect();
+    return { x:(e.clientX - r.left) * (256 / r.width), y:(e.clientY - r.top) * (256 / r.height) };
+  }
+  function drawBrush(p0, p1){
+    pCtx.strokeStyle = paintCol; pCtx.fillStyle = paintCol;
+    pCtx.lineWidth = paintSize; pCtx.lineCap = 'round'; pCtx.lineJoin = 'round';
+    pCtx.beginPath(); pCtx.moveTo(p0.x, p0.y); pCtx.lineTo(p1.x, p1.y); pCtx.stroke();
+    pCtx.beginPath(); pCtx.arc(p1.x, p1.y, paintSize * 0.5, 0, TAU); pCtx.fill();
+  }
+  paintCv.addEventListener('pointerdown', e => { e.preventDefault(); paintCv.setPointerCapture(e.pointerId); painting = true; pLast = paintPos(e); drawBrush(pLast, pLast); });
+  paintCv.addEventListener('pointermove', e => { if(!painting) return; const p = paintPos(e); drawBrush(pLast, p); pLast = p; });
+  const endPaint = () => { painting = false; pLast = null; };
+  paintCv.addEventListener('pointerup', endPaint); paintCv.addEventListener('pointercancel', endPaint);
+  $('paintColorPick').addEventListener('input', e => { paintCol = e.target.value; $('paintPalette').querySelectorAll('.pcol').forEach(el => el.classList.remove('active')); });
+  document.querySelectorAll('.psize-btn').forEach(b => b.addEventListener('click', () => {
+    paintSize = parseInt(b.dataset.ps, 10);
+    document.querySelectorAll('.psize-btn').forEach(el => el.classList.toggle('active', el === b));
+    Sound.click();
+  }));
+  $('paintFillBtn').addEventListener('click', () => { pCtx.fillStyle = paintCol; pCtx.fillRect(0, 0, 256, 256); Sound.click(); });
+  $('paintResetBtn').addEventListener('click', () => { initPaintBase(); Sound.click(); });
+  $('closePaintBtn').addEventListener('click', () => { Sound.click(); $('paintOverlay').classList.add('hidden'); });
+  $('savePaintBtn').addEventListener('click', () => {
+    // 128x128に縮小して軽量保存＆オンライン送信しやすくする
+    const tmp = document.createElement('canvas'); tmp.width = tmp.height = 128;
+    tmp.getContext('2d').drawImage(paintCv, 0, 0, 128, 128);
+    save.customFace = tmp.toDataURL('image/png');
+    save.customRind = $('paintRindPick').value || '#d97706';
+    if(!save.owned.includes('custom')) save.owned.push('custom');
+    save.skin = 'custom';
+    for(const k of Array.from(skinMatCache.keys())) if(k.startsWith('custom|')) skinMatCache.delete(k);
+    writeSave();
+    racers[0].visual.body.material = getSkinMats('custom', null, save.customFace, save.customRind);
+    if(net.role === 'host') sendLobby();
+    else if(net.role === 'guest' && net.connected) sendHost({ t:'skin_upd', name:save.name, skin:save.skin, cFace:save.customFace, cRind:save.customRind });
+    Sound.win(); toast('オリジナル塗り絵スキンを保存＆装備！', 'ok');
+    $('paintOverlay').classList.add('hidden');
+  });
 
   // ---------- スキンガチャ ----------
   let rolling = false;
   const gachaPool = SKINS.filter(s => s.weight > 0);
   function pickGacha(){
-    const sum = gachaPool.reduce((a, s) => a + s.weight, 0);
-    let r = Math.random() * sum;
+    const sum = gachaPool.reduce((a, s) => a + s.weight, 0); let r = Math.random() * sum;
     for(const s of gachaPool){ if(r < s.weight) return s; r -= s.weight; }
     return gachaPool[0];
   }
@@ -2533,12 +2836,16 @@
       const owned = save.owned.includes(sk.id), eq = save.skin === sk.id, rm = RARITY[sk.rarity];
       const b = document.createElement('button'); b.type = 'button';
       b.className = 'skin-card' + (eq ? ' eq' : owned ? '' : ' lock');
-      b.innerHTML = `<span class="swatch" style="background:${sk.swatch}"></span><span class="smeta"><strong><i class="rar" style="background:${rm.bg};color:${rm.fg}">${rm.label}</i>${sk.name}</strong><span>${eq?'装備中':owned?'タップで装備':`未所持 (${sk.weight}%)`}</span><small>効果: ${sk.fx}</small></span>`;
+      const swStyle = (sk.id === 'custom' && save.customFace) ? `background-image:url(${save.customFace});border-color:${save.customRind}` : `background:${sk.swatch}`;
+      b.innerHTML = `<span class="swatch" style="${swStyle}"></span><span class="smeta"><strong><i class="rar" style="background:${rm.bg};color:${rm.fg}">${rm.label}</i>${sk.name}</strong><span>${eq?'装備中':owned?'タップで装備':`未所持 (${sk.weight}%)`}</span><small>効果: ${sk.fx}</small></span>`;
       b.addEventListener('click', () => {
         if(rolling) return;
         if(owned){
+          if(sk.id === 'custom' && !save.customFace){ $('gachaOverlay').classList.add('hidden'); openPaintStudio(); return; }
           save.skin = sk.id; writeSave();
-          racers[0].visual.body.material = getSkinMats(save.skin, null);
+          racers[0].visual.body.material = getSkinMats(save.skin, null, save.customFace, save.customRind);
+          if(net.role === 'host') sendLobby();
+          else if(net.role === 'guest' && net.connected) sendHost({ t:'skin_upd', name:save.name, skin:save.skin, cFace:save.skin==='custom'?save.customFace:'', cRind:save.customRind });
           Sound.click(); renderGacha();
         } else { Sound.bump(); toast('ガチャで解放できます！', 'bad'); }
       });
@@ -2550,22 +2857,18 @@
     if(save.pts < GACHA_COST){ Sound.bump(); toast(`あと ${GACHA_COST - save.pts} pt 必要です`, 'bad'); return; }
     save.pts -= GACHA_COST; writeSave();
     rolling = true; $('rollBtn').disabled = true; $('gachaStage').classList.add('rolling');
-    const win = pickGacha();
-    let cnt = 0;
+    const win = pickGacha(); let cnt = 0;
     const iv = setInterval(() => {
-      setStage(gachaPool[Math.floor(Math.random()*gachaPool.length)], '抽選中…');
-      Sound.click();
+      setStage(gachaPool[Math.floor(Math.random()*gachaPool.length)], '抽選中…'); Sound.click();
       if(++cnt >= 11){
         clearInterval(iv); rolling = false; $('gachaStage').classList.remove('rolling');
         if(save.owned.includes(win.id)){
           save.pts += win.refund; writeSave();
-          setStage(win, `ダブり還元 +${win.refund} pt！`);
-          toast(`${win.name}（還元 +${win.refund}pt）`, '');
+          setStage(win, `ダブり還元 +${win.refund} pt！`); toast(`${win.name}（還元 +${win.refund}pt）`, '');
         } else {
           save.owned.push(win.id); save.skin = win.id; writeSave();
           racers[0].visual.body.material = getSkinMats(save.skin, null);
-          setStage(win, `NEW! ゲット＆装備（${win.fx}）`);
-          toast(`${win.rarity} ${win.name} 獲得！`, 'ok');
+          setStage(win, `NEW! ゲット＆装備（${win.fx}）`); toast(`${win.rarity} ${win.name} 獲得！`, 'ok');
         }
         if(win.rarity === 'UR' || win.rarity === 'SSR' || win.rarity === 'SR') Sound.rare(); else Sound.win();
         renderGacha();
@@ -2575,8 +2878,10 @@
 
   // ---------- メニューUI同期 ----------
   function syncMenuUI(){
-    const m = opt.mode, isChase = m === 'chase', isRace = m === 'race', isTA = m === 'ta500', isTag = m === 'tag';
+    const m = opt.mode, isChase = m === 'chase', isRace = m === 'race', isTA = m === 'ta500', isTag = m === 'tag', isOn = m === 'online';
     const isPtRace = isRace && opt.course === 'classic';
+    const isFree = isOn && opt.onlineMatch === 'free', isRoom = isOn && opt.onlineMatch === 'room';
+    const busy = net.searching || net.role !== 'none', isGuest = isOn && net.role === 'guest';
 
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
     document.querySelectorAll('.crole-btn').forEach(b => b.classList.toggle('active', b.dataset.crole === opt.chaseRole));
@@ -2586,49 +2891,71 @@
     document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === opt.tagRole));
 
     $('modeHint').textContent = isChase
-      ? (opt.chaseRole === 'cheese'
-        ? '迫りくるハンターからゴールまで逃げ切れ！丸太に乗ると宙に大きく浮いて追っ手を飛び越えられる物理アクション！'
-        : '自分がハンターになって転がるチーズを追いかけよう！近づいたら Space（または右下ボタン）でダイブ捕獲！')
-      : isRace
-        ? '跳ねない高速3D坂道レース！後ろ入力(S/↓)でピタッと完全停止でき、穴や橋の外に出ると即落下します。'
-        : isTA
-          ? 'クラシック牧場500m固定コースの最速タイムに挑戦！プレイ中は左上のボタン(またはEsc/R)でいつでも中断・やり直し可能。'
-          : '高い壁と木箱がある一人称アリーナ鬼ごっこ！画面クリックでマウス360度視点回転。ハンターは照準＋Spaceで捕獲（1体+1pt）、チーズはS/↓でバック逃走！';
+      ? (opt.chaseRole === 'cheese' ? '迫りくるハンターから逃げ切れ！丸太に乗ると宙に大きく浮いて追っ手を飛び越えられる物理アクション！' : 'ハンターになってチーズを追おう！S/↓で後ろへ下がることもでき、Spaceでダイブ捕獲！')
+      : isRace ? '跳ねない高速3D坂道レース！後ろ入力(S/↓)で完全停止でき、穴や橋の外に出ると即落下します。'
+      : isTA ? 'クラシック牧場500m固定コースの最速タイムに挑戦！プレイ中は左上のボタン(またはEsc/R)で中断・やり直し可能。'
+      : isTag ? '高い壁と木箱がある一人称アリーナ鬼ごっこ！画面クリックで360度視点。ハンターは照準＋Spaceで捕獲（1体+1pt）、チーズはS/↓でバック逃走！'
+      : '最大6人のオンライン対戦！全国フリーマッチも合言葉ルームもOK。自分の塗り絵スキンも相手に見えます！';
 
     $('rewardBanner').classList.toggle('hidden', !(isChase || isPtRace || isTag));
-    if(isChase){
-      $('rewardBanner').textContent = opt.chaseRole === 'cheese'
-        ? `逃げ切りゴール報酬：+${calcRaceReward(opt.chaseGoal)} pt（距離が長いほどUP！）`
-        : 'ハンター捕獲報酬：+3 pt！';
-    } else if(isPtRace){
-      $('rewardBanner').textContent = `1位クリア報酬：+${calcRaceReward(opt.goal)} pt（距離が長いほどUP！速さ等は固定）`;
-    } else if(isTag){
-      $('rewardBanner').textContent = '捕獲するたび +1 pt ＋ チーム勝利で +5 pt！';
+    if(isChase) $('rewardBanner').textContent = opt.chaseRole === 'cheese' ? `逃げ切りゴール報酬：+${calcRaceReward(opt.chaseGoal)} pt（距離が長いほどUP！）` : 'ハンター捕獲報酬：+3 pt！';
+    else if(isPtRace) $('rewardBanner').textContent = `1位クリア報酬：+${calcRaceReward(opt.goal)} pt（距離が長いほどUP！速さ等は固定）`;
+    else if(isTag) $('rewardBanner').textContent = '捕獲するたび +1 pt ＋ チーム勝利で +5 pt！';
+
+    $('bestBox').classList.toggle('hidden', isOn);
+    if(!isOn){
+      $('bestLabel').textContent = isChase ? (opt.chaseRole === 'cheese' ? 'チェイス最長逃げ切り' : 'ハンター最短捕獲') : isRace ? 'レース最速記録' : isTA ? '500m最速タイム' : 'FPS鬼ごっこ通算勝利';
+      $('bestVal').textContent = isChase ? (opt.chaseRole === 'cheese' ? (save.bestChaseCheese > 0 ? `${save.bestChaseCheese} m` : '---') : (save.bestChaseHunter ? `${save.bestChaseHunter} m` : '---'))
+                               : isRace ? (save.bestRace ? `${save.bestRace.toFixed(2)} 秒` : '---')
+                               : isTA   ? (save.bestTA ? `${save.bestTA.toFixed(2)} 秒` : '---')
+                                        : `${save.tagWins} 勝`;
     }
 
-    $('bestLabel').textContent = isChase
-      ? (opt.chaseRole === 'cheese' ? 'チェイス最長逃げ切り' : 'ハンター最短捕獲')
-      : isRace ? 'レース最速記録' : isTA ? '500m最速タイム' : 'FPS鬼ごっこ通算勝利';
-    $('bestVal').textContent = isChase
-      ? (opt.chaseRole === 'cheese' ? (save.bestChaseCheese > 0 ? `${save.bestChaseCheese} m` : '---') : (save.bestChaseHunter ? `${save.bestChaseHunter} m` : '---'))
-      : isRace ? (save.bestRace ? `${save.bestRace.toFixed(2)} 秒` : '---')
-      : isTA   ? (save.bestTA ? `${save.bestTA.toFixed(2)} 秒` : '---')
-               : `${save.tagWins} 勝`;
-
+    $('onlineBox').classList.toggle('hidden', !isOn);
     $('chaseSettings').classList.toggle('hidden', !isChase);
     $('courseBox').classList.toggle('hidden', !isRace);
     $('cpuBox').classList.toggle('hidden', !(isRace || isTag));
     $('raceSettings').classList.toggle('hidden', !isRace);
     $('tagSettings').classList.toggle('hidden', !isTag);
+    $('bottomStartRow').classList.toggle('hidden', isOn);
 
-    // チェイススライダー
+    if(isOn){
+      document.querySelectorAll('.omatch-btn').forEach(b => { b.classList.toggle('active', b.dataset.omatch === opt.onlineMatch); b.disabled = busy; });
+      document.querySelectorAll('.ogame-btn').forEach(b => { b.classList.toggle('active', b.dataset.ogame === opt.onlineGame); b.disabled = isFree ? busy : isGuest; });
+      document.querySelectorAll('.ocourse-btn').forEach(b => { b.classList.toggle('active', b.dataset.ocourse === opt.onlineCourse); b.disabled = isFree ? busy : isGuest; });
+      $('onlineCourseBox').classList.toggle('hidden', opt.onlineGame === 'tag');
+      $('freeUI').classList.toggle('hidden', !isFree);
+      $('roomUI').classList.toggle('hidden', !isRoom);
+      $('freeFindBtn').classList.toggle('hidden', busy);
+      $('freeGoBtn').classList.toggle('hidden', !(net.role === 'host' && net.clients.size > 0));
+      $('freeStopBtn').classList.toggle('hidden', !busy);
+      $('roomJoinForm').classList.toggle('hidden', net.role !== 'none');
+      $('roomConnCtrl').classList.toggle('hidden', net.role === 'none');
+      $('roomStartBtn').classList.toggle('hidden', !(net.role === 'host' && net.clients.size > 0));
+      $('copyUrlBtn').classList.toggle('hidden', net.role !== 'host');
+      $('swapCheeseBox').classList.toggle('hidden', !(net.role === 'host' && opt.onlineGame === 'chase' && net.roster.length >= 2));
+      $('chatBox').classList.toggle('hidden', net.role === 'none');
+
+      const ch = $('rosterChips');
+      if(net.roster.length > 0){
+        const ci = ((opt.cheeseTurn || 0) % net.roster.length + net.roster.length) % net.roster.length;
+        ch.classList.remove('hidden'); ch.innerHTML = '';
+        net.roster.forEach((p, idx) => {
+          const sp = document.createElement('span');
+          sp.className = 'chip' + (p.id === net.myId ? ' me' : '');
+          const tagTxt = opt.onlineGame === 'chase' ? (idx === ci ? '🧀チーズ: ' : '🏃ハンター: ') : (opt.onlineGame === 'tag' ? (idx % 2 === 0 ? '🏃鬼: ' : '🧀逃: ') : '🏁 ');
+          sp.textContent = `${tagTxt}${p.name}${p.id === net.myId ? '(あなた)' : ''}`;
+          ch.appendChild(sp);
+        });
+      } else ch.classList.add('hidden');
+    }
+
     $('optChaseGoal').value = opt.chaseGoal; $('valChaseGoal').textContent = `${opt.chaseGoal} m`;
     $('optChaseHunters').value = opt.chaseHunters; $('valChaseHunters').textContent = `${opt.chaseHunters} 人`;
     $('optChaseHSpd').value = opt.chaseHSpd; $('valChaseHSpd').textContent = `${opt.chaseHSpd.toFixed(2).replace(/\.00$/,'.0')} 倍`;
     $('optChaseSpd').value = opt.chaseSpd; $('valChaseSpd').textContent = `${opt.chaseSpd} m/s`;
     $('optChaseLat').value = opt.chaseLat; $('valChaseLat').textContent = `${opt.chaseLat} m/s`;
 
-    // レーススライダー
     if(isPtRace){ opt.speed = 23; opt.lat = 14; opt.racers = 6; }
     $('optGoal').value = opt.goal; $('valGoal').textContent = `${opt.goal} m${isPtRace ? ` (+${calcRaceReward(opt.goal)}pt)` : ''}`;
     $('optSpeed').value = opt.speed; $('valSpeed').textContent = `${opt.speed} m/s${isPtRace ? ' (固定)' : ''}`;
@@ -2637,13 +2964,10 @@
     ['optSpeed','optLat','optRacers'].forEach(id => $(id).disabled = isPtRace);
     ['rowSpeed','rowLat','rowRacers'].forEach(id => $(id).classList.toggle('locked', isPtRace));
 
-    // タグスライダー
     $('optTeam').value = opt.tagTeam; $('valTeam').textContent = `${opt.tagTeam} vs ${opt.tagTeam}`;
     $('optTime').value = opt.tagTime; $('valTime').textContent = `${opt.tagTime} 秒`;
-
     $('startBtn').textContent = isChase ? '坂道チェイス開始' : isTA ? 'タイム計測スタート' : isTag ? 'FPS鬼ごっこスタート' : 'レーススタート';
-    const ic = save.muted ? '🔇' : '🔊';
-    $('muteMenuBtn').textContent = ic; $('muteHudBtn').textContent = ic;
+    const ic = save.muted ? '🔇' : '🔊'; $('muteMenuBtn').textContent = ic; $('muteHudBtn').textContent = ic;
   }
 
   // ---------- イベント登録 ----------
@@ -2653,20 +2977,67 @@
   $('openGachaBtn').addEventListener('click', () => { Sound.click(); renderGacha(); $('gachaOverlay').classList.remove('hidden'); });
   $('closeGachaBtn').addEventListener('click', () => { if(rolling) return; Sound.click(); $('gachaOverlay').classList.add('hidden'); });
   $('rollBtn').addEventListener('click', rollGacha);
+  $('openPaintBtn').addEventListener('click', () => { Sound.click(); openPaintStudio(); });
 
-  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { Sound.click(); opt.mode = b.dataset.mode; backToMenu(); }));
+  $('playerNameIn').addEventListener('input', e => {
+    save.name = e.target.value.trim().slice(0, 12) || 'チーズ'; writeSave();
+    if(net.role === 'host'){ sendLobby(); syncMenuUI(); }
+    else if(net.role === 'guest' && net.connected) sendHost({ t:'skin_upd', name:save.name });
+  });
+
+  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => {
+    Sound.click();
+    const nm = b.dataset.mode;
+    if(opt.mode === 'online' && nm !== 'online' && (net.role !== 'none' || net.searching)) disconnectNet(false);
+    opt.mode = nm; backToMenu(true);
+  }));
+  document.querySelectorAll('.omatch-btn').forEach(b => b.addEventListener('click', () => {
+    if(net.searching || net.role !== 'none') return;
+    Sound.click(); opt.onlineMatch = b.dataset.omatch;
+    setNetUI('', opt.onlineMatch === 'free' ? 'ルールを選んで開始してください' : '合言葉で部屋を作るか入ってください（最大6人）');
+    syncMenuUI();
+  }));
+  document.querySelectorAll('.ogame-btn').forEach(b => b.addEventListener('click', () => {
+    Sound.click(); opt.onlineGame = b.dataset.ogame;
+    if(opt.onlineGame === 'race' && opt.onlineCourse === 'pasture') opt.onlineCourse = 'winding';
+    backToMenu(true); sendLobby();
+  }));
+  document.querySelectorAll('.ocourse-btn').forEach(b => b.addEventListener('click', () => {
+    Sound.click(); opt.onlineCourse = b.dataset.ocourse; backToMenu(true); sendLobby();
+  }));
+
+  $('freeFindBtn').addEventListener('click', () => { Sound.click(); startFreeMatch(); });
+  $('freeGoBtn').addEventListener('click', () => { Sound.click(); hostLaunchMatch(); });
+  $('freeStopBtn').addEventListener('click', () => { Sound.click(); disconnectNet(false); });
+  $('randRoomBtn').addEventListener('click', () => { Sound.click(); $('roomCodeIn').value = String(Math.floor(1000 + Math.random()*9000)); });
+  $('createRoomBtn').addEventListener('click', () => { Sound.click(); createRoom(); });
+  $('joinRoomBtn').addEventListener('click', () => { Sound.click(); joinRoom(); });
+  $('roomStartBtn').addEventListener('click', () => { Sound.click(); hostLaunchMatch(); });
+  $('leaveNetBtn').addEventListener('click', () => { Sound.click(); disconnectNet(false); });
+  $('copyUrlBtn').addEventListener('click', async () => {
+    const c = net.room || cleanCode($('roomCodeIn').value); if(!c) return;
+    const url = (location.protocol === 'http:' || location.protocol === 'https:') ? `${location.origin}${location.pathname}?room=${encodeURIComponent(c)}` : c;
+    try{ await navigator.clipboard.writeText(url); Sound.click(); toast('招待URLをコピーしました！', 'ok'); }
+    catch{ prompt('このURLを相手に送ってください', url); }
+  });
+  $('swapCheeseBtn').addEventListener('click', () => {
+    if(net.role !== 'host' || net.roster.length < 2) return;
+    Sound.click(); opt.cheeseTurn = ((opt.cheeseTurn || 0) + 1) % net.roster.length;
+    hostSysChat(`🔄 次のチーズ役が ${net.roster[opt.cheeseTurn].name} に交代しました`);
+    sendLobby(); syncMenuUI();
+  });
+  $('chatSendBtn').addEventListener('click', () => { sendChat($('chatIn').value); $('chatIn').value = ''; });
+  $('chatIn').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); sendChat($('chatIn').value); $('chatIn').value = ''; } });
+  document.querySelectorAll('.q-btn').forEach(b => b.addEventListener('click', () => sendChat(b.dataset.q)));
+
   document.querySelectorAll('.crole-btn').forEach(b => b.addEventListener('click', () => { Sound.click(); opt.chaseRole = b.dataset.crole; syncMenuUI(); }));
   document.querySelectorAll('.ccourse-btn').forEach(b => b.addEventListener('click', () => {
     Sound.click(); opt.chaseCourse = b.dataset.ccourse;
-    if(opt.chaseCourse === 'hurdle'){ opt.chaseSpd = 34; opt.chaseLat = 24; }
-    else { opt.chaseSpd = 18; opt.chaseLat = 14; }
-    backToMenu();
+    if(opt.chaseCourse === 'hurdle'){ opt.chaseSpd = 34; opt.chaseLat = 24; } else { opt.chaseSpd = 18; opt.chaseLat = 14; }
+    backToMenu(true);
   }));
   document.querySelectorAll('.course-btn').forEach(b => b.addEventListener('click', () => {
-    Sound.click(); opt.course = b.dataset.course;
-    const ci = COURSES[opt.course];
-    opt.speed = ci.defSpeed; opt.lat = ci.defLat;
-    backToMenu();
+    Sound.click(); opt.course = b.dataset.course; const ci = COURSES[opt.course]; opt.speed = ci.defSpeed; opt.lat = ci.defLat; backToMenu(true);
   }));
   document.querySelectorAll('.cpu-btn').forEach(b => b.addEventListener('click', () => { Sound.click(); opt.cpu = b.dataset.cpu; syncMenuUI(); }));
   document.querySelectorAll('.role-btn').forEach(b => b.addEventListener('click', () => { Sound.click(); opt.tagRole = b.dataset.role; syncMenuUI(); }));
@@ -2676,7 +3047,6 @@
   $('optChaseHSpd').addEventListener('input', e => { opt.chaseHSpd = parseFloat(e.target.value); syncMenuUI(); });
   $('optChaseSpd').addEventListener('input', e => { opt.chaseSpd = parseInt(e.target.value, 10); syncMenuUI(); });
   $('optChaseLat').addEventListener('input', e => { opt.chaseLat = Math.max(12, parseInt(e.target.value, 10)); syncMenuUI(); });
-
   $('optGoal').addEventListener('input', e => { opt.goal = parseInt(e.target.value, 10); syncMenuUI(); });
   $('optSpeed').addEventListener('input', e => { opt.speed = parseInt(e.target.value, 10); syncMenuUI(); });
   $('optLat').addEventListener('input', e => { opt.lat = Math.max(12, parseInt(e.target.value, 10)); syncMenuUI(); });
@@ -2687,29 +3057,26 @@
   $('resetOptBtn').addEventListener('click', () => {
     Sound.click();
     opt.chaseRole = 'cheese'; opt.chaseCourse = 'pasture'; opt.chaseGoal = 1200; opt.chaseHunters = 8; opt.chaseHSpd = 1.0; opt.chaseSpd = 18; opt.chaseLat = 14;
-    const ci = COURSES[opt.course];
-    opt.goal = 1200; opt.speed = ci.defSpeed; opt.lat = ci.defLat; opt.racers = 6; opt.cpu = 'normal';
+    const ci = COURSES[opt.course]; opt.goal = 1200; opt.speed = ci.defSpeed; opt.lat = ci.defLat; opt.racers = 6; opt.cpu = 'normal';
     opt.tagRole = 'hunter'; opt.tagTeam = 3; opt.tagTime = 90;
-    backToMenu();
+    backToMenu(true);
   });
   $('startBtn').addEventListener('click', startGame);
   $('resRetryBtn').addEventListener('click', startGame);
-  $('resMenuBtn').addEventListener('click', () => { Sound.click(); backToMenu(); });
-  $('menuBtn').addEventListener('click', () => { Sound.click(); backToMenu(); });
-  $('taQuitBtn').addEventListener('click', () => { Sound.click(); backToMenu(); });
+  $('resLobbyBtn').addEventListener('click', () => { Sound.click(); if(net.role === 'host') bcast({ t:'back_lobby' }); backToMenu(true); });
+  $('resMenuBtn').addEventListener('click', () => { Sound.click(); backToMenu(false); });
+  $('menuBtn').addEventListener('click', () => { Sound.click(); backToMenu(false); });
+  $('taQuitBtn').addEventListener('click', () => { Sound.click(); backToMenu(true); });
   $('taRetryBtn').addEventListener('click', () => { Sound.click(); startGame(); });
   $('actionBtn').addEventListener('pointerdown', e => {
     e.preventDefault(); e.stopPropagation();
     if(st.phase !== 'play') return;
-    if(st.mode === 'tag' && st.tagRole === 'hunter') tryHunterCatch();
-    else if(st.mode === 'chase' && st.chaseRole === 'hunter') st.diveReq = true;
+    if(st.mode === 'tag' && st.myRole === 'hunter') tryHunterCatch();
+    else if(st.mode === 'chase' && st.myRole === 'hunter'){ st.actReq = true; if(st.isOnline && net.role === 'guest') sendGuestInput(true); }
   });
 
   // ポインターロック＆視点回転＆タッチスティック
-  document.addEventListener('pointerlockchange', () => {
-    st.ptrLocked = (document.pointerLockElement === cv);
-    st.hudKey = '';
-  });
+  document.addEventListener('pointerlockchange', () => { st.ptrLocked = (document.pointerLockElement === cv); st.hudKey = ''; });
   document.addEventListener('mousemove', e => {
     if(st.mode !== 'tag' || st.phase !== 'play' || !st.ptrLocked) return;
     st.myYaw -= e.movementX * 0.0026;
@@ -2720,20 +3087,17 @@
     if(st.mode === 'tag'){
       if(e.pointerType === 'mouse'){
         if(!st.ptrLocked && cv.requestPointerLock) try{ cv.requestPointerLock(); }catch{}
-        st.lookDragId = e.pointerId; st.lookX = e.clientX; st.lookY = e.clientY;
-        return;
+        st.lookDragId = e.pointerId; st.lookX = e.clientX; st.lookY = e.clientY; return;
       }
       const r = $('game').getBoundingClientRect();
       if(e.clientX - r.left > r.width * 0.5 && st.lookDragId === null){
         e.preventDefault(); cv.setPointerCapture(e.pointerId);
-        st.lookDragId = e.pointerId; st.lookX = e.clientX; st.lookY = e.clientY;
-        return;
+        st.lookDragId = e.pointerId; st.lookX = e.clientX; st.lookY = e.clientY; return;
       }
     }
     if(joyId !== null) return;
     e.preventDefault(); cv.setPointerCapture(e.pointerId);
-    joyId = e.pointerId;
-    const r = $('game').getBoundingClientRect();
+    joyId = e.pointerId; const r = $('game').getBoundingClientRect();
     joyX0 = e.clientX - r.left; joyY0 = e.clientY - r.top;
     $('joy').style.left = joyX0 + 'px'; $('joy').style.top = joyY0 + 'px';
     $('knob').style.transform = ''; $('joy').classList.remove('hidden');
@@ -2742,9 +3106,7 @@
     if(st.mode === 'tag' && e.pointerId === st.lookDragId && !st.ptrLocked){
       const dx = e.clientX - st.lookX, dy = e.clientY - st.lookY;
       st.lookX = e.clientX; st.lookY = e.clientY;
-      st.myYaw -= dx * 0.0055;
-      st.myPitch = clamp(st.myPitch - dy * 0.0042, -0.78, 0.78);
-      return;
+      st.myYaw -= dx * 0.0055; st.myPitch = clamp(st.myPitch - dy * 0.0042, -0.78, 0.78); return;
     }
     if(e.pointerId !== joyId) return;
     const r = $('game').getBoundingClientRect();
@@ -2754,21 +3116,18 @@
     stick.x = dx / R; stick.y = -dy / R;
     $('knob').style.transform = `translate(${dx}px,${dy}px)`;
   });
-  const onPointerEnd = e => {
-    if(e.pointerId === st.lookDragId) st.lookDragId = null;
-    if(e.pointerId === joyId) endJoy();
-  };
-  cv.addEventListener('pointerup', onPointerEnd);
-  cv.addEventListener('pointercancel', onPointerEnd);
+  const onPointerEnd = e => { if(e.pointerId === st.lookDragId) st.lookDragId = null; if(e.pointerId === joyId) endJoy(); };
+  cv.addEventListener('pointerup', onPointerEnd); cv.addEventListener('pointercancel', onPointerEnd);
 
   document.addEventListener('keydown', e => {
-    if(st.phase === 'over' && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); startGame(); return; }
-    if(st.phase === 'menu' && e.key === 'Enter'){ e.preventDefault(); startGame(); return; }
-    if(st.phase === 'play' && st.mode === 'ta500' && e.key === 'Escape'){ e.preventDefault(); Sound.click(); backToMenu(); return; }
+    if(document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    if(st.phase === 'over' && !st.isOnline && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); startGame(); return; }
+    if(st.phase === 'menu' && opt.mode !== 'online' && e.key === 'Enter'){ e.preventDefault(); startGame(); return; }
+    if(st.phase === 'play' && st.mode === 'ta500' && e.key === 'Escape'){ e.preventDefault(); Sound.click(); backToMenu(true); return; }
     if(st.phase === 'play' && st.mode === 'ta500' && (e.key === 'r' || e.key === 'R')){ e.preventDefault(); Sound.click(); startGame(); return; }
     if(st.phase === 'play' && (e.key === ' ' || e.code === 'Space')){
-      if(st.mode === 'tag' && st.tagRole === 'hunter'){ e.preventDefault(); tryHunterCatch(); return; }
-      if(st.mode === 'chase' && st.chaseRole === 'hunter'){ e.preventDefault(); st.diveReq = true; return; }
+      if(st.mode === 'tag' && st.myRole === 'hunter'){ e.preventDefault(); tryHunterCatch(); return; }
+      if(st.mode === 'chase' && st.myRole === 'hunter'){ e.preventDefault(); st.actReq = true; if(st.isOnline && net.role === 'guest') sendGuestInput(true); return; }
     }
     if(e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.l = true;
     if(e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.r = true;
@@ -2785,8 +3144,7 @@
 
   function resize(){
     const w = $('game').clientWidth, h = $('game').clientHeight;
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
+    renderer.setSize(w, h); camera.aspect = w / h;
     camera.fov = st.mode === 'tag' ? 74 : 62;
     camera.updateProjectionMatrix();
   }
@@ -2799,25 +3157,42 @@
     const dt = Math.min((now - lastT) / 1000, 1 / 30);
     lastT = now;
     if(st.phase === 'play' || st.phase === 'endwait'){
-      acc += dt * (st.phase === 'play' ? 1 : 0.35);
-      while(acc >= FIXED_DT){
-        if(st.mode === 'tag') stepTag(FIXED_DT);
-        else if(st.mode === 'chase') stepChase(FIXED_DT);
-        else stepRace(FIXED_DT);
-        acc -= FIXED_DT;
-      }
-      if(st.phase === 'endwait'){
-        st.endT += dt;
-        if(st.endT >= (st.mode === 'chase' ? 1.0 : 0.75)) showResult();
+      if(st.isOnline && net.role === 'guest'){
+        sendGuestInput(false);
+        applyGuestSnap(dt);
+      } else {
+        acc += dt * (st.phase === 'play' ? 1 : 0.35);
+        while(acc >= FIXED_DT){
+          if(st.mode === 'tag') stepTag(FIXED_DT);
+          else if(st.mode === 'chase') stepChase(FIXED_DT);
+          else stepRace(FIXED_DT);
+          acc -= FIXED_DT;
+        }
+        if(st.phase === 'endwait'){
+          st.endT += dt;
+          if(st.endT >= (st.mode === 'chase' ? 1.0 : 0.75)) showResult();
+        }
+        if(st.isOnline && net.role === 'host') sendSnap(false);
       }
     }
     renderScene(dt);
     requestAnimationFrame(tick);
   }
 
+  $('playerNameIn').value = save.name;
   writeSave();
   resize();
-  backToMenu();
+
+  const invite = new URLSearchParams(location.search).get('room');
+  if(invite){
+    opt.mode = 'online'; opt.onlineMatch = 'room';
+    $('roomCodeIn').value = invite;
+    setNetUI('', `招待された合言葉「${invite}」が入りました。「部屋に入る」を押してください`);
+  } else {
+    $('roomCodeIn').value = String(Math.floor(1000 + Math.random() * 9000));
+  }
+
+  backToMenu(true);
   requestAnimationFrame(tick);
 })();
 </script>
