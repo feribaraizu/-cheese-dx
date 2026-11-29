@@ -29,11 +29,12 @@
   #progFill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#fbbf24,#34d399);border-radius:999px;transition:width .06s linear}
   .p-pin{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(0,0,0,.6);z-index:2}
   .p-pin.me{width:13px;height:13px;border:2px solid #fff;box-shadow:0 0 7px var(--gold);z-index:4}
+  .p-pin.hpin{border-radius:3px}
   #toast{margin-top:8px;font-size:14px;font-weight:900;padding:5px 14px;border-radius:999px;background:rgba(15,23,42,.85);color:#fff;opacity:0;transform:translateY(-6px);transition:.18s}
   #toast.show{opacity:1;transform:translateY(0)} #toast.ok{background:rgba(16,185,129,.94)} #toast.bad{background:rgba(225,29,72,.94)}
   #miniMap{position:absolute;right:12px;top:calc(env(safe-area-inset-top, 0px) + 72px);border-radius:12px;border:2px solid rgba(255,255,255,.65);background:rgba(15,23,42,.78);box-shadow:0 6px 18px rgba(0,0,0,.32);pointer-events:none;z-index:5}
 
-  /* FPS照準・操作補助 */
+  /* FPS照準・アクションボタン */
   #crosshair{position:fixed;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;border:2.5px solid rgba(255,255,255,.95);background:rgba(255,255,255,.14);box-shadow:0 0 8px rgba(0,0,0,.75);pointer-events:none;z-index:7;transition:transform .08s,border-color .08s,background .08s}
   #crosshair::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:#fff}
   #crosshair.lock{transform:translate(-50%,-50%) scale(1.3);border-color:#34d399;background:rgba(52,211,153,.3);box-shadow:0 0 14px #34d399}
@@ -41,6 +42,7 @@
   #fpsHint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 12px);transform:translateX(-50%);font-size:11.5px;font-weight:800;background:rgba(15,23,42,.82);color:#fff;padding:5px 14px;border-radius:999px;pointer-events:none;z-index:6;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
   #actionBtn{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom, 0px) + 38px);width:94px;height:94px;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1e293b;font-size:14px;font-weight:900;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center}
   #actionBtn small{font-size:10px;opacity:.75;margin-top:2px}
+  #actionBtn.disabled{opacity:.45;transform:scale(.94)}
   #joy{position:absolute;left:0;top:0;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.72);pointer-events:none;z-index:6}
   #knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.92)}
 
@@ -52,10 +54,10 @@
   .pill{flex:1;border:1.5px solid var(--line);border-radius:11px;background:rgba(255,255,255,.07);color:#fff;padding:8px 8px;font-size:12px;font-weight:800;cursor:pointer;text-align:center}
   .pill.gold{border-color:rgba(251,191,36,.6);color:var(--gold)}
   .pill.sm{flex:0 0 auto;padding:8px 12px}
-  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
-  .mode-btn{border:2px solid var(--line);border-radius:12px;padding:8px 5px;cursor:pointer;background:rgba(255,255,255,.05);color:#fff;text-align:center}
-  .mode-btn strong{display:block;font-size:12px;margin-bottom:2px}
-  .mode-btn span{display:block;font-size:9.5px;opacity:.8;line-height:1.25}
+  .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:9px}
+  .mode-btn{border:2px solid var(--line);border-radius:12px;padding:8px 6px;cursor:pointer;background:rgba(255,255,255,.05);color:#fff;text-align:center}
+  .mode-btn strong{display:block;font-size:12.5px;margin-bottom:2px}
+  .mode-btn span{display:block;font-size:9.5px;opacity:.82;line-height:1.25}
   .mode-btn.active{border-color:var(--gold);background:rgba(251,191,36,.18);color:var(--gold)}
   .hint{font-size:11.5px;line-height:1.45;background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;margin-bottom:9px;color:#e2e8f0}
   .banner{background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.48);color:#a7f3d0;border-radius:10px;padding:6px 10px;margin-bottom:9px;font-size:12px;font-weight:800;text-align:center}
@@ -116,8 +118,8 @@
     <button id="muteHudBtn" type="button" class="hud-btn">🔊</button>
   </div>
   <div id="hudWrap" class="hidden">
-    <div id="hudMain">1位 / 6</div>
-    <div id="hudSub">クラシック牧場</div>
+    <div id="hudMain">0 m</div>
+    <div id="hudSub">CHEDDAR RUSH 3D</div>
     <div id="progressBox">
       <div id="progMeta"><span id="progLeft">START</span><span id="progPct">0%</span><span id="progRight">1000m</span></div>
       <div id="progTrack"><div id="progFill"></div></div>
@@ -125,7 +127,7 @@
     <div id="toast"></div>
   </div>
   <canvas id="miniMap" width="90" height="170" class="hidden"></canvas>
-  <button id="actionBtn" type="button" class="hidden">捕まえる!<small>Space</small></button>
+  <button id="actionBtn" type="button" class="hidden">飛びつく!<small>Space</small></button>
   <div id="crosshair" class="hidden" aria-hidden="true"></div>
   <div id="fpsHint" class="hidden"></div>
   <div id="joy" class="hidden" aria-hidden="true"><div id="knob"></div></div>
@@ -140,16 +142,42 @@
       </div>
 
       <div class="modes">
-        <button type="button" class="mode-btn active" data-mode="race"><strong>坂道レース</strong><span>6コース＆CPU強さ</span></button>
-        <button type="button" class="mode-btn" data-mode="ta500"><strong>500mタイム</strong><span>固定コース最速挑戦</span></button>
-        <button type="button" class="mode-btn" data-mode="tag"><strong>FPS鬼ごっこ</strong><span>一人称アリーナ戦</span></button>
+        <button type="button" class="mode-btn active" data-mode="chase"><strong>🏃 坂道チェイス</strong><span>逃走＆追跡・丸太ジャンプ</span></button>
+        <button type="button" class="mode-btn" data-mode="race"><strong>🏁 坂道レース</strong><span>6コース＆CPU強さ</span></button>
+        <button type="button" class="mode-btn" data-mode="ta500"><strong>⏱ 500mタイム</strong><span>固定コース最速挑戦</span></button>
+        <button type="button" class="mode-btn" data-mode="tag"><strong>🎯 FPS鬼ごっこ</strong><span>一人称アリーナ戦</span></button>
       </div>
       <div id="modeHint" class="hint"></div>
       <div id="rewardBanner" class="banner"></div>
       <div id="bestBox" class="best-row"><span id="bestLabel">ベスト記録</span><span id="bestVal" class="val">---</span></div>
 
+      <!-- 坂道チェイス専用設定 -->
+      <div id="chaseSettings">
+        <div class="sec-box">
+          <span class="sec-label">自分の役割</span>
+          <div class="grid2">
+            <button type="button" class="seg crole-btn active" data-crole="cheese">🧀 チーズ（逃げる）</button>
+            <button type="button" class="seg crole-btn" data-crole="hunter">🏃 ハンター（追う）</button>
+          </div>
+        </div>
+        <div class="sec-box">
+          <span class="sec-label">チェイスコース</span>
+          <div class="grid2">
+            <button type="button" class="seg ccourse-btn active" data-ccourse="pasture">🌲 牧場（丸太ジャンプ）</button>
+            <button type="button" class="seg ccourse-btn" data-ccourse="hurdle">🪵 ハードル壁（板よけ）</button>
+          </div>
+        </div>
+        <div class="sliders">
+          <div class="s-row"><div class="s-head"><label for="optChaseGoal">ゴール距離</label><span class="s-val" id="valChaseGoal">1200 m</span></div><input id="optChaseGoal" type="range" min="400" max="2400" step="200"></div>
+          <div class="s-row"><div class="s-head"><label for="optChaseHunters">ハンターの人数</label><span class="s-val" id="valChaseHunters">8 人</span></div><input id="optChaseHunters" type="range" min="1" max="30" step="1"></div>
+          <div class="s-row"><div class="s-head"><label for="optChaseHSpd">ハンターの速さ</label><span class="s-val" id="valChaseHSpd">1.0 倍</span></div><input id="optChaseHSpd" type="range" min="0.7" max="1.5" step="0.05"></div>
+          <div class="s-row"><div class="s-head"><label for="optChaseSpd">チーズの速さ</label><span class="s-val" id="valChaseSpd">18 m/s</span></div><input id="optChaseSpd" type="range" min="12" max="46" step="1"></div>
+          <div class="s-row"><div class="s-head"><label for="optChaseLat">横移動の速さ</label><span class="s-val" id="valChaseLat">14 m/s</span></div><input id="optChaseLat" type="range" min="12" max="36" step="1"></div>
+        </div>
+      </div>
+
       <!-- レース用コース選択 -->
-      <div id="courseBox" class="sec-box">
+      <div id="courseBox" class="sec-box hidden">
         <span class="sec-label">コース選択（クラシック牧場1位で距離に応じたpt獲得！）</span>
         <div class="grid3">
           <button type="button" class="seg course-btn active" data-course="winding">くねくね橋</button>
@@ -162,7 +190,7 @@
       </div>
 
       <!-- CPU強さ選択 -->
-      <div id="cpuBox" class="sec-box">
+      <div id="cpuBox" class="sec-box hidden">
         <span class="sec-label">CPUの強さ（弱い＝各落とし穴に2回落下 / 強い＝全く落ちない）</span>
         <div class="grid3">
           <button type="button" class="seg cpu-btn" data-cpu="weak">弱い</button>
@@ -172,10 +200,10 @@
       </div>
 
       <!-- レース設定スライダー -->
-      <div id="raceSettings" class="sliders">
+      <div id="raceSettings" class="sliders hidden">
         <div class="s-row" id="rowGoal"><div class="s-head"><label for="optGoal">ゴール距離</label><span class="s-val" id="valGoal">1200 m</span></div><input id="optGoal" type="range" min="400" max="2400" step="200"></div>
-        <div class="s-row" id="rowSpeed"><div class="s-head"><label for="optSpeed">走行スピード</label><span class="s-val" id="valSpeed">22 m/s</span></div><input id="optSpeed" type="range" min="12" max="55" step="1"></div>
-        <div class="s-row" id="rowLat"><div class="s-head"><label for="optLat">横移動の速さ（最低12m/s）</label><span class="s-val" id="valLat">15 m/s</span></div><input id="optLat" type="range" min="12" max="36" step="1"></div>
+        <div class="s-row" id="rowSpeed"><div class="s-head"><label for="optSpeed">走行スピード</label><span class="s-val" id="valSpeed">20 m/s</span></div><input id="optSpeed" type="range" min="12" max="55" step="1"></div>
+        <div class="s-row" id="rowLat"><div class="s-head"><label for="optLat">横移動の速さ（最低12m/s）</label><span class="s-val" id="valLat">16 m/s</span></div><input id="optLat" type="range" min="12" max="36" step="1"></div>
         <div class="s-row" id="rowRacers"><div class="s-head"><label for="optRacers">参加チーズ数</label><span class="s-val" id="valRacers">6 個</span></div><input id="optRacers" type="range" min="2" max="6" step="1"></div>
       </div>
 
@@ -225,7 +253,7 @@
       <p id="resTitle" class="res-title"></p>
       <div id="resPts" class="badge pt hidden">+5 pt 獲得！</div>
       <div id="resNewBest" class="badge nb hidden">NEW RECORD!</div>
-      <p id="resValue" class="res-val">0.00 秒</p>
+      <p id="resValue" class="res-val">0 m</p>
       <p id="resSub" class="res-sub"></p>
       <ul id="resList" class="res-list hidden"></ul>
       <div class="btn-row">
@@ -245,9 +273,9 @@
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const lerp = (a, b, t) => a + (b - a) * t;
   const TAU = Math.PI * 2;
-  const SAVE_KEY = 'cheddarRush3d_save_v1';
+  const SAVE_KEY = 'cheddarRush3d_save_v2';
 
-  // ---------- 乱数（Mulberry32） ----------
+  // ---------- 乱数 ----------
   function makeRng(seed){
     let a = seed >>> 0;
     return () => {
@@ -258,7 +286,7 @@
     };
   }
 
-  // ---------- オリジナルスキン＆ガチャ定義 ----------
+  // ---------- スキン＆ガチャ定義 ----------
   const GACHA_COST = 5;
   const RARITY = {
     N:   { label:'N',   fg:'#e2e8f0', bg:'rgba(148,163,184,.35)' },
@@ -280,7 +308,10 @@
   const getSkin = id => SKINS.find(s => s.id === id) || SKINS[0];
 
   // ---------- セーブデータ ----------
-  const save = { pts:10, owned:['cheddar'], skin:'cheddar', muted:false, bestRace:null, bestTA:null, tagWins:0, taHistory:[] };
+  const save = {
+    pts:10, owned:['cheddar'], skin:'cheddar', muted:false,
+    bestChaseCheese:0, bestChaseHunter:null, bestRace:null, bestTA:null, tagWins:0, taHistory:[]
+  };
   function loadSave(){
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -290,6 +321,8 @@
       if(Array.isArray(d.owned)) save.owned = Array.from(new Set(['cheddar', ...d.owned]));
       if(d.skin && save.owned.includes(d.skin)) save.skin = d.skin;
       save.muted = !!d.muted;
+      if(Number.isFinite(d.bestChaseCheese)) save.bestChaseCheese = Math.max(0, d.bestChaseCheese);
+      if(Number.isFinite(d.bestChaseHunter) && d.bestChaseHunter > 0) save.bestChaseHunter = d.bestChaseHunter;
       if(Number.isFinite(d.bestRace) && d.bestRace > 0) save.bestRace = d.bestRace;
       if(Number.isFinite(d.bestTA) && d.bestTA > 0) save.bestTA = d.bestTA;
       if(Number.isFinite(d.tagWins)) save.tagWins = Math.max(0, Math.floor(d.tagWins));
@@ -303,7 +336,7 @@
   }
   loadSave();
 
-  // ---------- オリジナル効果音エンジン ----------
+  // ---------- 効果音エンジン ----------
   const Sound = (() => {
     let ac = null;
     const ensure = () => {
@@ -329,6 +362,9 @@
       click(){ beep(540, 720, 0.05, 'triangle', 0.08); },
       start(){ beep(440, 440, 0.09, 'triangle', 0.12, 0); beep(660, 880, 0.16, 'triangle', 0.13, 0.1); },
       boost(){ beep(420, 1120, 0.18, 'sawtooth', 0.1, 0); beep(680, 1420, 0.2, 'triangle', 0.11, 0.06); },
+      launch(){ beep(220, 560, 0.14, 'triangle', 0.15, 0); beep(320, 740, 0.12, 'sine', 0.1, 0.04); },
+      bounce(k){ beep(170, 95, 0.08, 'sine', Math.min(0.15, 0.05 + k * 0.015)); },
+      dive(){ beep(280, 540, 0.14, 'triangle', 0.13); },
       bump(){ beep(150, 70, 0.11, 'square', 0.11); },
       fall(){ beep(400, 110, 0.34, 'sawtooth', 0.11); },
       catchOk(){ beep(520, 1040, 0.14, 'triangle', 0.14, 0); beep(780, 1320, 0.16, 'sine', 0.13, 0.08); },
@@ -346,26 +382,32 @@
     toastTimer = setTimeout(() => { el.className = ''; }, 1350);
   }
 
-  // ---------- ゲーム設定 ----------
+  // ---------- 定数＆設定 ----------
+  const MAX_ENT = 6;
+  const MAX_HUNTERS = 30;
   const COURSES = {
-    winding: { name:'くねくね橋',   defSpeed:20, defLat:16, halfW:10, sky:'#93c5fd' },
-    classic: { name:'クラシック牧場', defSpeed:23, defLat:14, halfW:10, sky:'#8ec5fc' },
-    ice:     { name:'アイス坂',     defSpeed:24, defLat:16, halfW:10, sky:'#cfe8ff' },
-    slalom:  { name:'スラローム',   defSpeed:26, defLat:18, halfW:10, sky:'#a5f3fc' },
-    sky:     { name:'スカイ橋',     defSpeed:19, defLat:17, halfW:10, sky:'#bae6fd' },
-    hurdle:  { name:'ハードル壁',   defSpeed:38, defLat:24, halfW:14, sky:'#fde68a' },
+    pasture: { name:'牧場（丸太物理）', defSpeed:18, defLat:14, halfW:9.5, sky:'#93c5fd' },
+    winding: { name:'くねくね橋',       defSpeed:20, defLat:16, halfW:10,  sky:'#93c5fd' },
+    classic: { name:'クラシック牧場',   defSpeed:23, defLat:14, halfW:10,  sky:'#8ec5fc' },
+    ice:     { name:'アイス坂',         defSpeed:24, defLat:16, halfW:10,  sky:'#cfe8ff' },
+    slalom:  { name:'スラローム',       defSpeed:26, defLat:18, halfW:10,  sky:'#a5f3fc' },
+    sky:     { name:'スカイ橋',         defSpeed:19, defLat:17, halfW:10,  sky:'#bae6fd' },
+    hurdle:  { name:'ハードル壁',       defSpeed:36, defLat:24, halfW:14,  sky:'#fde68a' },
   };
   const opt = {
-    mode:'race', course:'winding', cpu:'normal',
-    goal:1200, speed:20, lat:16, racers:6,
+    mode:'chase',
+    chaseRole:'cheese', chaseCourse:'pasture', chaseGoal:1200, chaseHunters:8, chaseHSpd:1.0, chaseSpd:18, chaseLat:14,
+    course:'winding', cpu:'normal', goal:1200, speed:20, lat:16, racers:6,
     tagRole:'hunter', tagTeam:3, tagTime:90
   };
   const RACER_COLORS = ['#fbbf24','#fb7185','#38bdf8','#34d399','#c084fc','#fb923c'];
-  const SLOPE_GRADE = 0.30; // 1m進むごとに0.30m下がるスッキリした坂道
+  const HUNTER_COATS = ['#ef4444','#3b82f6','#10b981','#f97316','#8b5cf6','#ec4899','#14b8a6','#eab308'];
+  const SLOPE_GRADE = 0.34;
+  const SLOPE_PITCH = Math.atan(SLOPE_GRADE);
   const ARENA_HALF = 32;
   const TAG_CATCH_DIST = 5.5;
 
-  // ---------- Three.js 基本セットアップ ----------
+  // ---------- Three.js セットアップ ----------
   const renderer = new THREE.WebGLRenderer({ antialias:true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -414,6 +456,18 @@
     g.fillStyle = '#9a6328';
     for(let y=0;y<h;y+=16) g.fillRect(0, y, w, 2);
     g.fillRect(0, 0, 4, h); g.fillRect(w-4, 0, 4, h);
+  });
+  const texBark = makeCanvasTex(128, 64, (g, w, h) => {
+    g.fillStyle = '#6b4226'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#4a2c18';
+    for(let x=0;x<w;x+=12) g.fillRect(x, 0, 4, h);
+    g.fillStyle = '#8b5a34';
+    for(let x=5;x<w;x+=18) g.fillRect(x, 6, 3, h - 12);
+  });
+  const texCutWood = makeCanvasTex(64, 64, (g, w, h) => {
+    g.fillStyle = '#e6c28b'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#b0824a'; g.lineWidth = 2;
+    [24, 16, 8].forEach(r => { g.beginPath(); g.arc(32, 32, r, 0, TAU); g.stroke(); });
   });
   const texBoost = makeCanvasTex(128, 128, (g, w, h) => {
     g.fillStyle = '#0e7490'; g.fillRect(0, 0, w, h);
@@ -491,10 +545,11 @@
     return mats;
   }
 
-  // ---------- オリジナル3Dモデル（チーズ＆ブロック風ハンター） ----------
+  // ---------- オリジナル3Dモデル（チーズ＆ダイブ対応ハンター） ----------
   const cheeseGeo = new THREE.CylinderGeometry(1, 1, 1, 28).rotateZ(Math.PI / 2);
   function createCheeseVisual(colorHex){
     const root = new THREE.Group();
+    root.rotation.order = 'YXZ';
     const spin = new THREE.Group();
     root.add(spin);
     const body = new THREE.Mesh(cheeseGeo, getSkinMats('cheddar', colorHex));
@@ -509,45 +564,49 @@
 
   function createHunterVisual(accentHex){
     const root = new THREE.Group();
+    const bodyGrp = new THREE.Group();
+    root.add(bodyGrp);
+
     const matCoat = new THREE.MeshStandardMaterial({ color:accentHex, roughness:0.65 });
     const matDark = new THREE.MeshStandardMaterial({ color:0x1e293b, roughness:0.8 });
     const matSkin = new THREE.MeshStandardMaterial({ color:0xfde68a, roughness:0.75 });
     const matVisor = new THREE.MeshStandardMaterial({ color:0x38bdf8, emissive:0x0284c7, emissiveIntensity:0.45, roughness:0.25 });
 
     const torso = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.66, 0.34), matCoat);
-    torso.position.y = 1.05; torso.castShadow = true; root.add(torso);
+    torso.position.y = 1.05; torso.castShadow = true; bodyGrp.add(torso);
 
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.38, 0.38), matSkin);
-    head.position.y = 1.62; head.castShadow = true; root.add(head);
+    head.position.y = 1.62; head.castShadow = true; bodyGrp.add(head);
 
     const cap = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.44), matCoat);
-    cap.position.set(0, 1.84, 0.03); root.add(cap);
+    cap.position.set(0, 1.84, 0.03); bodyGrp.add(cap);
 
     const visor = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.11, 0.06), matVisor);
-    visor.position.set(0, 1.65, 0.2); root.add(visor);
+    visor.position.set(0, 1.65, 0.2); bodyGrp.add(visor);
 
     const mkLimb = (w, h, d, mat, x, y) => {
       const piv = new THREE.Group(); piv.position.set(x, y, 0);
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-      m.position.y = -h * 0.5; m.castShadow = true; piv.add(m); root.add(piv);
+      m.position.y = -h * 0.5; m.castShadow = true; piv.add(m); bodyGrp.add(piv);
       return piv;
     };
     const armL = mkLimb(0.16, 0.56, 0.16, matCoat, -0.38, 1.32);
     const armR = mkLimb(0.16, 0.56, 0.16, matCoat,  0.38, 1.32);
     const legL = mkLimb(0.19, 0.72, 0.20, matDark, -0.15, 0.72);
     const legR = mkLimb(0.19, 0.72, 0.20, matDark,  0.15, 0.72);
+    const marker = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), new THREE.MeshBasicMaterial({ color:0xfbbf24 }));
+    marker.position.set(0, 2.35, 0); marker.visible = false; root.add(marker);
     scene.add(root);
-    return { root, armL, armR, legL, legR };
+    return { root, bodyGrp, armL, armR, legL, legR, marker };
   }
 
-  // ---------- オリジナル坂道コースビルダー（全6コース対応・めり込みゼロ） ----------
+  // ---------- オリジナル坂道コースビルダー（丸太・コブ・岩・橋・穴すべて対応） ----------
   const raceGroup = new THREE.Group(); scene.add(raceGroup);
   const track = {
-    course:'winding', goal:1200, halfW:10, seed:1,
+    course:'pasture', goal:1200, halfW:10, seed:1,
     sections:[], obstacles:[], boosts:[], bridges:[], holes:[], meshes:[]
   };
   const elevAt = s => -SLOPE_GRADE * s;
-  const SLOPE_PITCH = Math.atan(SLOPE_GRADE);
 
   function clearRaceMeshes(){
     for(const m of track.meshes) raceGroup.remove(m);
@@ -572,12 +631,18 @@
   const matGrassRoad = new THREE.MeshStandardMaterial({ map:texGrass, roughness:0.92 });
   const matIceRoad   = new THREE.MeshStandardMaterial({ map:texIce, roughness:0.22, metalness:0.1 });
   const matWood      = new THREE.MeshStandardMaterial({ map:texWood, roughness:0.8 });
+  const matBark      = new THREE.MeshStandardMaterial({ map:texBark, roughness:0.92 });
+  const matCutWood   = new THREE.MeshStandardMaterial({ map:texCutWood, roughness:0.85 });
   const matBoost     = new THREE.MeshStandardMaterial({ map:texBoost, emissive:0x0e7490, emissiveIntensity:0.55, roughness:0.3 });
   const matRim       = new THREE.MeshStandardMaterial({ color:0xf59e0b, roughness:0.5 });
   const matRail      = new THREE.MeshStandardMaterial({ color:0x78350f, roughness:0.85 });
   const matGate      = new THREE.MeshStandardMaterial({ color:0xf97316, roughness:0.55 });
   const matCrate     = new THREE.MeshStandardMaterial({ map:texWood, color:0xeab308, roughness:0.75 });
   const matRock      = new THREE.MeshStandardMaterial({ color:0x64748b, roughness:0.95, flatShading:true });
+  const matMound     = new THREE.MeshStandardMaterial({ color:0x65a30d, roughness:0.95 });
+
+  const logGeoBase = new THREE.CylinderGeometry(1, 1, 1, 14).rotateZ(Math.PI / 2);
+  const moundGeoBase = new THREE.SphereGeometry(1, 14, 8, 0, TAU, 0, Math.PI * 0.5);
 
   function addRoadSlab(x0, x1, s0, s1, mat){
     const w = x1 - x0, len = s1 - s0;
@@ -608,9 +673,22 @@
     track.boosts.push({ x, s, w, len });
   }
 
+  function addFallenLog(x, s, len, r){
+    const m = addTrackMesh(logGeoBase, [matBark, matCutWood, matCutWood], x, elevAt(s) + r * 0.72, -s, 0, 0, 0);
+    m.scale.set(len, r, r);
+    track.obstacles.push({ kind:'log', x, s, hw:len * 0.5, hs:r * 1.15, r });
+  }
+
+  function addMound(x, s, rx, ry, rs){
+    const m = addTrackMesh(moundGeoBase, matMound, x, elevAt(s) - 0.05, -s, -SLOPE_PITCH, 0, 0);
+    m.scale.set(rx, ry, rs);
+    m.castShadow = false;
+    track.obstacles.push({ kind:'mound', x, s, hw:rx * 0.85, hs:rs * 0.85, h:ry });
+  }
+
   function buildRaceCourse(courseId, goalDist, fixedSeed){
     clearRaceMeshes();
-    const info = COURSES[courseId] || COURSES.winding;
+    const info = COURSES[courseId] || COURSES.pasture;
     track.course = courseId;
     track.goal = goalDist;
     track.halfW = info.halfW;
@@ -622,31 +700,66 @@
     scene.background = new THREE.Color(info.sky);
     scene.fog.color.set(info.sky);
 
-    // スタート区間（安全地帯 -20m 〜 50m）
-    addRoadSlab(-hw, hw, -20, 50, roadMat);
-    addSideRails(-20, 50, hw);
+    // スタート区間（安全地帯 -24m 〜 40m）
+    addRoadSlab(-hw, hw, -24, 40, roadMat);
+    addSideRails(-24, 40, hw);
 
-    let sCur = 50, secIdx = 0;
-    const endSafe = goalDist - 45;
+    let sCur = 40, secIdx = 0;
+    const endSafe = goalDist - 40;
 
     while(sCur < endSafe){
       secIdx++;
       const remain = endSafe - sCur;
-      if(remain < 35){
+      if(remain < 30){
         addRoadSlab(-hw, hw, sCur, endSafe, roadMat);
         addSideRails(sCur, endSafe, hw);
         sCur = endSafe;
         break;
       }
 
-      if(courseId === 'sky' || (courseId === 'winding' && secIdx % 2 === 1)){
+      if(courseId === 'pasture'){
+        // 坂道チェイス用牧場：丸太ジャンプ台・草コブ・岩・木箱
+        const sNext = Math.min(endSafe, sCur + 34);
+        addRoadSlab(-hw, hw, sCur, sNext, roadMat);
+        addSideRails(sCur, sNext, hw);
+
+        // 必ず1〜2本の丸太（踏むと宙に浮く！）を配置
+        const nLogs = 1 + (rng() < 0.65 ? 1 : 0);
+        for(let i=0;i<nLogs;i++){
+          const ls = sCur + 7 + i * 16 + rng() * 3;
+          const lLen = 2.8 + rng() * 2.2;
+          const lr = 0.28 + rng() * 0.1;
+          const lx = (rng() * 2 - 1) * (hw - lLen * 0.5 - 0.9);
+          addFallenLog(lx, ls, lLen, lr);
+        }
+        // 草のコブ（小ジャンプ）
+        if(rng() < 0.7){
+          const ms = sCur + 14 + rng() * 10;
+          const mx = (rng() * 2 - 1) * (hw - 2.6);
+          addMound(mx, ms, 1.9 + rng()*0.7, 0.55 + rng()*0.25, 2.0 + rng()*0.6);
+        }
+        // 岩 or 木箱
+        const os = sCur + 4 + rng() * 24;
+        const ox = (rng() * 2 - 1) * (hw - 2.2);
+        if(!track.obstacles.some(o => Math.abs(o.s - os) < 3.2 && Math.abs(o.x - ox) < 2.8)){
+          if(rng() < 0.55){
+            const r = 0.65 + rng() * 0.35;
+            addTrackMesh(new THREE.DodecahedronGeometry(r, 0), matRock, ox, elevAt(os) + r * 0.72, -os, 0, rng()*TAU, 0);
+            track.obstacles.push({ kind:'rock', x:ox, s:os, hw:r, hs:r, r });
+          } else {
+            addTrackMesh(new THREE.BoxGeometry(1.5, 1.2, 1.5), matCrate, ox, elevAt(os) + 0.6, -os, 0, rng()*0.4, 0);
+            track.obstacles.push({ kind:'box', x:ox, s:os, hw:0.8, hs:0.8, r:0.8 });
+          }
+        }
+        sCur = sNext;
+      } else if(courseId === 'sky' || (courseId === 'winding' && secIdx % 2 === 1)){
         // つながった長いくねくね空中橋
         const isSky = courseId === 'sky';
         const vLen = Math.min(remain - 10, isSky ? 72 : 58);
         const sStart = sCur + 8, sEnd = sStart + vLen;
         addRoadSlab(-hw, hw, sCur, sStart, roadMat);
         addSideRails(sCur, sStart, hw);
-        addSideRails(sStart, sEnd, hw); // 谷の横ガイド柵
+        addSideRails(sStart, sEnd, hw);
 
         const segs = 22, bw = isSky ? 2.9 : 3.3;
         const amp = hw - 2.9, dir = rng() < 0.5 ? 1 : -1;
@@ -669,19 +782,16 @@
           m.lookAt(b.x1, y1 - 0.2, -b.s1);
         }
         track.sections.push({ type:'valley', key:`v_${secIdx}`, s0:sStart, s1:sEnd, bridges:brList, entryX:bxAt(0) });
-        // 橋の直前にダッシュ盤は置かない！着地後に少しだけ余白
         const sNext = Math.min(endSafe, sEnd + 12);
         addRoadSlab(-hw, hw, sEnd, sNext, roadMat);
         addSideRails(sEnd, sNext, hw);
         sCur = sNext;
       } else if(courseId === 'winding' || courseId === 'ice'){
-        // 落とし穴＋ダッシュ盤セクション
         const sLen = Math.min(remain, 54);
         const sNext = sCur + sLen;
         addSideRails(sCur, sNext, hw);
         const holesLocal = [];
-        const nH = courseId === 'ice' ? 2 : 2;
-        for(let i=0;i<nH;i++){
+        for(let i=0;i<2;i++){
           const hl = 5.0 + rng() * 1.8, hwH = 3.8 + rng() * 1.5;
           const hs = sCur + 14 + i * 22;
           if(hs + hl * 0.5 >= sNext - 4) break;
@@ -689,13 +799,11 @@
           const hObj = { key:`h_${secIdx}_${i}`, x:hx, s:hs, w:hwH, len:hl, s0:hs - hl*0.5, s1:hs + hl*0.5 };
           holesLocal.push(hObj); track.holes.push(hObj);
         }
-        // 穴の部分だけくり抜いてスラブを敷き詰める
         let cursor = sCur;
         for(const h of holesLocal){
           addRoadSlab(-hw, hw, cursor, h.s0, roadMat);
           addRoadSlab(-hw, h.x - h.w*0.5, h.s0, h.s1, roadMat);
           addRoadSlab(h.x + h.w*0.5, hw, h.s0, h.s1, roadMat);
-          // 穴のフチ（黄色い警告枠）
           const sl = h.len / Math.cos(SLOPE_PITCH);
           addTrackMesh(new THREE.BoxGeometry(h.w + 0.5, 0.16, 0.35), matRim, h.x, elevAt(h.s0) + 0.08, -h.s0, -SLOPE_PITCH);
           addTrackMesh(new THREE.BoxGeometry(h.w + 0.5, 0.16, 0.35), matRim, h.x, elevAt(h.s1) + 0.08, -h.s1, -SLOPE_PITCH);
@@ -704,14 +812,11 @@
           cursor = h.s1;
         }
         addRoadSlab(-hw, hw, cursor, sNext, roadMat);
-        // 安全な位置にダッシュ盤（端ギリギリと穴の上は避ける）
-        const ps = sCur + 6;
-        const px = (rng() * 2 - 1) * (hw - 3.6);
+        const ps = sCur + 6, px = (rng() * 2 - 1) * (hw - 3.6);
         addBoostPad(px, ps, 2.8, 4.4);
         track.sections.push({ type:'holes', s0:sCur, s1:sNext, holes:holesLocal });
         sCur = sNext;
       } else if(courseId === 'slalom' || courseId === 'hurdle'){
-        // スラローム／ハードル壁
         const isHurdle = courseId === 'hurdle';
         const stepS = isHurdle ? 26 : 22;
         const sNext = Math.min(endSafe, sCur + stepS);
@@ -730,15 +835,14 @@
         }
         sCur = sNext;
       } else {
-        // クラシック牧場（丸太・岩・木箱＆たまに出るダッシュ盤）
+        // クラシック牧場（レース・500mタイム用）
         const sNext = Math.min(endSafe, sCur + 36);
         addRoadSlab(-hw, hw, sCur, sNext, roadMat);
         addSideRails(sCur, sNext, hw);
         for(let i=0;i<3;i++){
           const os = sCur + 6 + i * 10 + rng() * 3;
-          const isCrate = rng() < 0.5;
           const ox = (rng() * 2 - 1) * (hw - 2.2);
-          if(isCrate){
+          if(rng() < 0.5){
             addTrackMesh(new THREE.BoxGeometry(1.6, 1.3, 1.6), matCrate, ox, elevAt(os) + 0.65, -os, 0, rng()*0.5, 0);
             track.obstacles.push({ kind:'box', x:ox, s:os, hw:0.85, hs:0.85 });
           } else {
@@ -748,15 +852,14 @@
           }
         }
         if(secIdx % 2 === 0){
-          const bx = (rng() * 2 - 1) * (hw - 3.6);
-          const bs = sCur + 3;
+          const bx = (rng() * 2 - 1) * (hw - 3.6), bs = sCur + 3;
           if(!track.obstacles.some(o => Math.abs(o.s - bs) < 3.5 && Math.abs(o.x - bx) < 3.2)) addBoostPad(bx, bs, 2.6, 4.2);
         }
         sCur = sNext;
       }
     }
 
-    // ゴール区間＆チェッカーゲート
+    // ゴール区間＆ゲート
     addRoadSlab(-hw, hw, endSafe, goalDist + 40, roadMat);
     addSideRails(endSafe, goalDist + 40, hw);
     const gy = elevAt(goalDist);
@@ -768,7 +871,7 @@
   }
 
   function trackSurfaceAt(x, s){
-    if(s < 50 || s >= track.goal - 45) return { solid:true, y:elevAt(s), onBridge:false, key:'' };
+    if(s < 40 || s >= track.goal - 40) return { solid:true, y:elevAt(s), onBridge:false, key:'' };
     for(const b of track.bridges){
       if(s >= b.s0 - 0.18 && s <= b.s1 + 0.18){
         const t = clamp((s - b.s0) / Math.max(0.01, b.s1 - b.s0), 0, 1);
@@ -804,7 +907,7 @@
     return { s:Math.max(4, s - 24), x:0 };
   }
 
-  // ---------- FPS鬼ごっこ用アリーナ（壁すり抜け完全不可） ----------
+  // ---------- FPS鬼ごっこアリーナ ----------
   const tagGroup = new THREE.Group(); tagGroup.visible = false; scene.add(tagGroup);
   const tagWalls = [];
   {
@@ -827,7 +930,6 @@
     addWall(-H - 0.8, 0, 1.6, H*2 + 3.2, 6.2, matOuter);
     addWall( H + 0.8, 0, 1.6, H*2 + 3.2, 6.2, matOuter);
 
-    // チーズが隠れられる高い壁
     [
       [0,-9,10,1.4,4.8],[0,9,10,1.4,4.8],[-9,0,1.4,10,4.8],[9,0,1.4,10,4.8],
       [-20,-18,9,1.4,4.8],[-24,-13,1.4,9,4.8],[20,-18,9,1.4,4.8],[24,-13,1.4,9,4.8],
@@ -835,7 +937,6 @@
       [0,-23,1.4,9,4.5],[0,23,1.4,9,4.5],[-18,0,7,1.4,4.5],[18,0,7,1.4,4.5]
     ].forEach(([x,z,w,d,h]) => addWall(x,z,w,d,h,matTall));
 
-    // 木箱カバー障害物
     [
       [0,0,3.2,3.2,2.5],[-13,-11,3.4,2.4,2.2],[13,-11,3.4,2.4,2.2],
       [-13,11,3.4,2.4,2.2],[13,11,3.4,2.4,2.2],[-10,-23,4.2,2.2,2.4],
@@ -891,7 +992,7 @@
   }
 
   // ---------- スキン専用パーティクル ----------
-  const FX_MAX = 120;
+  const FX_MAX = 140;
   const fxMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.13, 0.13, 0.13), new THREE.MeshBasicMaterial({ color:0xffffff }), FX_MAX);
   fxMesh.frustumCulled = false; scene.add(fxMesh);
   const fxPool = Array.from({ length:FX_MAX }, (_, i) => {
@@ -906,7 +1007,7 @@
       const p = fxPool[fxIdx]; fxIdx = (fxIdx + 1) % FX_MAX;
       p.active = true; p.life = 0; p.maxLife = 0.35 + Math.random()*0.25;
       p.x = x + (Math.random()-0.5)*0.5; p.y = y + (Math.random()-0.5)*0.4; p.z = z + (Math.random()-0.5)*0.5;
-      p.vx = (Math.random()-0.5)*2.6; p.vy = 1.2 + Math.random()*2.2; p.vz = (Math.random()-0.5)*2.6;
+      p.vx = (Math.random()-0.5)*2.8; p.vy = 1.4 + Math.random()*2.5; p.vz = (Math.random()-0.5)*2.8;
       p.rot = Math.random()*TAU; p.col.set(cols[Math.floor(Math.random()*cols.length)]);
     }
   }
@@ -915,7 +1016,7 @@
     for(const p of fxPool){
       if(!p.active) continue;
       p.life += dt; if(p.life >= p.maxLife){ p.active = false; continue; }
-      p.vy -= 6 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.rot += 6 * dt;
+      p.vy -= 6.5 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.rot += 6 * dt;
       const sc = 1 - p.life / p.maxLife;
       fxDummy.position.set(p.x, p.y, p.z); fxDummy.rotation.set(p.rot, p.rot*0.7, 0); fxDummy.scale.setScalar(sc);
       fxDummy.updateMatrix();
@@ -929,22 +1030,22 @@
   }
   // === PART 1 END ===
  // === PART 2 START ===
-  // ---------- エンティティプール（最大6チーズ＆最大6ハンター） ----------
-  const MAX_ENT = 6;
+  // ---------- エンティティプール（最大6チーズ＆最大30ハンター） ----------
   const racers = Array.from({ length:MAX_ENT }, (_, i) => ({
     idx:i, visual:createCheeseVisual(RACER_COLORS[i]), color:RACER_COLORS[i],
-    s:0, x:0, y:0.4, z:0, v:0, vx:0, vy:0, rot:0, grounded:true,
-    boostT:0, boostCool:0, finished:false, finishTime:0,
+    s:0, x:0, y:0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, grounded:true,
+    boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0,
     isPlayer:false, label:`CPU${i}`, skin:'cheddar', aiPace:1, fallCounts:{},
-    caught:false, yaw:0, aiThinkT:0, aiDirX:0, aiDirZ:1, stuckT:0
+    caught:false, heldBy:null, yaw:0, aiThinkT:0, aiDirX:0, aiDirZ:1, stuckT:0
   }));
-  const hunters = Array.from({ length:MAX_ENT }, (_, i) => ({
-    idx:i, visual:createHunterVisual(RACER_COLORS[(i+1)%MAX_ENT]),
-    x:0, z:0, yaw:0, spd:0, phase:0, cool:0,
+  const hunters = Array.from({ length:MAX_HUNTERS }, (_, i) => ({
+    idx:i, visual:createHunterVisual(HUNTER_COATS[i % HUNTER_COATS.length]),
+    x:0, y:0, z:0, s:0, v:0, vx:0, vy:0, yaw:0, spd:0, phase:0, cool:0,
+    state:'run', stateT:0, tumbleRot:0, offX:0, vary:0, canCatch:false,
     isPlayer:false, label:`ハンター${i+1}`, active:false, aiThinkT:0, aiWander:0
   }));
 
-  // 進行メーター用ピン生成
+  // 進行メーター用ピン（チーズ＋チェイス用ハンター）
   const progPins = Array.from({ length:MAX_ENT }, (_, i) => {
     const el = document.createElement('div');
     el.className = 'p-pin hidden';
@@ -952,14 +1053,21 @@
     $('progTrack').appendChild(el);
     return el;
   });
+  const hunterPin = document.createElement('div');
+  hunterPin.className = 'p-pin hpin hidden';
+  hunterPin.style.background = '#38bdf8';
+  $('progTrack').appendChild(hunterPin);
 
   // ---------- 全体状態 ----------
   const st = {
     phase:'menu', // 'menu' | 'play' | 'endwait' | 'over'
-    mode:'race', course:'winding', cpu:'normal',
-    goal:1200, targetSpeed:20, latMax:16, racerN:6,
+    mode:'chase', course:'pasture', cpu:'normal',
+    goal:1200, targetSpeed:18, latMax:14, racerN:1,
     isPointRace:false, time:0, endT:0, raceOrder:[], finishWait:0,
     hudKey:'', fxAcc:0,
+    // 坂道チェイス用
+    chaseRole:'cheese', chaseCourse:'pasture', chaseHunterN:8, chaseHSpd:1.0,
+    chaseOutcome:'', chaseMaxDist:0, chaseCatcher:'', diveReq:false,
     // FPS鬼ごっこ用
     tagRole:'hunter', tagTeam:3, tagLimit:90, tagLeft:90,
     caughtCount:0, earnedCatchPts:0, aimIdx:-1, winFlag:false,
@@ -980,14 +1088,368 @@
     $('joy').classList.add('hidden');
   }
 
-  // ---------- 坂道レース＆500mタイムアタック 更新 ----------
+  // ---------- 坂道チェイス（チーズ逃走＆ハンター追跡＋丸太ジャンプ物理） ----------
+  function computeChaseCheeseAI(c){
+    let steer = 0, pushY = 0.5;
+    const look = st.course === 'hurdle' ? 24 : 13;
+    for(const o of track.obstacles){
+      const ah = o.s - c.s;
+      if(ah < 0.2 || ah > look) continue;
+      if(o.kind === 'log' || o.kind === 'mound'){
+        // 近くにハンターがいる時は丸太ジャンプを狙う
+        let closeH = false;
+        for(let i=0;i<st.chaseHunterN;i++){
+          const h = hunters[i];
+          if(h.active && Math.abs(c.s - h.s) < 6 && Math.abs(c.x - h.x) < 3.5){ closeH = true; break; }
+        }
+        if(closeH && Math.abs(c.x - o.x) < o.hw + 1.5){
+          steer += clamp((o.x - c.x) * 0.6, -0.8, 0.8);
+          pushY = 0.9;
+        }
+        continue;
+      }
+      const margin = o.hw + (o.kind === 'wall' ? 1.3 : 0.95);
+      if(Math.abs(c.x - o.x) < margin){
+        const dir = o.kind === 'wall' ? (o.x < 0 ? 1 : -1) : (c.x < o.x ? -1 : 1);
+        steer += dir * (1 - ah / look) * (o.kind === 'wall' ? 3.4 : 2.3);
+      }
+    }
+    // 追ってくる一番近いハンターから横へ逃げる
+    let nearD = 999, nearX = 0;
+    for(let i=0;i<st.chaseHunterN;i++){
+      const h = hunters[i]; if(!h.active) continue;
+      const ds = c.s - h.s;
+      if(ds > -1.5 && ds < 11){
+        const d = Math.hypot(ds, c.x - h.x);
+        if(d < nearD){ nearD = d; nearX = h.x; }
+      }
+    }
+    if(nearD < 8.5){
+      let dir = c.x >= nearX ? 1 : -1;
+      if(c.x > track.halfW - 2.0) dir = -1;
+      if(c.x < -track.halfW + 2.0) dir = 1;
+      steer += dir * (1 - nearD / 8.5) * 1.65;
+      pushY = 0.85;
+    }
+    steer += Math.sin(st.time * 1.15 + track.seed) * 0.18;
+    if(c.x > track.halfW - 1.5) steer -= 1.3;
+    if(c.x < -track.halfW + 1.5) steer += 1.3;
+    return { x:clamp(steer, -1, 1), y:pushY };
+  }
+
+  function triggerChaseDive(h, cheese){
+    h.state = 'dive'; h.stateT = 0; h.canCatch = true;
+    const isHurdle = st.course === 'hurdle';
+    const boostFwd = isHurdle ? Math.max(8, st.targetSpeed * 0.25) : 7.5;
+    h.v = Math.max(h.v, st.targetSpeed * st.chaseHSpd) + boostFwd;
+    // プレイヤーダイブ時は近くのチーズ方向へ少しホーミング補正
+    const ds = cheese.s - h.s;
+    if(h.isPlayer && ds > -1 && ds < 6.8 && Math.abs(cheese.x - h.x) < 3.6){
+      h.vx = clamp((cheese.x - h.x) * 3.2, -st.latMax, st.latMax);
+    } else if(!h.isPlayer){
+      h.vx = clamp((cheese.x + cheese.vx * 0.28 - h.x) * 2.8, -st.latMax * 0.9, st.latMax * 0.9);
+    }
+    h.vy = 4.6;
+    if(h.isPlayer) Sound.dive();
+  }
+
+  function endChase(outcomeCode, catcherLabel){
+    if(st.phase !== 'play') return;
+    st.chaseOutcome = outcomeCode;
+    st.chaseCatcher = catcherLabel || '';
+    st.phase = 'endwait'; st.endT = 0; endJoy();
+    const won = (st.chaseRole === 'cheese' && outcomeCode === 'cheese_goal')
+             || (st.chaseRole === 'hunter' && outcomeCode === 'hunter_win');
+    if(won) Sound.win(); else Sound.lose();
+  }
+
+  function stepChase(dt){
+    if(st.phase === 'play') st.time += dt;
+    const c = racers[0];
+    const radius = 0.42;
+    const xlim = track.halfW - 0.55;
+    const isHurdle = st.course === 'hurdle';
+
+    if(c.launchCool > 0) c.launchCool = Math.max(0, c.launchCool - dt);
+
+    // --- チーズの物理更新（丸太ジャンプ＆空中＆バウンド＆傾き） ---
+    if(c.heldBy){
+      const h = c.heldBy;
+      c.x = h.x + Math.sin(h.yaw) * 0.45;
+      c.s = h.s + Math.cos(h.yaw) * 0.45;
+      c.y = h.y + 0.95;
+      c.v = 0; c.vx = 0; c.vy = 0;
+    } else {
+      if(st.phase === 'play'){
+        const ctrl = c.isPlayer ? getMoveInput() : computeChaseCheeseAI(c);
+        const airK = c.grounded ? 1.0 : 0.48;
+        const latAcc = Math.max(46, st.latMax * 4.4);
+        c.vx += clamp(ctrl.x * st.latMax - c.vx, -latAcc * airK * dt, latAcc * airK * dt);
+
+        const braking = ctrl.y < -0.15;
+        let desiredV = st.targetSpeed * (c.isPlayer ? 1.0 : 0.95);
+        if(ctrl.y > 0) desiredV *= (1 + 0.16 * ctrl.y);
+
+        if(braking){
+          const br = clamp(-ctrl.y, 0, 1);
+          const dec = Math.max(22, st.targetSpeed * 2.1) * br * (c.grounded ? 1 : 0.4);
+          c.v = Math.max(0, c.v - dec * dt);
+          if(c.v < 0.25 && br >= 0.7) c.v = 0;
+        } else {
+          c.v += clamp(desiredV - c.v, -12 * dt, 13 * dt);
+        }
+        if(c.grounded) c.vx -= c.tilt * 2.2 * dt;
+      } else {
+        c.v = Math.max(0, c.v - 16 * dt);
+        c.vx *= Math.max(0, 1 - 6 * dt);
+      }
+
+      c.s += c.v * dt;
+      c.x += c.vx * dt;
+
+      // 重力＆高さ更新
+      const gAcc = isHurdle ? 34 : 20;
+      c.vy -= gAcc * dt;
+      c.y += c.vy * dt;
+
+      // 横柵
+      if(c.x < -xlim){ c.x = -xlim; c.vx = Math.max(0, c.vx); c.tiltV -= 4; }
+      if(c.x >  xlim){ c.x =  xlim; c.vx = Math.min(0, c.vx); c.tiltV += 4; }
+
+      // 障害物＆丸太ジャンプ物理
+      if(st.phase === 'play'){
+        const baseY = elevAt(c.s);
+        for(const o of track.obstacles){
+          if(Math.abs(o.s - c.s) > o.hs + 1.6) continue;
+          const dx = c.x - o.x, ds = c.s - o.s;
+          const penX = (o.hw + radius) - Math.abs(dx);
+          const penS = (o.hs + radius) - Math.abs(ds);
+          if(penX <= 0 || penS <= 0) continue;
+
+          if(o.kind === 'log'){
+            // 丸太に乗ったら宙に大きく浮く！
+            const hAbove = c.y - radius - baseY;
+            if(hAbove < o.r * 2.1 && c.launchCool <= 0){
+              const spdFactor = clamp(c.v / 16, 0.75, 1.55);
+              c.y = Math.max(c.y, baseY + o.r * 1.9 + radius);
+              c.vy = Math.max(c.vy, 9.6 * spdFactor);
+              c.grounded = false;
+              c.launchCool = 0.28;
+              c.tiltV += (Math.random() - 0.5) * 9;
+              emitFx(c.x, c.y - 0.2, -c.s, c.skin, 12);
+              if(c.isPlayer){ Sound.launch(); toast('LOG JUMP!! 宙に浮いた！', 'ok'); }
+            }
+          } else if(o.kind === 'mound'){
+            // 草コブでフワッと小ジャンプ
+            const hAbove = c.y - radius - baseY;
+            if(hAbove < o.h + 0.3 && c.launchCool <= 0){
+              c.y = Math.max(c.y, baseY + o.h + radius);
+              c.vy = Math.max(c.vy, 6.2 * clamp(c.v / 16, 0.7, 1.4));
+              c.grounded = false;
+              c.launchCool = 0.3;
+              c.tiltV += (Math.random() - 0.5) * 5;
+              emitFx(c.x, c.y - 0.2, -c.s, c.skin, 6);
+              if(c.isPlayer) Sound.launch();
+            }
+          } else {
+            // 岩・木箱・ハードル壁（丸太ジャンプで頭上を越えられる！）
+            const obTop = baseY + (o.kind === 'wall' ? 3.2 : (o.kind === 'box' ? 1.2 : o.r * 1.45));
+            if(c.y - radius > obTop - 0.15){
+              // 上に乗って跳ねる
+              c.y = obTop + radius;
+              if(c.vy < 0) c.vy = Math.abs(c.vy) * 0.45 + 2.5;
+              c.grounded = false;
+            } else {
+              if(penS < penX){
+                c.s += ds >= 0 ? penS : -penS;
+                if(ds < 0){
+                  c.v = o.kind === 'wall' ? -2.0 : Math.max(2, c.v * 0.42);
+                  if(!isHurdle) c.vy = Math.max(c.vy, 3.8);
+                  c.grounded = false;
+                }
+              } else {
+                c.x += dx >= 0 ? penX : -penX;
+                c.vx = (dx >= 0 ? 1 : -1) * Math.max(3.5, Math.abs(c.vx) * 0.6);
+              }
+              c.tiltV += (Math.random() - 0.5) * 11;
+              emitFx(c.x, c.y, -c.s, c.skin, 8);
+              if(c.isPlayer) Sound.bump();
+            }
+          }
+        }
+      }
+
+      // 路面とのバウンド判定（チェイスは物理バウンドあり！）
+      const gy = elevAt(c.s) + radius;
+      if(c.y <= gy){
+        const slopeVy = -SLOPE_GRADE * c.v;
+        const impact = slopeVy - c.vy;
+        c.y = gy;
+        if(!isHurdle && impact > 2.6){
+          c.vy = slopeVy + impact * 0.38;
+          c.grounded = false;
+          c.tiltV += (Math.random() - 0.5) * impact * 1.1;
+          emitFx(c.x, c.y - 0.2, -c.s, c.skin, 5);
+          if(c.isPlayer) Sound.bounce(impact);
+        } else {
+          c.vy = slopeVy;
+          c.grounded = true;
+        }
+      } else if(c.y > gy + 0.08){
+        c.grounded = false;
+      }
+
+      // チーズの傾きバネ
+      c.tiltV += (-28 * c.tilt - 4.2 * c.tiltV) * dt;
+      c.tilt = clamp(c.tilt + c.tiltV * dt, -0.58, 0.58);
+      c.rot = (c.rot + c.v / radius * dt) % TAU;
+
+      if(st.phase === 'play'){
+        st.chaseMaxDist = Math.min(st.goal, Math.max(st.chaseMaxDist, c.s));
+        if(c.s >= st.goal){
+          c.s = st.goal;
+          st.chaseMaxDist = st.goal;
+          emitFx(c.x, c.y, -c.s, c.skin, 26);
+          endChase('cheese_goal', '');
+        }
+      }
+    }
+
+    // --- 追っ手ハンター更新（ダイブ・転がり・起き上がり） ---
+    const cheeseAirH = c.y - radius - elevAt(c.s);
+    const catchableHeight = cheeseAirH < 1.15; // 丸太ジャンプで高く浮いている間は飛び越せる！
+
+    for(let i=0;i<st.chaseHunterN;i++){
+      const h = hunters[i]; if(!h.active) continue;
+      h.cool = Math.max(0, h.cool - dt);
+      const behind = c.s - h.s;
+
+      if(h.state === 'wait'){
+        h.stateT += dt;
+        h.y = elevAt(h.s);
+        if(h.stateT >= (h.isPlayer ? 0.45 : 0.9)){ h.state = 'run'; h.stateT = 0; }
+      } else if(h.state === 'run'){
+        if(h.isPlayer && st.phase === 'play'){
+          const inp = getMoveInput();
+          let tgtV = (st.targetSpeed + 1.2) * st.chaseHSpd;
+          if(inp.y > 0) tgtV += inp.y * Math.max(2.6, st.targetSpeed * 0.14);
+          else if(inp.y < 0) tgtV = Math.max(0, tgtV + inp.y * Math.max(10, st.targetSpeed * 0.55));
+          if(behind > 16) tgtV += Math.min(5.0, (behind - 16) * 0.22);
+          h.v += clamp(tgtV - h.v, -22 * dt, 20 * dt);
+          h.vx += clamp(inp.x * st.latMax - h.vx, -65 * dt, 65 * dt);
+          if(st.diveReq && h.cool <= 0){ st.diveReq = false; triggerChaseDive(h, c); }
+          else st.diveReq = false;
+        } else if(st.phase === 'play'){
+          let tgtV = (Math.max(c.v, st.targetSpeed * 0.72) + 1.15 + h.vary) * st.chaseHSpd;
+          if(behind > 10) tgtV += 4.0 * st.chaseHSpd;
+          if(behind < 0.6) tgtV = Math.min(tgtV, Math.max(c.v, 5));
+          h.v += clamp(tgtV - h.v, -14 * dt, 13 * dt);
+          const wantX = c.x + h.offX * clamp((behind - 2) / 9, 0, 1);
+          const maxLat = Math.max(6.5, st.latMax * 0.72);
+          h.vx += clamp(clamp((wantX - h.x) * 3.2, -maxLat, maxLat) - h.vx, -36 * dt, 36 * dt);
+          // 接近したらダイブ！
+          if(h.cool <= 0 && behind > -0.4 && behind < (isHurdle ? 2.6 : 3.6) && Math.abs(c.x - h.x) < 2.2 && catchableHeight){
+            triggerChaseDive(h, c);
+          }
+        } else {
+          h.v = Math.max(0, h.v - 14 * dt);
+          h.vx *= Math.max(0, 1 - 6 * dt);
+        }
+
+        h.s += h.v * dt;
+        h.x = clamp(h.x + h.vx * dt, -track.halfW + 0.6, track.halfW - 0.6);
+        h.y = elevAt(h.s);
+        h.yaw = Math.atan2(h.vx, Math.max(h.v, 1.5)) * 0.75;
+        h.spd = Math.hypot(h.v, h.vx);
+        h.phase += clamp(h.v * 0.75, 1.5, 6.5) * dt;
+
+        // ハードル壁コース高速時は近接タッチでも捕獲
+        if(isHurdle && st.phase === 'play' && h.cool <= 0 && catchableHeight && Math.abs(c.s - h.s) < 1.35 && Math.abs(c.x - h.x) < 1.05){
+          c.heldBy = h;
+          endChase(h.isPlayer ? 'hunter_win' : 'caught', h.label);
+        }
+      } else if(h.state === 'dive'){
+        h.stateT += dt;
+        h.s += h.v * dt;
+        h.x = clamp(h.x + h.vx * dt, -track.halfW + 0.6, track.halfW - 0.6);
+        h.vy -= 22 * dt;
+        h.y += h.vy * dt;
+        h.yaw = Math.atan2(h.vx, Math.max(h.v, 1.5)) * 0.5;
+
+        // ダイブ中の捕獲判定（丸太ジャンプで上にいれば回避可能！）
+        if(st.phase === 'play' && h.canCatch && h.stateT < 0.68){
+          const d3 = Math.hypot(c.x - h.x, (c.y - (h.y + 0.55)), c.s - (h.s + 0.55));
+          const reach = h.isPlayer ? 1.48 : 1.24;
+          if(d3 < reach){
+            c.heldBy = h;
+            h.v *= 0.3; h.vx = 0;
+            emitFx(c.x, c.y, -c.s, c.skin, 18);
+            endChase(h.isPlayer ? 'hunter_win' : 'caught', h.label);
+          }
+        }
+
+        const gy = elevAt(h.s);
+        if(h.y <= gy && h.stateT > 0.14){
+          h.y = gy; h.vy = 0;
+          if(c.heldBy === h){
+            h.state = 'run'; h.v = 0;
+          } else {
+            h.state = 'tumble'; h.stateT = 0; h.tumbleRot = 0; h.canCatch = false;
+            h.v = Math.max(5, h.v * 0.65);
+          }
+        }
+      } else if(h.state === 'tumble'){
+        // ダイブ失敗後に坂道をゴロゴロ転がる演出
+        h.stateT += dt;
+        h.v = Math.max(1.5, h.v - 8.5 * dt);
+        h.s += h.v * dt;
+        h.x = clamp(h.x + h.vx * 0.25 * dt, -track.halfW + 0.6, track.halfW - 0.6);
+        h.y = elevAt(h.s);
+        h.tumbleRot += (6.5 + h.v * 0.35) * dt;
+        if(h.stateT >= (h.isPlayer ? 0.72 : 1.05)){
+          h.state = 'getup'; h.stateT = 0; h.vx = 0;
+        }
+      } else if(h.state === 'getup'){
+        h.stateT += dt;
+        h.v += (4 - h.v) * Math.min(1, 5 * dt);
+        h.s += h.v * dt;
+        h.y = elevAt(h.s);
+        if(h.stateT >= 0.38){
+          h.state = 'run'; h.stateT = 0; h.cool = h.isPlayer ? 0.45 : 0.95;
+        }
+      }
+
+      // 引き離されたAIハンターを少し後ろに再配置
+      if(st.phase === 'play' && !h.isPlayer && c.s - h.s > 28 && c.heldBy !== h){
+        h.s = c.s - 18 - Math.random() * 5;
+        h.x = clamp(c.x + (Math.random() * 2 - 1) * track.halfW * 0.6, -track.halfW + 0.8, track.halfW - 0.8);
+        h.y = elevAt(h.s); h.v = Math.max(c.v, 8); h.vx = 0; h.state = 'run'; h.cool = 0.5;
+      }
+      // プレイヤーハンターが大きく離されたらワープ救済
+      if(st.phase === 'play' && h.isPlayer && c.s - h.s > 42 && h.state === 'run'){
+        h.s = c.s - 22; h.x = clamp(c.x, -track.halfW + 1, track.halfW - 1); h.y = elevAt(h.s); h.v = Math.max(h.v, c.v);
+      }
+    }
+
+    // ハンター同士の軽い押し合い
+    for(let i=0;i<st.chaseHunterN;i++) for(let j=i+1;j<st.chaseHunterN;j++){
+      const a = hunters[i], b = hunters[j];
+      if(!a.active || !b.active || a.state !== 'run' || b.state !== 'run') continue;
+      if(Math.abs(a.s - b.s) < 0.85 && Math.abs(a.x - b.x) < 0.72){
+        const push = (0.72 - Math.abs(a.x - b.x)) * 0.5 * (a.x >= b.x ? 1 : -1);
+        a.x = clamp(a.x + push, -track.halfW + 0.6, track.halfW - 0.6);
+        b.x = clamp(b.x - push, -track.halfW + 0.6, track.halfW - 0.6);
+      }
+    }
+  }
+
+  // ---------- 坂道レース＆500mタイムアタック 更新（跳ねない＆即落下） ----------
   function computeRaceAI(c){
     const diff = st.cpu;
     const isWeak = diff === 'weak', isStrong = diff === 'strong';
     let steer = 0;
     let pushY = isStrong ? 0.95 : isWeak ? 0.25 : (0.45 + 0.35 * c.aiPace);
 
-    // 谷＆くねくね橋
     for(const sec of track.sections){
       if(sec.type === 'valley' && c.s + 13 >= sec.s0 - 2 && c.s <= sec.s1 + 2){
         const vFalls = c.fallCounts[sec.key] || 0;
@@ -1026,7 +1488,6 @@
       }
     }
 
-    // 障害物回避
     const lookOb = (st.course === 'hurdle' || st.course === 'slalom') ? 22 : (isStrong ? 15 : 11);
     for(const o of track.obstacles){
       const ah = o.s - c.s;
@@ -1038,7 +1499,6 @@
       }
     }
 
-    // ブースト狙い（弱以外）
     if(!isWeak){
       for(const b of track.boosts){
         const ah = b.s - c.s;
@@ -1096,7 +1556,6 @@
       c.s += c.v * dt;
       c.x += c.vx * dt;
 
-      // 強いCPUは穴・橋の外に絶対に落ちない
       if(isStrongAI && st.phase === 'play' && !c.finished && !trackSurfaceAt(c.x, c.s).solid){
         let rescued = false;
         for(const b of track.bridges){
@@ -1114,11 +1573,9 @@
         }
       }
 
-      // 横の柵制限
       if(c.x < -xlim){ c.x = -xlim; c.vx = Math.max(0, c.vx); }
       if(c.x >  xlim){ c.x =  xlim; c.vx = Math.min(0, c.vx); }
 
-      // 障害物衝突（跳ねない）
       if(st.phase === 'play' && !c.finished){
         for(const o of track.obstacles){
           if(Math.abs(o.s - c.s) > o.hs + 1.5) continue;
@@ -1128,7 +1585,7 @@
           if(penX > 0 && penS > 0){
             if(penS < penX){
               c.s += ds >= 0 ? penS : -penS;
-              if(ds < 0){ c.v = Math.min(c.v, 2.5); }
+              if(ds < 0) c.v = Math.min(c.v, 2.5);
             } else {
               c.x += dx >= 0 ? penX : -penX;
               c.vx = (dx >= 0 ? 1 : -1) * Math.max(2, Math.abs(c.vx) * 0.4);
@@ -1139,7 +1596,7 @@
         }
       }
 
-      // 地面＆空間即落下判定（レースは一切跳ねない）
+      // レースは一切跳ねず、空間があれば即落下
       const sf = trackSurfaceAt(c.x, c.s);
       const gy = sf.y + radius;
       if(!sf.solid){
@@ -1156,14 +1613,12 @@
           c.vy -= 75 * dt;
           c.y += c.vy * dt;
         } else {
-          // 跳ねずに路面へピタッと追従
           c.y = gy;
           c.vy = -SLOPE_GRADE * c.v;
           c.grounded = true;
         }
       }
 
-      // ブースト踏破判定
       if(st.phase === 'play' && !c.finished && c.grounded && c.boostCool <= 0){
         for(const b of track.boosts){
           if(Math.abs(c.x - b.x) <= b.w * 0.5 + radius && Math.abs(c.s - b.s) <= b.len * 0.5 + radius){
@@ -1176,7 +1631,6 @@
         }
       }
 
-      // 落下リスポーン（大きく後ろへ戻す）
       if(st.phase === 'play' && !c.finished && c.y < elevAt(c.s) - 3.6){
         const sfNow = trackSurfaceAt(c.x, c.s);
         if(sfNow.key) c.fallCounts[sfNow.key] = (c.fallCounts[sfNow.key] || 0) + 1;
@@ -1188,7 +1642,6 @@
 
       c.rot = (c.rot + c.v / radius * dt) % TAU;
 
-      // ゴール判定
       if(st.phase === 'play' && !c.finished && c.s >= st.goal){
         c.finished = true; c.finishTime = st.time;
         if(!st.raceOrder.includes(c.idx)) st.raceOrder.push(c.idx);
@@ -1197,7 +1650,6 @@
       }
     }
 
-    // チーズ同士の押し合い
     if(st.mode === 'race' && st.phase === 'play'){
       const minD = radius * 2.15;
       for(let i=0;i<st.racerN;i++) for(let j=i+1;j<st.racerN;j++){
@@ -1211,13 +1663,12 @@
       }
     }
 
-    // 終了判定
     if(st.phase === 'play'){
       const me = racers[0];
       if(st.mode === 'ta500'){
         if(me.finished){ st.phase = 'endwait'; st.endT = 0; endJoy(); }
       } else {
-        if(me.finished){ st.finishWait += dt; }
+        if(me.finished) st.finishWait += dt;
         if(me.finished && (st.finishWait >= 1.1 || st.raceOrder.length >= st.racerN)){
           st.phase = 'endwait'; st.endT = 0.25; endJoy();
         }
@@ -1291,7 +1742,6 @@
   }
 
   function pickSmartCheeseEscapeDir(c){
-    // 12方向を評価して「ハンターから離れる・視線が切れる壁裏・壁に詰まらない」最適方向を選ぶ
     let bestScore = -1e9, bestX = c.aiDirX, bestZ = c.aiDirZ;
     let minH = 999;
     for(let j=0;j<st.tagTeam;j++){
@@ -1300,7 +1750,6 @@
     }
 
     for(const [dx, dz] of DIRS_12){
-      // 3.5m先と7.0m先に壁があるかチェック
       const probe = { x:c.x + dx * 3.4, z:c.z + dz * 3.4 };
       const bx = probe.x, bz = probe.z;
       pushOutArenaWalls(probe, 0.5);
@@ -1313,11 +1762,9 @@
       const farBlock = Math.hypot(pFar.x - fx0, pFar.z - fz0);
 
       let score = -wallBlock * 6 - farBlock * 1.6;
-      // 端や隅に追い込まれないよう中央寄りバイアスを少し加える
       const edgeDist = ARENA_HALF - Math.max(Math.abs(pFar.x), Math.abs(pFar.z));
       if(edgeDist < 4.5) score -= (4.5 - edgeDist) * 2.2;
 
-      // 全ハンターとの距離＆視線切れ（壁裏に隠れる）を強く評価
       let hiddenFromAll = true;
       for(let j=0;j<st.tagTeam;j++){
         const h = hunters[j];
@@ -1331,8 +1778,7 @@
           if(dNow < 18) score -= 5.5 * w * 6;
         }
       }
-      if(hiddenFromAll && minH < 24) score += 9.5; // 壁裏に隠れられるなら大幅加点
-      // 今の進行方向を少し維持してガタつきを抑える
+      if(hiddenFromAll && minH < 24) score += 9.5;
       score += (dx * c.aiDirX + dz * c.aiDirZ) * 1.4;
 
       if(score > bestScore){ bestScore = score; bestX = dx; bestZ = dz; }
@@ -1357,7 +1803,6 @@
     const fwdX = Math.sin(st.myYaw), fwdZ = Math.cos(st.myYaw);
     const rightX = -Math.cos(st.myYaw), rightZ = Math.sin(st.myYaw);
 
-    // ハンター（人間）更新
     for(let i=0;i<st.tagTeam;i++){
       const h = hunters[i];
       h.cool = Math.max(0, h.cool - dt);
@@ -1405,7 +1850,6 @@
       h.phase += (moved > 0.3 ? moved * 1.4 : 0) * dt;
     }
 
-    // チーズ更新（デフォルトで強いスマート逃走AI＆プレイヤーバック移動）
     for(let i=0;i<st.tagTeam;i++){
       const c = racers[i]; if(c.caught) continue;
       let mvX = 0, mvZ = 0, spd = 8.6;
@@ -1418,7 +1862,6 @@
         spd = 9.0;
         c.yaw = st.myYaw;
       } else {
-        // 一番近いハンターと視線状況を確認
         let nearD = 999, seen = false;
         for(let j=0;j<st.tagTeam;j++){
           const h = hunters[j], d = Math.hypot(h.x - c.x, h.z - c.z);
@@ -1432,7 +1875,6 @@
           c.stuckT = 0;
         }
         mvX = c.aiDirX; mvZ = c.aiDirZ;
-        // デフォで強く！見られている・近距離のときは緊急スプリントで角へ逃げ込む
         const baseAI = st.cpu === 'strong' ? 9.15 : st.cpu === 'weak' ? 7.6 : 8.55;
         const panicBoost = (seen && nearD < 13) ? 1.07 : 1.0;
         spd = baseAI * panicBoost;
@@ -1461,13 +1903,13 @@
     if(st.phase === 'menu') return;
 
     if(st.mode === 'tag'){
-      // 進行メーターを時間＆捕獲メーターとして使用
       const pct = clamp(st.tagLeft / Math.max(1, st.tagLimit), 0, 1) * 100;
       $('progLeft').textContent = 'TIME';
       $('progPct').textContent = `残り ${Math.ceil(st.tagLeft)}秒`;
       $('progRight').textContent = `捕獲 ${st.caughtCount}/${st.tagTeam}`;
       $('progFill').style.width = pct.toFixed(1) + '%';
       for(const p of progPins) p.classList.add('hidden');
+      hunterPin.classList.add('hidden');
 
       const hk = `tag:${Math.ceil(st.tagLeft)}:${st.caughtCount}:${st.earnedCatchPts}:${st.aimIdx>=0?1:0}:${st.ptrLocked?1:0}`;
       if(hk !== st.hudKey){
@@ -1477,11 +1919,10 @@
           ? `ハンター ${st.tagTeam}vs${st.tagTeam} / 捕獲 ${st.caughtCount}/${st.tagTeam} (+${st.earnedCatchPts}pt)${st.aimIdx>=0?'【Spaceで捕獲!】':''}`
           : `チーズ逃走 ${st.tagTeam}vs${st.tagTeam} / 残り味方 ${st.tagTeam - st.caughtCount}人`;
         $('fpsHint').textContent = st.ptrLocked
-          ? (st.tagRole === 'hunter' ? 'マウス:360度視点 / WASD:移動 / Space:照準捕獲(+1pt) / Esc:カーソル解除' : 'マウス:360度視点 / WASD:移動(Sでバック) / Esc:カーソル解除')
+          ? (st.tagRole === 'hunter' ? 'マウス:360度視点 / WASD:移動 / Space:照準捕獲(+1pt) / Esc:解除' : 'マウス:360度視点 / WASD:移動(Sでバック) / Esc:解除')
           : '画面クリックでマウス視点回転（ドラッグ・右半分スワイプでも回転できます）';
       }
 
-      // アリーナミニマップ
       if(mmCv.width !== 120 || mmCv.height !== 120){ mmCv.width = 120; mmCv.height = 120; mmCv.style.width = '120px'; mmCv.style.height = '120px'; }
       const W = 120, pad = 6, span = W - pad * 2;
       const toM = v => pad + ((v + ARENA_HALF) / (ARENA_HALF * 2)) * span;
@@ -1523,45 +1964,79 @@
       return;
     }
 
-    // レース＆500mタイムアタックの進行メーター
-    const me = racers[0];
-    const pct = clamp(me.s / Math.max(1, st.goal), 0, 1) * 100;
+    // 坂道チェイス／レース／500mタイム 共通進行メーター
+    const c0 = racers[0];
+    const focusS = (st.mode === 'chase' && st.chaseRole === 'hunter') ? hunters[0].s : c0.s;
+    const pct = clamp(focusS / Math.max(1, st.goal), 0, 1) * 100;
     $('progLeft').textContent = 'START';
     $('progPct').textContent = `${Math.floor(pct)}%`;
     $('progRight').textContent = `${st.goal}m`;
     $('progFill').style.width = pct.toFixed(1) + '%';
+
     for(let i=0;i<MAX_ENT;i++){
       const el = progPins[i];
       el.classList.toggle('hidden', i >= st.racerN);
       if(i >= st.racerN) continue;
       el.style.left = (clamp(racers[i].s / st.goal, 0, 1) * 100).toFixed(2) + '%';
-      el.classList.toggle('me', i === 0);
+      el.classList.toggle('me', i === 0 && !(st.mode === 'chase' && st.chaseRole === 'hunter'));
     }
 
-    if(st.mode === 'ta500'){
-      const rem = Math.max(0, Math.ceil(st.goal - me.s));
-      const hk = `ta:${rem}:${Math.floor(st.time * 10)}`;
-      if(hk !== st.hudKey){
-        st.hudKey = hk;
-        $('hudMain').textContent = `${st.time.toFixed(2)} 秒`;
-        $('hudSub').textContent = `500mタイムアタック / 残り ${rem}m`;
+    if(st.mode === 'chase'){
+      let leadH = hunters[0];
+      if(st.chaseRole === 'cheese'){
+        for(let i=1;i<st.chaseHunterN;i++) if(hunters[i].active && hunters[i].s > leadH.s) leadH = hunters[i];
+      }
+      hunterPin.classList.remove('hidden');
+      hunterPin.style.left = (clamp(leadH.s / st.goal, 0, 1) * 100).toFixed(2) + '%';
+      hunterPin.style.background = st.chaseRole === 'hunter' ? '#38bdf8' : '#fb7185';
+      hunterPin.classList.toggle('me', st.chaseRole === 'hunter');
+
+      if(st.chaseRole === 'hunter'){
+        const gap = Math.max(0, Math.round(c0.s - hunters[0].s));
+        const hk = `chh:${gap}:${Math.floor(c0.s)}`;
+        if(hk !== st.hudKey){
+          st.hudKey = hk;
+          $('hudMain').textContent = `チーズまで ${gap} m`;
+          $('hudSub').textContent = `坂道チェイス（ハンター） / チーズ ${Math.floor(c0.s)}/${st.goal}m`;
+        }
+        $('actionBtn').classList.toggle('disabled', !(st.phase === 'play' && hunters[0].state === 'run' && hunters[0].cool <= 0));
+      } else {
+        const d = Math.min(st.goal, Math.max(0, Math.floor(st.chaseMaxDist)));
+        const air = c0.y - 0.42 - elevAt(c0.s) > 0.6;
+        const hk = `chc:${d}:${air?1:0}`;
+        if(hk !== st.hudKey){
+          st.hudKey = hk;
+          $('hudMain').textContent = `${d} / ${st.goal} m`;
+          $('hudSub').textContent = `${COURSES[st.course].name} / 追っ手 ${st.chaseHunterN}人${air ? '【ジャンプ中!】' : ''}`;
+        }
       }
     } else {
-      const stand = getStandings();
-      const rk = stand.findIndex(c => c.idx === 0) + 1;
-      const rem = Math.max(0, Math.ceil(st.goal - me.s));
-      const hk = `rc:${rk}:${rem}:${Math.floor(st.time * 2)}`;
-      if(hk !== st.hudKey){
-        st.hudKey = hk;
-        $('hudMain').textContent = `${rk}位 / ${st.racerN}（残り ${rem}m）`;
-        $('hudSub').textContent = `${COURSES[st.course].name}${st.isPointRace ? ` (1位 +${calcRaceReward(st.goal)}pt)` : ''} / ${st.time.toFixed(1)}秒`;
+      hunterPin.classList.add('hidden');
+      if(st.mode === 'ta500'){
+        const rem = Math.max(0, Math.ceil(st.goal - c0.s));
+        const hk = `ta:${rem}:${Math.floor(st.time * 10)}`;
+        if(hk !== st.hudKey){
+          st.hudKey = hk;
+          $('hudMain').textContent = `${st.time.toFixed(2)} 秒`;
+          $('hudSub').textContent = `500mタイムアタック / 残り ${rem}m`;
+        }
+      } else {
+        const stand = getStandings();
+        const rk = stand.findIndex(c => c.idx === 0) + 1;
+        const rem = Math.max(0, Math.ceil(st.goal - c0.s));
+        const hk = `rc:${rk}:${rem}:${Math.floor(st.time * 2)}`;
+        if(hk !== st.hudKey){
+          st.hudKey = hk;
+          $('hudMain').textContent = `${rk}位 / ${st.racerN}（残り ${rem}m）`;
+          $('hudSub').textContent = `${COURSES[st.course].name}${st.isPointRace ? ` (1位 +${calcRaceReward(st.goal)}pt)` : ''} / ${st.time.toFixed(1)}秒`;
+        }
       }
     }
 
     // 坂道ミニマップ
     if(mmCv.width !== 90 || mmCv.height !== 170){ mmCv.width = 90; mmCv.height = 170; mmCv.style.width = '90px'; mmCv.style.height = '170px'; }
     const W = 90, H = 170, pad = 8, iw = W - pad * 2;
-    const sMin = me.s - 18, sMax = me.s + 115, sSpan = sMax - sMin;
+    const sMin = focusS - 22, sMax = focusS + 105, sSpan = sMax - sMin;
     const toX = x => pad + ((x + track.halfW) / (track.halfW * 2)) * iw;
     const toY = s => H - ((s - sMin) / sSpan) * H;
     mmCtx.clearRect(0, 0, W, H);
@@ -1598,16 +2073,24 @@
     for(const o of track.obstacles){
       if(o.s < sMin || o.s > sMax) continue;
       const x1 = toX(o.x - o.hw), x2 = toX(o.x + o.hw), y = toY(o.s);
-      mmCtx.fillStyle = o.kind === 'wall' ? '#f97316' : 'rgba(255,255,255,.45)';
+      mmCtx.fillStyle = o.kind === 'wall' ? '#f97316' : o.kind === 'log' ? '#a16207' : 'rgba(255,255,255,.45)';
       mmCtx.fillRect(x1, y - 2, Math.max(3, x2 - x1), 4);
     }
     if(st.goal >= sMin && st.goal <= sMax){
       const gy = toY(st.goal);
       mmCtx.fillStyle = '#fff'; mmCtx.fillRect(pad, gy - 2, iw, 4);
     }
+    if(st.mode === 'chase'){
+      for(let i=0;i<st.chaseHunterN;i++){
+        const h = hunters[i]; if(!h.active || h.s < sMin || h.s > sMax) continue;
+        mmCtx.beginPath(); mmCtx.arc(toX(h.x), clamp(toY(h.s), 4, H - 4), h.isPlayer ? 4.8 : 2.8, 0, TAU);
+        mmCtx.fillStyle = h.isPlayer ? '#38bdf8' : '#fb7185'; mmCtx.fill();
+        if(h.isPlayer){ mmCtx.lineWidth = 1.6; mmCtx.strokeStyle = '#fff'; mmCtx.stroke(); }
+      }
+    }
     for(let i = st.racerN - 1; i >= 0; i--){
-      const c = racers[i], isMe = i === 0;
-      mmCtx.beginPath(); mmCtx.arc(toX(c.x), clamp(toY(c.s), 5, H - 5), isMe ? 5 : 3.5, 0, TAU);
+      const c = racers[i], isMe = i === 0 && !(st.mode === 'chase' && st.chaseRole === 'hunter');
+      mmCtx.beginPath(); mmCtx.arc(toX(c.x), clamp(toY(c.s), 5, H - 5), isMe ? 5 : 3.6, 0, TAU);
       mmCtx.fillStyle = c.color; mmCtx.fill();
       mmCtx.lineWidth = isMe ? 2 : 1; mmCtx.strokeStyle = isMe ? '#fff' : '#000'; mmCtx.stroke();
     }
@@ -1631,13 +2114,16 @@
         v.root.rotation.set(0, c.yaw, 0);
         v.spin.rotation.x = c.rot;
       }
-      for(let i=0;i<MAX_ENT;i++){
+      for(let i=0;i<MAX_HUNTERS;i++){
         const h = hunters[i], v = h.visual;
         const hideSelf = (st.phase !== 'menu' && st.tagRole === 'hunter' && i === 0);
         v.root.visible = i < st.tagTeam && !hideSelf;
+        v.marker.visible = false;
         if(!v.root.visible) continue;
         v.root.position.set(h.x, 0, h.z);
         v.root.rotation.set(0, h.yaw, 0);
+        v.bodyGrp.position.set(0, 0, 0);
+        v.bodyGrp.rotation.set(0, 0, 0);
         const sw = h.spd > 0.3 ? Math.sin(h.phase) * 0.72 : 0;
         v.armL.rotation.x = sw; v.armR.rotation.x = -sw;
         v.legL.rotation.x = -sw * 0.9; v.legR.rotation.x = sw * 0.9;
@@ -1664,36 +2150,84 @@
       sun.target.position.set(0, 0, 0);
       sun.position.set(-16, 36, -14);
     } else {
+      // チーズ描画
       for(let i=0;i<MAX_ENT;i++){
-        hunters[i].visual.root.visible = false;
         const c = racers[i], v = c.visual;
         v.root.visible = i < st.racerN;
         if(!v.root.visible) continue;
         v.root.position.set(c.x, c.y, -c.s);
-        v.root.rotation.set(-SLOPE_PITCH, -Math.atan2(c.vx, Math.max(c.v, 2)) * 0.5, -c.vx / Math.max(10, st.latMax) * 0.25);
+        v.root.rotation.set(-SLOPE_PITCH, -Math.atan2(c.vx, Math.max(c.v, 2)) * 0.5, -c.vx / Math.max(10, st.latMax) * 0.25 + (c.tilt || 0));
         v.spin.rotation.x = -c.rot;
-        v.marker.visible = (st.mode === 'race');
-        v.marker.position.y = 0.92 + Math.sin(performance.now() * 0.007 + i) * 0.1;
+        v.marker.visible = (st.mode === 'race') || (st.mode === 'chase' && st.chaseRole === 'hunter');
+        v.marker.position.y = 0.95 + Math.sin(performance.now() * 0.007 + i) * 0.1;
         v.marker.rotation.y = performance.now() * 0.003;
       }
 
-      // スキンパーティクル放出
-      if(st.phase === 'play'){
-        st.fxAcc += dt * 28;
-        while(st.fxAcc >= 1){
-          st.fxAcc -= 1;
-          const me = racers[0];
-          if(me.v > 3) emitFx(me.x, me.y, -me.s + 0.3, me.skin, me.boostT > 0 ? 2 : 1);
+      // 坂道チェイス用ハンター描画（走行・ダイブ・ゴロゴロ転がりポーズ）
+      for(let i=0;i<MAX_HUNTERS;i++){
+        const h = hunters[i], v = h.visual;
+        v.root.visible = (st.mode === 'chase' && i < st.chaseHunterN && h.active);
+        if(!v.root.visible) continue;
+        v.root.position.set(h.x, h.y, -h.s);
+        v.root.rotation.set(0, Math.PI - h.yaw, 0);
+        v.marker.visible = h.isPlayer;
+        if(h.isPlayer) v.marker.rotation.y = performance.now() * 0.004;
+
+        if(h.state === 'dive'){
+          // 前に飛びつくスーパーマンポーズ
+          v.bodyGrp.position.set(0, 0.52, 0);
+          v.bodyGrp.rotation.set(1.28, 0, 0);
+          v.armL.rotation.x = -2.75; v.armR.rotation.x = -2.75;
+          v.legL.rotation.x = 0.35;  v.legR.rotation.x = 0.15;
+        } else if(h.state === 'tumble'){
+          // 坂道をゴロゴロ転がるポーズ
+          v.bodyGrp.position.set(0, 0.45, 0);
+          v.bodyGrp.rotation.set(h.tumbleRot, 0, h.tumbleRot * 0.4);
+          v.armL.rotation.x = -1.6; v.armR.rotation.x = 1.2;
+          v.legL.rotation.x = 0.8;  v.legR.rotation.x = -0.8;
+        } else if(h.state === 'getup'){
+          const k = clamp(h.stateT / 0.38, 0, 1);
+          v.bodyGrp.position.set(0, (1 - k) * 0.35, 0);
+          v.bodyGrp.rotation.set((1 - k) * 0.8, 0, 0);
+          v.armL.rotation.x = -0.4 * (1 - k); v.armR.rotation.x = -0.4 * (1 - k);
+          v.legL.rotation.x = 0; v.legR.rotation.x = 0;
+        } else {
+          v.bodyGrp.position.set(0, 0, 0);
+          v.bodyGrp.rotation.set(0.18, 0, 0);
+          const sw = h.state === 'wait' ? 0 : Math.sin(h.phase) * 0.82;
+          v.armL.rotation.x = sw; v.armR.rotation.x = -sw;
+          v.legL.rotation.x = -sw * 0.95; v.legR.rotation.x = sw * 0.95;
         }
       }
 
-      const me = racers[0];
-      camX += (me.x * 0.72 - camX) * Math.min(1, dt * 6);
-      const back = 9.5, up = 6.2;
-      camera.position.set(camX, me.y + up, -me.s + back);
-      camera.lookAt(camX, me.y - 1.2, -me.s - 8);
-      sun.target.position.set(me.x, me.y, -me.s);
-      sun.position.set(me.x - 10, me.y + 24, -me.s + 8);
+      if(st.phase === 'play'){
+        st.fxAcc += dt * 26;
+        while(st.fxAcc >= 1){
+          st.fxAcc -= 1;
+          const c0 = racers[0];
+          if(c0.v > 3 && !c0.heldBy) emitFx(c0.x, c0.y, -c0.s + 0.3, c0.skin, c0.boostT > 0 ? 2 : 1);
+        }
+      }
+
+      // カメラ追従
+      const c0 = racers[0];
+      if(st.mode === 'chase' && st.chaseRole === 'hunter' && st.phase !== 'menu'){
+        const ph = hunters[0];
+        camX += (ph.x * 0.78 - camX) * Math.min(1, dt * 6);
+        camera.position.set(camX, ph.y + 5.8, -ph.s + 8.8);
+        camera.lookAt(lerp(camX, c0.x, 0.25), ph.y - 0.6, -ph.s - 8);
+        sun.target.position.set(ph.x, ph.y, -ph.s);
+        sun.position.set(ph.x - 10, ph.y + 24, -ph.s + 8);
+      } else {
+        camX += (c0.x * 0.72 - camX) * Math.min(1, dt * 6);
+        const back = st.course === 'hurdle' ? 11.5 : 9.5;
+        const up = st.course === 'hurdle' ? 8.2 : 6.2;
+        const baseY = lerp(elevAt(c0.s) + 0.42, c0.y, 0.38);
+        camera.position.set(camX, baseY + up, -c0.s + back);
+        camera.lookAt(camX, baseY - 1.2, -c0.s - 8);
+        sun.target.position.set(c0.x, baseY, -c0.s);
+        sun.position.set(c0.x - 10, baseY + 24, -c0.s + 8);
+      }
     }
 
     updateFx(dt);
@@ -1701,7 +2235,7 @@
     renderer.render(scene, camera);
   }
 
-  // ---------- 開始・終了・ランキング ----------
+  // ---------- 開始・終了 ----------
   const getStandings = () => racers.slice(0, st.racerN).sort((a,b) => a.finished && b.finished ? a.finishTime - b.finishTime : a.finished ? -1 : b.finished ? 1 : b.s - a.s);
   const calcRaceReward = g => Math.max(2, Math.round(clamp(g, 400, 2400) / 180));
 
@@ -1712,7 +2246,10 @@
     st.cpu = opt.cpu;
     st.time = 0; st.endT = 0; st.raceOrder = []; st.finishWait = 0; st.hudKey = '';
     st.earnedCatchPts = 0; st.caughtCount = 0; st.aimIdx = -1; st.winFlag = false;
+    st.chaseOutcome = ''; st.chaseMaxDist = 0; st.chaseCatcher = ''; st.diveReq = false;
     endJoy();
+
+    for(const h of hunters){ h.active = false; h.isPlayer = false; }
 
     if(st.mode === 'tag'){
       st.tagRole = opt.tagRole;
@@ -1727,7 +2264,7 @@
       for(let i=0;i<st.tagTeam;i++){
         const c = racers[i], [cx, cz] = cSpawns[i];
         Object.assign(c, {
-          x:cx, z:cz, y:0.44, s:0, v:0, vx:0, vy:0, rot:0, caught:false,
+          x:cx, z:cz, y:0.44, s:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, caught:false, heldBy:null,
           yaw:Math.PI, aiThinkT:0, aiDirX:0, aiDirZ:-1, stuckT:0,
           isPlayer:(st.tagRole === 'cheese' && i === 0),
           label:(st.tagRole === 'cheese' && i === 0) ? 'あなた' : `チーズ${i+1}`,
@@ -1738,12 +2275,52 @@
 
         const h = hunters[i], [hx, hz] = hSpawns[i];
         Object.assign(h, {
-          x:hx, z:hz, yaw:0, spd:0, phase:Math.random()*TAU, cool:0,
-          isPlayer:(st.tagRole === 'hunter' && i === 0), active:true, aiThinkT:0, aiWander:0
+          x:hx, y:0, z:hz, s:0, yaw:0, spd:0, phase:Math.random()*TAU, cool:0,
+          state:'run', stateT:0, isPlayer:(st.tagRole === 'hunter' && i === 0), active:true, aiThinkT:0, aiWander:0
         });
       }
       st.myYaw = st.tagRole === 'hunter' ? 0 : Math.PI;
       st.myPitch = 0;
+    } else if(st.mode === 'chase'){
+      st.chaseRole = opt.chaseRole;
+      st.course = opt.chaseCourse;
+      st.goal = opt.chaseGoal;
+      st.chaseHunterN = clamp(opt.chaseHunters, 1, MAX_HUNTERS);
+      st.chaseHSpd = opt.chaseHSpd;
+      st.targetSpeed = opt.chaseSpd;
+      st.latMax = Math.max(12, opt.chaseLat);
+      st.racerN = 1;
+      buildRaceCourse(st.course, st.goal);
+
+      const c = racers[0];
+      const startS = st.chaseRole === 'hunter' ? 5.5 : 2.5;
+      Object.assign(c, {
+        s:startS, x:0, y:elevAt(startS) + 0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0,
+        grounded:true, boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0,
+        fallCounts:{}, caught:false, heldBy:null,
+        isPlayer:(st.chaseRole === 'cheese'), label:st.chaseRole === 'cheese' ? 'あなた' : '逃げチーズ',
+        skin:save.skin
+      });
+      c.visual.body.scale.set(0.25, 0.42, 0.42);
+      c.visual.body.material = getSkinMats(save.skin, null);
+
+      const perRow = Math.min(8, st.chaseHunterN);
+      for(let i=0;i<st.chaseHunterN;i++){
+        const h = hunters[i];
+        const isPl = (st.chaseRole === 'hunter' && i === 0);
+        const row = isPl ? 0 : Math.floor((st.chaseRole === 'hunter' ? i - 1 : i) / perRow) + (st.chaseRole === 'hunter' ? 1 : 0);
+        const col = isPl ? 0 : (st.chaseRole === 'hunter' ? i - 1 : i) % perRow;
+        const hx = isPl ? 0 : clamp((col - (perRow - 1) * 0.5) * 1.9 + (row % 2) * 0.4, -track.halfW + 1.1, track.halfW - 1.1);
+        const hs = isPl ? -2.2 : (-3.2 - row * 1.8 - (col % 2) * 0.4);
+        Object.assign(h, {
+          active:true, isPlayer:isPl, label:isPl ? 'あなた' : `ハンター${i+1}`,
+          x:hx, s:hs, y:elevAt(hs), z:0, v:0, vx:0, vy:0, yaw:0, spd:0,
+          phase:Math.random()*TAU, cool:isPl ? 0.5 : 1.4, state:'wait', stateT:0, tumbleRot:0,
+          offX:(Math.random()*2 - 1) * Math.min(5, track.halfW * 0.45),
+          vary:(Math.random()*2 - 1) * 0.85, canCatch:false
+        });
+      }
+      camX = 0;
     } else {
       const isTA = st.mode === 'ta500';
       st.course = isTA ? 'classic' : opt.course;
@@ -1759,8 +2336,9 @@
         const gap = st.racerN > 1 ? Math.min(2.6, (track.halfW * 1.4) / st.racerN) : 0;
         const sx = (i - (st.racerN - 1) * 0.5) * gap;
         Object.assign(c, {
-          s:0, x:sx, y:0.42, z:0, v:0, vx:0, vy:0, rot:0, grounded:true,
-          boostT:0, boostCool:0, finished:false, finishTime:0, fallCounts:{},
+          s:0, x:sx, y:0.42, z:0, v:0, vx:0, vy:0, rot:0, tilt:0, tiltV:0, grounded:true,
+          boostT:0, boostCool:0, launchCool:0, finished:false, finishTime:0, fallCounts:{},
+          caught:false, heldBy:null,
           isPlayer:(i === 0), label:i === 0 ? 'あなた' : `CPU${i}`,
           skin:i === 0 ? save.skin : 'cheddar', aiPace:0.45 + Math.random() * 0.55
         });
@@ -1782,11 +2360,19 @@
     $('crosshair').classList.toggle('hidden', !(st.mode === 'tag' && st.tagRole === 'hunter'));
     $('crosshair').classList.remove('lock');
     $('fpsHint').classList.toggle('hidden', st.mode !== 'tag');
-    $('actionBtn').classList.toggle('hidden', !(st.mode === 'tag' && st.tagRole === 'hunter'));
+
+    const showAct = (st.mode === 'tag' && st.tagRole === 'hunter') || (st.mode === 'chase' && st.chaseRole === 'hunter');
+    $('actionBtn').classList.toggle('hidden', !showAct);
+    $('actionBtn').classList.remove('disabled');
+    $('actionBtn').innerHTML = st.mode === 'tag' ? '捕まえる!<small>Space</small>' : '飛びつく!<small>Space</small>';
 
     Sound.start();
     if(st.mode === 'tag'){
       toast(st.tagRole === 'hunter' ? '白い照準を合わせてSpaceで捕獲！（1体=+1pt）' : '高い壁で隠れて逃げ切れ！（S/↓でバック）', 'ok');
+    } else if(st.mode === 'chase'){
+      toast(st.chaseRole === 'cheese'
+        ? (st.course === 'pasture' ? '丸太に乗ると宙に浮いて追っ手を飛び越せる！' : '壁を避けてゴールまで逃げ切れ！')
+        : 'チーズに近づいて Space で飛びついて捕まえろ！', 'ok');
     }
   }
 
@@ -1804,14 +2390,14 @@
     $('fpsHint').classList.add('hidden');
     $('actionBtn').classList.add('hidden');
 
-    // 背景プレビュー用
+    for(const h of hunters) h.active = false;
     st.mode = opt.mode;
     if(st.mode !== 'tag'){
-      st.course = opt.mode === 'ta500' ? 'classic' : opt.course;
-      st.goal = opt.mode === 'ta500' ? 500 : opt.goal;
+      st.course = opt.mode === 'ta500' ? 'classic' : (opt.mode === 'chase' ? opt.chaseCourse : opt.course);
+      st.goal = opt.mode === 'ta500' ? 500 : (opt.mode === 'chase' ? opt.chaseGoal : opt.goal);
       st.racerN = 1;
       buildRaceCourse(st.course, st.goal, 12345);
-      racers[0].s = 0; racers[0].x = 0; racers[0].y = 0.42; racers[0].skin = save.skin;
+      racers[0].s = 0; racers[0].x = 0; racers[0].y = 0.42; racers[0].tilt = 0; racers[0].skin = save.skin;
       racers[0].visual.body.scale.set(0.24, 0.42, 0.42);
       racers[0].visual.body.material = getSkinMats(save.skin, null);
     }
@@ -1829,7 +2415,36 @@
     const rList = $('resList'); rList.innerHTML = ''; rList.classList.add('hidden');
     let isNew = false, totalPts = 0, ptLabel = '';
 
-    if(st.mode === 'tag'){
+    if(st.mode === 'chase'){
+      const d = Math.min(st.goal, Math.max(1, Math.floor(st.chaseMaxDist)));
+      $('resMode').textContent = `坂道チェイス（${st.chaseRole==='cheese'?'チーズ逃走':'ハンター追跡'} / ${COURSES[st.course].name}）`;
+      if(st.chaseRole === 'cheese'){
+        const won = st.chaseOutcome === 'cheese_goal';
+        $('resTitle').textContent = won ? `${st.goal}m ゴール！逃げ切り勝利！` : `${st.chaseCatcher || 'ハンター'}に捕まった…`;
+        $('resTitle').classList.toggle('fail', !won);
+        $('resValue').textContent = `${d} m`;
+        if(d > save.bestChaseCheese){ save.bestChaseCheese = d; isNew = true; }
+        if(won){
+          totalPts = calcRaceReward(st.goal);
+          save.pts += totalPts;
+          ptLabel = `+${totalPts} pt 獲得！（逃げ切り報酬）`;
+        }
+        writeSave();
+        $('resSub').textContent = `走行タイム ${st.time.toFixed(1)}秒 / BEST ${save.bestChaseCheese} m`;
+      } else {
+        const won = st.chaseOutcome === 'hunter_win';
+        $('resTitle').textContent = won ? 'チーズ捕獲成功！' : (st.chaseOutcome === 'cheese_goal' ? 'ゴールされた…' : '他のハンターに先を越された…');
+        $('resTitle').classList.toggle('fail', !won);
+        $('resValue').textContent = won ? `${d} m で捕獲` : '失敗';
+        if(won){
+          if(save.bestChaseHunter === null || d < save.bestChaseHunter){ save.bestChaseHunter = d; isNew = true; }
+          totalPts = 3; save.pts += totalPts;
+          ptLabel = '+3 pt 獲得！（ハンター捕獲報酬）';
+          writeSave();
+        }
+        $('resSub').textContent = `経過 ${st.time.toFixed(1)}秒 / 最短捕獲 ${save.bestChaseHunter ? save.bestChaseHunter + ' m' : '---'}`;
+      }
+    } else if(st.mode === 'tag'){
       const won = st.winFlag;
       const winBonus = won ? 5 : 0;
       if(winBonus > 0){ save.pts += winBonus; save.tagWins += 1; isNew = true; writeSave(); }
@@ -1960,49 +2575,78 @@
 
   // ---------- メニューUI同期 ----------
   function syncMenuUI(){
-    const m = opt.mode, isRace = m === 'race', isTA = m === 'ta500', isTag = m === 'tag';
-    const isPt = isRace && opt.course === 'classic';
+    const m = opt.mode, isChase = m === 'chase', isRace = m === 'race', isTA = m === 'ta500', isTag = m === 'tag';
+    const isPtRace = isRace && opt.course === 'classic';
+
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    document.querySelectorAll('.crole-btn').forEach(b => b.classList.toggle('active', b.dataset.crole === opt.chaseRole));
+    document.querySelectorAll('.ccourse-btn').forEach(b => b.classList.toggle('active', b.dataset.ccourse === opt.chaseCourse));
     document.querySelectorAll('.course-btn').forEach(b => b.classList.toggle('active', b.dataset.course === opt.course));
     document.querySelectorAll('.cpu-btn').forEach(b => b.classList.toggle('active', b.dataset.cpu === opt.cpu));
     document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === opt.tagRole));
 
-    $('modeHint').textContent = isRace
-      ? '跳ねない高速3D坂道レース！後ろ入力(S/↓)でピタッとブレーキ停止でき、穴や橋の外に出ると即落下します。'
-      : isTA
-        ? 'クラシック牧場500m固定コースの最速タイムに挑戦！プレイ中は左上のボタン(またはEsc/R)でいつでも中断・やり直し可能。'
-        : '高い壁と木箱がある一人称アリーナ鬼ごっこ！画面クリックでマウス360度視点回転。ハンターは照準＋Spaceでチーズ捕獲（1体ごと+1pt）、チーズはS/↓でバック逃走！';
+    $('modeHint').textContent = isChase
+      ? (opt.chaseRole === 'cheese'
+        ? '迫りくるハンターからゴールまで逃げ切れ！丸太に乗ると宙に大きく浮いて追っ手を飛び越えられる物理アクション！'
+        : '自分がハンターになって転がるチーズを追いかけよう！近づいたら Space（または右下ボタン）でダイブ捕獲！')
+      : isRace
+        ? '跳ねない高速3D坂道レース！後ろ入力(S/↓)でピタッと完全停止でき、穴や橋の外に出ると即落下します。'
+        : isTA
+          ? 'クラシック牧場500m固定コースの最速タイムに挑戦！プレイ中は左上のボタン(またはEsc/R)でいつでも中断・やり直し可能。'
+          : '高い壁と木箱がある一人称アリーナ鬼ごっこ！画面クリックでマウス360度視点回転。ハンターは照準＋Spaceで捕獲（1体+1pt）、チーズはS/↓でバック逃走！';
 
-    $('rewardBanner').classList.toggle('hidden', !(isPt || isTag));
-    if(isPt) $('rewardBanner').textContent = `1位クリア報酬：+${calcRaceReward(opt.goal)} pt（距離が長いほどUP！速さ等は固定）`;
-    if(isTag) $('rewardBanner').textContent = '捕獲するたび +1 pt ＋ チーム勝利で +5 pt！';
+    $('rewardBanner').classList.toggle('hidden', !(isChase || isPtRace || isTag));
+    if(isChase){
+      $('rewardBanner').textContent = opt.chaseRole === 'cheese'
+        ? `逃げ切りゴール報酬：+${calcRaceReward(opt.chaseGoal)} pt（距離が長いほどUP！）`
+        : 'ハンター捕獲報酬：+3 pt！';
+    } else if(isPtRace){
+      $('rewardBanner').textContent = `1位クリア報酬：+${calcRaceReward(opt.goal)} pt（距離が長いほどUP！速さ等は固定）`;
+    } else if(isTag){
+      $('rewardBanner').textContent = '捕獲するたび +1 pt ＋ チーム勝利で +5 pt！';
+    }
 
-    $('bestLabel').textContent = isRace ? 'レース最速記録' : isTA ? '500m最速タイム' : 'FPS鬼ごっこ通算勝利';
-    $('bestVal').textContent = isRace ? (save.bestRace ? `${save.bestRace.toFixed(2)} 秒` : '---')
-                             : isTA   ? (save.bestTA ? `${save.bestTA.toFixed(2)} 秒` : '---')
-                                      : `${save.tagWins} 勝`;
+    $('bestLabel').textContent = isChase
+      ? (opt.chaseRole === 'cheese' ? 'チェイス最長逃げ切り' : 'ハンター最短捕獲')
+      : isRace ? 'レース最速記録' : isTA ? '500m最速タイム' : 'FPS鬼ごっこ通算勝利';
+    $('bestVal').textContent = isChase
+      ? (opt.chaseRole === 'cheese' ? (save.bestChaseCheese > 0 ? `${save.bestChaseCheese} m` : '---') : (save.bestChaseHunter ? `${save.bestChaseHunter} m` : '---'))
+      : isRace ? (save.bestRace ? `${save.bestRace.toFixed(2)} 秒` : '---')
+      : isTA   ? (save.bestTA ? `${save.bestTA.toFixed(2)} 秒` : '---')
+               : `${save.tagWins} 勝`;
 
+    $('chaseSettings').classList.toggle('hidden', !isChase);
     $('courseBox').classList.toggle('hidden', !isRace);
-    $('cpuBox').classList.toggle('hidden', isTA);
+    $('cpuBox').classList.toggle('hidden', !(isRace || isTag));
     $('raceSettings').classList.toggle('hidden', !isRace);
     $('tagSettings').classList.toggle('hidden', !isTag);
 
-    if(isPt){ opt.speed = 23; opt.lat = 14; opt.racers = 6; }
-    $('optGoal').value = opt.goal; $('valGoal').textContent = `${opt.goal} m${isPt ? ` (+${calcRaceReward(opt.goal)}pt)` : ''}`;
-    $('optSpeed').value = opt.speed; $('valSpeed').textContent = `${opt.speed} m/s${isPt ? ' (固定)' : ''}`;
-    $('optLat').value = opt.lat; $('valLat').textContent = `${opt.lat} m/s${isPt ? ' (固定)' : ''}`;
-    $('optRacers').value = opt.racers; $('valRacers').textContent = `${opt.racers} 個${isPt ? ' (固定)' : ''}`;
-    ['optSpeed','optLat','optRacers'].forEach(id => $(id).disabled = isPt);
-    ['rowSpeed','rowLat','rowRacers'].forEach(id => $(id).classList.toggle('locked', isPt));
+    // チェイススライダー
+    $('optChaseGoal').value = opt.chaseGoal; $('valChaseGoal').textContent = `${opt.chaseGoal} m`;
+    $('optChaseHunters').value = opt.chaseHunters; $('valChaseHunters').textContent = `${opt.chaseHunters} 人`;
+    $('optChaseHSpd').value = opt.chaseHSpd; $('valChaseHSpd').textContent = `${opt.chaseHSpd.toFixed(2).replace(/\.00$/,'.0')} 倍`;
+    $('optChaseSpd').value = opt.chaseSpd; $('valChaseSpd').textContent = `${opt.chaseSpd} m/s`;
+    $('optChaseLat').value = opt.chaseLat; $('valChaseLat').textContent = `${opt.chaseLat} m/s`;
 
+    // レーススライダー
+    if(isPtRace){ opt.speed = 23; opt.lat = 14; opt.racers = 6; }
+    $('optGoal').value = opt.goal; $('valGoal').textContent = `${opt.goal} m${isPtRace ? ` (+${calcRaceReward(opt.goal)}pt)` : ''}`;
+    $('optSpeed').value = opt.speed; $('valSpeed').textContent = `${opt.speed} m/s${isPtRace ? ' (固定)' : ''}`;
+    $('optLat').value = opt.lat; $('valLat').textContent = `${opt.lat} m/s${isPtRace ? ' (固定)' : ''}`;
+    $('optRacers').value = opt.racers; $('valRacers').textContent = `${opt.racers} 個${isPtRace ? ' (固定)' : ''}`;
+    ['optSpeed','optLat','optRacers'].forEach(id => $(id).disabled = isPtRace);
+    ['rowSpeed','rowLat','rowRacers'].forEach(id => $(id).classList.toggle('locked', isPtRace));
+
+    // タグスライダー
     $('optTeam').value = opt.tagTeam; $('valTeam').textContent = `${opt.tagTeam} vs ${opt.tagTeam}`;
     $('optTime').value = opt.tagTime; $('valTime').textContent = `${opt.tagTime} 秒`;
-    $('startBtn').textContent = isTA ? 'タイム計測スタート' : isTag ? 'FPS鬼ごっこスタート' : 'レーススタート';
+
+    $('startBtn').textContent = isChase ? '坂道チェイス開始' : isTA ? 'タイム計測スタート' : isTag ? 'FPS鬼ごっこスタート' : 'レーススタート';
     const ic = save.muted ? '🔇' : '🔊';
     $('muteMenuBtn').textContent = ic; $('muteHudBtn').textContent = ic;
   }
 
-  // ---------- イベント ----------
+  // ---------- イベント登録 ----------
   const toggleMute = () => { save.muted = !save.muted; writeSave(); syncMenuUI(); Sound.click(); };
   $('muteMenuBtn').addEventListener('click', toggleMute);
   $('muteHudBtn').addEventListener('click', toggleMute);
@@ -2010,8 +2654,13 @@
   $('closeGachaBtn').addEventListener('click', () => { if(rolling) return; Sound.click(); $('gachaOverlay').classList.add('hidden'); });
   $('rollBtn').addEventListener('click', rollGacha);
 
-  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => {
-    Sound.click(); opt.mode = b.dataset.mode; backToMenu();
+  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { Sound.click(); opt.mode = b.dataset.mode; backToMenu(); }));
+  document.querySelectorAll('.crole-btn').forEach(b => b.addEventListener('click', () => { Sound.click(); opt.chaseRole = b.dataset.crole; syncMenuUI(); }));
+  document.querySelectorAll('.ccourse-btn').forEach(b => b.addEventListener('click', () => {
+    Sound.click(); opt.chaseCourse = b.dataset.ccourse;
+    if(opt.chaseCourse === 'hurdle'){ opt.chaseSpd = 34; opt.chaseLat = 24; }
+    else { opt.chaseSpd = 18; opt.chaseLat = 14; }
+    backToMenu();
   }));
   document.querySelectorAll('.course-btn').forEach(b => b.addEventListener('click', () => {
     Sound.click(); opt.course = b.dataset.course;
@@ -2022,6 +2671,12 @@
   document.querySelectorAll('.cpu-btn').forEach(b => b.addEventListener('click', () => { Sound.click(); opt.cpu = b.dataset.cpu; syncMenuUI(); }));
   document.querySelectorAll('.role-btn').forEach(b => b.addEventListener('click', () => { Sound.click(); opt.tagRole = b.dataset.role; syncMenuUI(); }));
 
+  $('optChaseGoal').addEventListener('input', e => { opt.chaseGoal = parseInt(e.target.value, 10); syncMenuUI(); });
+  $('optChaseHunters').addEventListener('input', e => { opt.chaseHunters = parseInt(e.target.value, 10); syncMenuUI(); });
+  $('optChaseHSpd').addEventListener('input', e => { opt.chaseHSpd = parseFloat(e.target.value); syncMenuUI(); });
+  $('optChaseSpd').addEventListener('input', e => { opt.chaseSpd = parseInt(e.target.value, 10); syncMenuUI(); });
+  $('optChaseLat').addEventListener('input', e => { opt.chaseLat = Math.max(12, parseInt(e.target.value, 10)); syncMenuUI(); });
+
   $('optGoal').addEventListener('input', e => { opt.goal = parseInt(e.target.value, 10); syncMenuUI(); });
   $('optSpeed').addEventListener('input', e => { opt.speed = parseInt(e.target.value, 10); syncMenuUI(); });
   $('optLat').addEventListener('input', e => { opt.lat = Math.max(12, parseInt(e.target.value, 10)); syncMenuUI(); });
@@ -2031,10 +2686,11 @@
 
   $('resetOptBtn').addEventListener('click', () => {
     Sound.click();
+    opt.chaseRole = 'cheese'; opt.chaseCourse = 'pasture'; opt.chaseGoal = 1200; opt.chaseHunters = 8; opt.chaseHSpd = 1.0; opt.chaseSpd = 18; opt.chaseLat = 14;
     const ci = COURSES[opt.course];
     opt.goal = 1200; opt.speed = ci.defSpeed; opt.lat = ci.defLat; opt.racers = 6; opt.cpu = 'normal';
     opt.tagRole = 'hunter'; opt.tagTeam = 3; opt.tagTime = 90;
-    syncMenuUI();
+    backToMenu();
   });
   $('startBtn').addEventListener('click', startGame);
   $('resRetryBtn').addEventListener('click', startGame);
@@ -2042,7 +2698,12 @@
   $('menuBtn').addEventListener('click', () => { Sound.click(); backToMenu(); });
   $('taQuitBtn').addEventListener('click', () => { Sound.click(); backToMenu(); });
   $('taRetryBtn').addEventListener('click', () => { Sound.click(); startGame(); });
-  $('actionBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); tryHunterCatch(); });
+  $('actionBtn').addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation();
+    if(st.phase !== 'play') return;
+    if(st.mode === 'tag' && st.tagRole === 'hunter') tryHunterCatch();
+    else if(st.mode === 'chase' && st.chaseRole === 'hunter') st.diveReq = true;
+  });
 
   // ポインターロック＆視点回転＆タッチスティック
   document.addEventListener('pointerlockchange', () => {
@@ -2105,7 +2766,10 @@
     if(st.phase === 'menu' && e.key === 'Enter'){ e.preventDefault(); startGame(); return; }
     if(st.phase === 'play' && st.mode === 'ta500' && e.key === 'Escape'){ e.preventDefault(); Sound.click(); backToMenu(); return; }
     if(st.phase === 'play' && st.mode === 'ta500' && (e.key === 'r' || e.key === 'R')){ e.preventDefault(); Sound.click(); startGame(); return; }
-    if(st.phase === 'play' && st.mode === 'tag' && st.tagRole === 'hunter' && (e.key === ' ' || e.code === 'Space')){ e.preventDefault(); tryHunterCatch(); return; }
+    if(st.phase === 'play' && (e.key === ' ' || e.code === 'Space')){
+      if(st.mode === 'tag' && st.tagRole === 'hunter'){ e.preventDefault(); tryHunterCatch(); return; }
+      if(st.mode === 'chase' && st.chaseRole === 'hunter'){ e.preventDefault(); st.diveReq = true; return; }
+    }
     if(e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.l = true;
     if(e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.r = true;
     if(e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.u = true;
@@ -2135,15 +2799,16 @@
     const dt = Math.min((now - lastT) / 1000, 1 / 30);
     lastT = now;
     if(st.phase === 'play' || st.phase === 'endwait'){
-      acc += dt;
+      acc += dt * (st.phase === 'play' ? 1 : 0.35);
       while(acc >= FIXED_DT){
         if(st.mode === 'tag') stepTag(FIXED_DT);
+        else if(st.mode === 'chase') stepChase(FIXED_DT);
         else stepRace(FIXED_DT);
         acc -= FIXED_DT;
       }
       if(st.phase === 'endwait'){
         st.endT += dt;
-        if(st.endT >= 0.75) showResult();
+        if(st.endT >= (st.mode === 'chase' ? 1.0 : 0.75)) showResult();
       }
     }
     renderScene(dt);
