@@ -580,7 +580,6 @@
         const t0 = k / segs, t1 = (k + 1) / segs;
         sec.bridges.push({ s0:lerp(bs0, be, t0), s1:lerp(bs0, be, t1), x0:bxAt(t0), x1:bxAt(t1), w:bw });
       }
-      sec.boosts.push({ x:bxAt(0), s:s0 + 4.2, w:2.6, len:4.2 });
     } else {
       const nH = 3 + (rnd() < 0.5 ? 1 : 0);
       for (let i = 0; i < nH; i++){
@@ -589,7 +588,7 @@
       }
       const nP = 2;
       for (let i = 0; i < nP; i++){
-        const ps = s0 + 5 + i * 31; let px = (rnd() * 2 - 1) * (cfg.halfW - 2.4);
+        const ps = s0 + 5 + i * 31; let px = (rnd() * 2 - 1) * (cfg.halfW - 3.4);
         for (const h of sec.holes) if (Math.abs(ps - h.s) < h.len * 0.8 + 3 && Math.abs(px - h.x) < h.w * 0.7 + 1.8) px = h.x > 0 ? -cfg.halfW + 3.2 : cfg.halfW - 3.2;
         sec.boosts.push({ x:px, s:ps, w:2.6, len:4.4 });
       }
@@ -1239,11 +1238,21 @@
     if(game==='playing'){
       const k=c.grounded?1:cfg.airControl, ctrl=c.finished?{x:0,y:-.6}:(c.ctrlId==='ai'?cheeseAIInput(c):(getCtrlForId(c.ctrlId,false)||cheeseAIInput(c)));
       const vm=cfg.mode==='human'?4.2:cfg.vxMax, la=cfg.mode==='human'?18:cfg.latAcc, ps=Math.max(1,cfg.targetSpeed/9.5);
+      const braking = !c.finished && ctrl.y < -0.15;
       c.vx+=clamp(ctrl.x*vm-c.vx,-la*k*dt,la*k*dt);
-      if(ctrl.y>0) c.v+=ctrl.y*PUSH_ACC*ps*k*dt; else if(ctrl.y<0) c.v=Math.max(Math.min(c.v,0),c.v+ctrl.y*BRAKE_ACC*ps*k*dt);
+      if(ctrl.y>0) c.v+=ctrl.y*PUSH_ACC*ps*k*dt;
+      else if(braking){
+        const br = clamp(-ctrl.y, 0, 1);
+        const dec = Math.max(22, cfg.targetSpeed * 2.2) * br * (c.grounded ? 1 : 0.55);
+        if(c.v > 0) c.v = Math.max(0, c.v - dec * dt);
+        else c.v = Math.min(0, c.v + dec * dt);
+        if(br > 0.6) c.boostT = 0;
+      } else if(ctrl.y<0) c.v=Math.max(Math.min(c.v,0),c.v+ctrl.y*BRAKE_ACC*ps*k*dt);
       if(c.grounded){ c.vx-=c.tilt*TILT_DRIFT*dt; c.v-=cfg.turnCost*Math.abs(c.vx)*dt; }
-      const along=c.finished?cfg.gAlong*.15:cfg.gAlong*(c.ctrlId==='ai'&&cfg.isRace?(.94+.12*c.aiSpeedK):1);
+      const alongBase=c.finished?cfg.gAlong*.15:cfg.gAlong*(c.ctrlId==='ai'&&cfg.isRace?(.94+.12*c.aiSpeedK):1);
+      const along = braking ? alongBase * Math.max(0, 1 - clamp(-ctrl.y, 0, 1) * 1.4) : alongBase;
       c.v=Math.max(-3,c.v+(along-(c.boostT>0?cfg.drag*.42:cfg.drag)*c.v*Math.abs(c.v))*dt);
+      if(braking && Math.abs(c.v) < 0.25 && clamp(-ctrl.y, 0, 1) >= 0.7) c.v = 0;
       if(cheeseHeightOf(c)<.5&&inBush(c.x,c.s)) c.v=Math.max(Math.min(c.v,0),c.v-BUSH_DRAG*dt);
     }
     c.s+=c.v*dt; c.x+=c.vx*dt;
